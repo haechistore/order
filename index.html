@@ -245,9 +245,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 /* admin menu sendiri-sendiri */
 .admingrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
 @media(min-width:700px){.admingrid{grid-template-columns:repeat(3,1fr)}}
-.adminmenu{background:#fff;border:1px solid rgba(47,125,79,.16);border-radius:16px;padding:16px 12px;text-align:left;font-weight:900;color:#17452c;min-height:92px;display:flex;flex-direction:column;gap:6px}
-.adminmenu svg{width:26px;height:26px;color:var(--accent)}
+.adminmenu{position:relative;background:#fff;border:1px solid rgba(47,125,79,.16);border-radius:16px;padding:16px 30px 16px 14px;text-align:left;font-weight:900;color:#17452c;min-height:118px;display:flex;flex-direction:column;gap:6px}
+.adminmenu .aico{width:44px;height:44px;border-radius:14px;background:linear-gradient(180deg,#e3f6ff,#ffeef6);display:grid;place-items:center}
+.adminmenu svg{width:24px;height:24px;color:var(--accent)}
+.adminmenu .atitle{font-size:15.5px;line-height:1.25}
 .adminmenu small{color:var(--mut);font-weight:800;font-size:12px;line-height:1.4}
+.adminmenu .achev{position:absolute;top:14px;right:12px;color:#9db8a6;font-size:22px;line-height:1}
+.adminmenu:active{background:#f2fbf4}
 .adminpanel{display:none}.adminpanel.on{display:block}
 .backbtn{display:inline-flex;gap:6px;align-items:center;font-weight:900;color:var(--accent);padding:8px 4px;min-height:42px}
 /* tutorial spotlight tour: overlay gelap, elemen asli terang kena ring pink */
@@ -552,7 +556,7 @@ canvas.wmpreview{width:100%;border-radius:16px;margin-top:12px;border:1px solid 
       </div>
       <div class="admsec" id="adminMenuHome">
         <h3>Menu admin</h3>
-        <p>Pilih satu menu, isinya dibuka sendiri-sendiri biar nggak scroll panjang.</p>
+        <p>13 menu pengelolaan toko. Tap satu menu, isinya dibuka sendiri-sendiri biar nggak scroll panjang.</p>
         <div class="admingrid" id="adminGrid"></div>
       </div>
       <div id="adminExtraPanels"></div>
@@ -1056,6 +1060,7 @@ document.getElementById("adminLoginForm").addEventListener("submit", function(e)
         document.getElementById("adminWho").textContent = "Login sebagai " + email;
         toast("Selamat datang, admin");
         loadCatalog().then(function(){ loadOrders(); });
+        if(typeof buildAdmin === "function") buildAdmin();
         if(typeof showAdminPanel === "function") showAdminPanel(null);
       });
   }).catch(function(err){
@@ -2178,19 +2183,19 @@ function bindUploadTesti(scope){
 
 /* ---------- admin: menu sendiri-sendiri ---------- */
 var ADMIN_MENUS = [
+  ["katalog","list","Katalog","Tambah, edit, sembunyikan produk"],
   ["rekapan","box","Rekapan order","Checkout masuk, tandai dibayar"],
-  ["katalog","list","Katalog produk","Tambah, edit, sembunyikan produk"],
-  ["stamp","heart","Stamp loyalty","Scan QR, tambah stamp, tukar hadiah"],
-  ["klaim","shield","Klaim garansi","Klaim masuk dari pembeli"],
   ["akun","key","Rekap akun","Kode akses, expired, pengingat"],
-  ["testimoni","star","Moderasi testimoni","Setujui testimoni pembeli"],
-  ["uploadtesti","img","Upload Testi","Kategori, app, varian + watermark"],
+  ["klaim","shield","Klaim garansi","Klaim masuk dari pembeli"],
+  ["stamp","heart","Loyalty","Scan QR, tambah stamp, tukar hadiah"],
   ["voucher","ticket","Voucher","Kode diskon buat pembeli"],
-  ["wording","text","Pengaturan wording","Teks hero, banner, template klaim"],
-  ["warna","palette","Tema & warna per menu","Palet glossy per menu"],
-  ["promo","bell","Promo & notifikasi","Notif promo, demo notif order + badge"],
-  ["pengaturan","gear","Pengaturan Deluxe","Tutorial, musik, suara klik"],
-  ["setup","db","Setup database","SQL tertanam, download & jalankan"]
+  ["testimoni","star","Testimoni","Setujui testimoni pembeli"],
+  ["uploadtesti","img","Upload Testi","Kategori, app, varian + watermark"],
+  ["wording","text","Wording","Teks hero, banner, template klaim"],
+  ["warna","palette","Warna per menu","Tema & palet glossy per menu"],
+  ["promo","bell","Promo","Notif promo, demo notif order + badge"],
+  ["setup","db","Setup database","SQL tertanam, download & jalankan"],
+  ["pengaturan","gear","Pengaturan","Tutorial, musik, suara klik"]
 ];
 function showAdminPanel(name){
   document.querySelectorAll(".adminpanel").forEach(function(p){
@@ -2210,20 +2215,26 @@ function adminPanelHTML(id, title, desc, inner){
     + '<button class="backbtn" type="button" data-admin-back>‹ Menu admin</button>'
     + '<h3>'+title+'</h3><p>'+desc+'</p>' + inner + '</div></div>';
 }
+var adminBuilt = false;
 function buildAdmin(){
+  if(adminBuilt) return;
   var grid = $("adminGrid");
   if(grid) grid.innerHTML = ADMIN_MENUS.map(function(m){
-    return '<button type="button" class="adminmenu" data-admin-menu="'+m[0]+'">'+ICONS[m[1]]
-      + '<span>'+m[2]+'</span><small>'+m[3]+'</small></button>';
+    return '<button type="button" class="adminmenu" data-admin-menu="'+m[0]+'">'
+      + '<span class="aico">'+ICONS[m[1]]+'</span><span class="atitle">'+m[2]+'</span><small>'+m[3]+'</small>'
+      + '<span class="achev" aria-hidden="true">›</span></button>';
   }).join("");
-  /* bungkus panel lama (rekapan, stamp, katalog) jadi menu sendiri */
+  /* Bungkus panel lama (rekapan, stamp, katalog) jadi menu sendiri-sendiri.
+     Kartu Halo dan Menu admin TIDAK dibungkus: keduanya harus selalu tampil
+     setelah login, grid menu tidak boleh ikut panel tersembunyi. */
   var panel = $("adminPanel");
   var secs = panel.querySelectorAll(":scope > .admsec");
-  var names = ["halo","rekapan","stamp","katalog"];
+  var queue = ["rekapan","stamp","katalog"];
   secs.forEach(function(sec, i){
     if(i === 0) return; /* halo tetap di atas */
+    if(sec.id === "adminMenuHome") return; /* grid 13 menu tetap tampil */
     var wrap = document.createElement("div");
-    wrap.className = "adminpanel"; wrap.dataset.panel = names[i] || ("panel"+i);
+    wrap.className = "adminpanel"; wrap.dataset.panel = queue.shift() || ("panel"+i);
     sec.parentNode.insertBefore(wrap, sec);
     wrap.appendChild(sec);
     var back = document.createElement("button");
@@ -2282,6 +2293,8 @@ function buildAdmin(){
       + '<p class="mut" style="margin-top:12px">Link buyer: <b>haechistore.github.io/order</b> — link admin: <b>haechistore.github.io/order/?admin=1</b>. Akun GitHub dan Supabase pakai milik Belle sendiri sebelum serah terima, lalu Belle ganti passwordnya.</p>'
       + '<div class="msg" id="setupMsg"></div>');
   bindAdminExtra();
+  adminBuilt = true;
+  showAdminPanel(null);
 }
 document.addEventListener("click", function(e){
   var m = e.target.closest("[data-admin-menu]");
