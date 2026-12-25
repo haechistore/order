@@ -4,14 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='24'%20fill='%2317452c'/%3E%3Cg%20fill='%23ff9ec7'%3E%3Cellipse%20cx='50'%20cy='30'%20rx='11'%20ry='16'/%3E%3Cellipse%20cx='50'%20cy='70'%20rx='11'%20ry='16'/%3E%3Cellipse%20cx='30'%20cy='50'%20rx='16'%20ry='11'/%3E%3Cellipse%20cx='70'%20cy='50'%20rx='16'%20ry='11'/%3E%3C/g%3E%3Ccircle%20cx='50'%20cy='50'%20r='13'%20fill='%23ffd76e'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='24'%20fill='%2317452c'/%3E%3Cg%20fill='%23ff9ec7'%3E%3Cellipse%20cx='50'%20cy='30'%20rx='11'%20ry='16'/%3E%3Cellipse%20cx='50'%20cy='70'%20rx='11'%20ry='16'/%3E%3Cellipse%20cx='30'%20cy='50'%20rx='16'%20ry='11'/%3E%3Cellipse%20cx='70'%20cy='50'%20rx='16'%20ry='11'/%3E%3C/g%3E%3Ccircle%20cx='50'%20cy='50'%20r='13'%20fill='%23ffd76e'/%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Haechi%20Premium%20Store%22%2C%20%22short_name%22%3A%20%22Haechi%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22scope%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23eaf6ee%22%2C%20%22theme_color%22%3A%20%22%2317452c%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%3Csvg%2520xmlns%3D%27http%3A//www.w3.org/2000/svg%27%2520viewBox%3D%270%25200%2520100%2520100%27%3E%3Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2724%27%2520fill%3D%27%252317452c%27/%3E%3Cg%2520fill%3D%27%2523ff9ec7%27%3E%3Cellipse%2520cx%3D%2750%27%2520cy%3D%2730%27%2520rx%3D%2711%27%2520ry%3D%2716%27/%3E%3Cellipse%2520cx%3D%2750%27%2520cy%3D%2770%27%2520rx%3D%2711%27%2520ry%3D%2716%27/%3E%3Cellipse%2520cx%3D%2730%27%2520cy%3D%2750%27%2520rx%3D%2716%27%2520ry%3D%2711%27/%3E%3Cellipse%2520cx%3D%2770%27%2520cy%3D%2750%27%2520rx%3D%2716%27%2520ry%3D%2711%27/%3E%3C/g%3E%3Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2713%27%2520fill%3D%27%2523ffd76e%27/%3E%3C/svg%3E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
-<meta name="theme-color" content="#17452c">
+<link rel="icon" id="appIcon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='24'%20fill='%2317452c'/%3E%3Cg%20fill='%23ff9ec7'%3E%3Cellipse%20cx='50'%20cy='30'%20rx='11'%20ry='16'/%3E%3Cellipse%20cx='50'%20cy='70'%20rx='11'%20ry='16'/%3E%3Cellipse%20cx='30'%20cy='50'%20rx='16'%20ry='11'/%3E%3Cellipse%20cx='70'%20cy='50'%20rx='16'%20ry='11'/%3E%3C/g%3E%3Ccircle%20cx='50'%20cy='50'%20r='13'%20fill='%23ffd76e'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="appTouchIcon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='24'%20fill='%2317452c'/%3E%3Cg%20fill='%23ff9ec7'%3E%3Cellipse%20cx='50'%20cy='30'%20rx='11'%20ry='16'/%3E%3Cellipse%20cx='50'%20cy='70'%20rx='11'%20ry='16'/%3E%3Cellipse%20cx='30'%20cy='50'%20rx='16'%20ry='11'/%3E%3Cellipse%20cx='70'%20cy='50'%20rx='16'%20ry='11'/%3E%3C/g%3E%3Ccircle%20cx='50'%20cy='50'%20r='13'%20fill='%23ffd76e'/%3E%3C/svg%3E">
+<link rel="manifest" id="appManifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Haechi%20Premium%20Store%22%2C%20%22short_name%22%3A%20%22Haechi%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22scope%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23eaf6ee%22%2C%20%22theme_color%22%3A%20%22%2317452c%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%3Csvg%2520xmlns%3D%27http%3A//www.w3.org/2000/svg%27%2520viewBox%3D%270%25200%2520100%2520100%27%3E%3Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2724%27%2520fill%3D%27%252317452c%27/%3E%3Cg%2520fill%3D%27%2523ff9ec7%27%3E%3Cellipse%2520cx%3D%2750%27%2520cy%3D%2730%27%2520rx%3D%2711%27%2520ry%3D%2716%27/%3E%3Cellipse%2520cx%3D%2750%27%2520cy%3D%2770%27%2520rx%3D%2711%27%2520ry%3D%2716%27/%3E%3Cellipse%2520cx%3D%2730%27%2520cy%3D%2750%27%2520rx%3D%2716%27%2520ry%3D%2711%27/%3E%3Cellipse%2520cx%3D%2770%27%2520cy%3D%2750%27%2520rx%3D%2716%27%2520ry%3D%2711%27/%3E%3C/g%3E%3Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2713%27%2520fill%3D%27%2523ffd76e%27/%3E%3C/svg%3E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
+<meta name="theme-color" id="appThemeColor" content="#17452c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Haechi">
+<meta name="apple-mobile-web-app-title" id="appAppleTitle" content="Haechi">
 <title>Haechi Premium Store — Web Order</title>
+<script>
+/* PWA dua aplikasi terpisah dari satu file:
+   buyer  (tanpa ?admin=1) -> nama "Haechi", ikon bunga pink di hijau tua, start_url halaman buyer.
+   admin  (?admin=1)       -> nama "Haechi Admin", ikon bunga putih di plum + huruf A,
+                              start_url ?admin=1, id beda -> owner bisa pasang 2 aplikasi. */
+window.__HAECHI_ADMIN__ = /[?&]admin=1\b/.test(location.search);
+(function(){
+  try{
+    var admin = window.__HAECHI_ADMIN__;
+    function iconPNG(size){
+      var c = document.createElement("canvas"); c.width = size; c.height = size;
+      var x = c.getContext("2d"), u = size / 100;
+      x.fillStyle = admin ? "#7a1140" : "#17452c"; x.fillRect(0, 0, size, size);
+      x.fillStyle = admin ? "#ffffff" : "#ff9ec7";
+      [[50,33.6,0],[50,66.4,0],[33.6,50,Math.PI/2],[66.4,50,Math.PI/2]].forEach(function(pt){
+        x.beginPath();
+        x.ellipse(pt[0]*u, pt[1]*u, 9*u, 13.2*u, pt[2], 0, Math.PI*2);
+        x.fill();
+      });
+      x.beginPath(); x.arc(50*u, 50*u, 13*u, 0, Math.PI*2);
+      x.fillStyle = admin ? "#4e9a2f" : "#ffd76e"; x.fill();
+      if(admin){
+        x.fillStyle = "#ffffff";
+        x.font = "900 " + (17*u) + "px Nunito, Arial, sans-serif";
+        x.textAlign = "center"; x.textBaseline = "middle";
+        x.fillText("A", 50*u, 51*u);
+      }
+      return c.toDataURL("image/png");
+    }
+    var icon192 = iconPNG(192), icon512 = iconPNG(512);
+    var base = "./";
+    try{ base = new URL("./", document.baseURI).href; }catch(e){}
+    var start = admin ? base + "?admin=1" : base;
+    var manifest = {
+      id: start,
+      name: admin ? "Haechi Admin" : "Haechi Premium Store",
+      short_name: admin ? "Haechi Admin" : "Haechi",
+      description: admin ? "Panel admin Haechi Premium Store" : "Order aplikasi premium Haechi, checkout via WhatsApp",
+      start_url: start,
+      scope: base,
+      display: "standalone",
+      background_color: admin ? "#fff0f6" : "#eaf6ee",
+      theme_color: admin ? "#7a1140" : "#17452c",
+      icons: [
+        {src: icon192, sizes: "192x192", type: "image/png", purpose: "any"},
+        {src: icon512, sizes: "512x512", type: "image/png", purpose: "any"},
+        {src: icon512, sizes: "512x512", type: "image/png", purpose: "maskable"}
+      ]
+    };
+    var link = document.getElementById("appManifest");
+    try{
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type: "application/manifest+json"}));
+    }catch(e){
+      link.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+    }
+    document.getElementById("appIcon").href = icon192;
+    document.getElementById("appTouchIcon").href = icon192;
+    document.getElementById("appThemeColor").content = manifest.theme_color;
+    document.getElementById("appAppleTitle").content = manifest.short_name;
+    if(admin) document.title = "Haechi Admin — Panel Toko";
+  }catch(e){ /* manifest bawaan di HTML tetap dipakai */ }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
@@ -46,6 +109,12 @@ main{position:relative;z-index:1}
 .tutorialbtn small{font-weight:800;font-size:13px;opacity:.85;white-space:nowrap}
 .tutorialbtn .chev{font-size:20px;line-height:1;flex:none}
 @media(max-width:480px){.tutorialbtn small{display:none}}
+.installbtn{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;margin:10px auto 0;background:#fff;color:#17452c;border:2px solid rgba(23,69,44,.28);border-radius:24px;padding:12px 18px;font-weight:900;font-size:16.5px;min-height:60px;text-align:left;box-shadow:0 10px 24px rgba(47,125,79,.22)}
+.installbtn svg{width:26px;height:26px;flex:none}
+.installbtn .installtx{flex:1;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.installbtn small{font-weight:800;font-size:12.5px;opacity:.78}
+.installbtn .chev{font-size:20px;line-height:1;flex:none}
+.installbtn.admin{max-width:none;margin:14px 0 0;background:linear-gradient(90deg,#7a1140,#a11a58);color:#fff;border-color:rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(122,17,64,.35)}
 /* search & chips */
 .search{max-width:560px;margin:16px auto 0;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #fff;border-radius:999px;padding:6px 8px 6px 18px;box-shadow:0 10px 26px rgba(70,150,200,.35)}
 .search input{flex:1;border:0;outline:0;font-weight:800;color:var(--ink);min-width:0;background:none}
@@ -132,7 +201,7 @@ footer .credit b{color:#d6337a}
 .badge[hidden]{display:none}
 .badge{position:absolute;top:2px;right:calc(50% - 24px);background:#ff5c93;color:#fff;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 .view{display:none}.view.on{display:block}
-.toast{position:fixed;left:50%;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:#1e5c38;color:#fff;font-weight:900;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 12px 28px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:#1e5c38;color:#fff;font-weight:800;font-size:14.5px;line-height:1.45;padding:13px 18px;border-radius:22px;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 12px 28px rgba(0,0,0,.25);width:max-content;max-width:min(92vw,440px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* loyalty & admin */
 .field select{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 14px;font-weight:800;color:var(--ink);background:#fff;outline:0}
@@ -378,6 +447,7 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
       <p class="sub">Pilih aplikasi premium favoritmu, masukin ke keranjang, lalu checkout langsung ke WhatsApp admin. Gampang banget, kak!</p>
       <div class="paybanner">Payment DANA / QRIS / SPay</div>
       <button class="tutorialbtn" type="button" id="tutorialTopBtn" data-open-sheet="tutorial" data-sound="tutorial" aria-label="Buka tutorial panduan order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5v-7Z" fill="currentColor" stroke="none"/></svg><span class="tlabel">Tutorial Order</span> <small>Panduan cara order</small><span class="chev" aria-hidden="true">›</span></button>
+      <button class="installbtn" type="button" id="installTopBtn" aria-label="Pasang aplikasi Haechi ke layar utama HP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6m-2.6-2.6L12 13l2.6-2.6"/><path d="M11 18.2h2"/></svg><span class="installtx">Pasang Aplikasi<small id="installTopSub">Tambah ke layar utama HP, order makin cepat</small></span><span class="chev" aria-hidden="true">›</span></button>
       <form class="search" id="searchForm">
         <input id="searchHome" type="search" placeholder="Cari Netflix, Canva, Spotify…" aria-label="Cari produk">
         <button type="submit">Cari</button>
@@ -539,6 +609,7 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
   <section class="view" id="view-admin">
     <h2 class="sec" style="margin-top:26px">Admin Haechi</h2>
     <p class="secsub">Khusus admin toko. Katalog, rekapan order, dan stamp loyalty dikelola dari sini.</p>
+    <button class="installbtn admin" type="button" id="installAdminTopBtn" aria-label="Pasang aplikasi admin Haechi ke layar utama HP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6m-2.6-2.6L12 13l2.6-2.6"/><path d="M11 18.2h2"/></svg><span class="installtx">Pasang Aplikasi Admin<small id="installAdminSub">Ikon terpisah dari aplikasi buyer — langsung buka panel admin</small></span><span class="chev" aria-hidden="true">›</span></button>
 
     <div class="panel" id="adminLoginBox" style="margin-top:0">
       <h3 style="margin:0;font-size:18px;font-weight:900">Login admin</h3>
@@ -945,11 +1016,11 @@ function updateCheckout(){
   btn.href = "https://wa.me/"+adm.number+"?text="+encodeURIComponent(text);
 }
 var toastTimer;
-function toast(msg){
+function toast(msg, ms){
   var t = document.getElementById("toast");
   t.textContent = msg; t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, ms || 2200);
 }
 function refresh(){ renderFeatured(); renderAll(); renderChips(); renderCart(); }
 
@@ -2105,7 +2176,7 @@ document.addEventListener("click", function(e){
     closeSheet();
     if(act.indexOf("go:") === 0) go(act.slice(3));
     else if(act.indexOf("sheet:") === 0) setTimeout(function(){ openNamedSheet(act.slice(6)); }, 60);
-    else if(act === "install") installPWA();
+    else if(act === "install") installPWA("buyer");
     return;
   }
   var o = e.target.closest("[data-open-sheet]");
@@ -2476,15 +2547,58 @@ function requestNotif(title, body){
 }
 var deferredInstall = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredInstall = e; });
-function installPWA(){
+function isStandaloneApp(){
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+    || window.navigator.standalone === true;
+}
+function refreshInstallButtons(){
+  if(!isStandaloneApp()) return;
+  var sub = window.__HAECHI_ADMIN__ ? $("installAdminSub") : $("installTopSub");
+  if(sub) sub.textContent = "Sudah terpasang di HP ini";
+}
+function installPWA(mode){
+  mode = mode === "admin" ? "admin" : "buyer";
+  playSound("tap");
+  /* Manifest (nama, ikon, start_url) ditentukan link yang dibuka, jadi
+     pasang admin wajib dari link ?admin=1 dan buyer dari link bersih.
+     Kalau modenya beda, pindah link dulu biar yang terpasang nggak ketuker. */
+  if(mode === "admin" && !window.__HAECHI_ADMIN__){
+    toast("Membuka link admin dulu ya — dari sana tap Pasang Aplikasi Admin biar ikonnya terpisah dari aplikasi buyer.", 4000);
+    setTimeout(function(){ location.assign(location.pathname + "?admin=1"); }, 1000);
+    return;
+  }
+  if(mode === "buyer" && window.__HAECHI_ADMIN__){
+    toast("Ini mode admin — membuka halaman buyer dulu biar aplikasi buyer terpasang terpisah.", 4000);
+    setTimeout(function(){ location.assign(location.pathname); }, 1000);
+    return;
+  }
+  var appName = mode === "admin" ? "Haechi Admin" : "Haechi";
+  if(isStandaloneApp()){
+    toast("Aplikasi " + appName + " sudah terpasang dan lagi dibuka dari layar utama HP ini.", 4000);
+    return;
+  }
   if(deferredInstall){
     deferredInstall["prompt"](); /* PWA install event, bukan dialog prompt */
-    deferredInstall.userChoice.then(function(){ deferredInstall = null; });
+    deferredInstall.userChoice.then(function(choice){
+      deferredInstall = null;
+      if(choice && choice.outcome === "accepted")
+        toast("Aplikasi " + appName + " lagi dipasang — cek layar utama HP ya.", 4000);
+    });
   } else {
-    toast("Di Chrome HP: menu titik tiga > Tambah ke layar utama. Di iPhone Safari: tombol Bagikan > Tambah ke Layar Utama.");
+    toast("Di Chrome HP: menu titik tiga \u22ee > Instal aplikasi / Tambah ke layar utama, namanya \u201c" + appName + "\u201d. Di iPhone Safari: tombol Bagikan > Tambah ke Layar Utama.", 6500);
   }
-  playSound("tap");
 }
+window.addEventListener("appinstalled", function(){
+  toast(window.__HAECHI_ADMIN__
+    ? "Aplikasi Haechi Admin terpasang — ikon plum di layar utama, langsung buka panel admin."
+    : "Aplikasi Haechi terpasang — cek ikonnya di layar utama HP ya, kak.", 4500);
+  refreshInstallButtons();
+});
+var installTopBtn = $("installTopBtn");
+if(installTopBtn) installTopBtn.addEventListener("click", function(){ installPWA("buyer"); });
+var installAdminTopBtn = $("installAdminTopBtn");
+if(installAdminTopBtn) installAdminTopBtn.addEventListener("click", function(){ installPWA("admin"); });
+refreshInstallButtons();
 $("promoClose") && $("promoClose").addEventListener("click", function(){ $("promoBanner").hidden = true; });
 
 /* ---------- voucher keranjang ---------- */
@@ -2825,11 +2939,11 @@ function buildAdmin(){
       + '<div class="togglerow"><div class="tx"><b>Notifikasi promo</b><small>Info promo toko di panel notifikasi HP. Terbitkan promonya di menu Promo.</small></div>'
       + '<button type="button" class="switch" id="admPromoSwitch" role="switch" aria-checked="false" aria-label="Notifikasi promo"></button></div>'
       + '<button class="bigbtn" type="button" id="admNotifPermBtn">Izinkan notifikasi &amp; tes demo</button>'
-      + '<button class="bigbtn pink" type="button" id="admInstallBtn">Pasang aplikasi (PWA)</button>')
+      + '<button class="bigbtn pink" type="button" id="admInstallBtn">Pasang Aplikasi Admin</button>')
     + adminPanelHTML("setup","Setup database","Satu file ini sudah tertanam semua asetnya buat upload ke GitHub haechistore/order. SQL di bawah juga tertanam: download, paste ke Supabase SQL Editor project Haechi, Run. SQL v2 menambah tabel klaim, rekap akun, testimoni, wording, dan promo.",
       '<div class="btnrow"><button class="smallbtn green" type="button" id="downloadSqlBtn2">Download SQL lengkap (v1 + v2)</button>'
       + '<button class="smallbtn" type="button" id="copySqlBtn">Copy SQL v2 saja</button></div>'
-      + '<p class="mut" style="margin-top:12px">Link buyer: <b>haechistore.github.io/order</b> — link admin: <b>haechistore.github.io/order/?admin=1</b>. Akun GitHub dan Supabase pakai milik Belle sendiri sebelum serah terima, lalu Belle ganti passwordnya.</p>'
+      + '<p class="mut" style="margin-top:12px">Link buyer: <b>haechistore.github.io/order</b> — link admin: <b>haechistore.github.io/order/?admin=1</b>.<br><br><b>Pasang 2 aplikasi terpisah:</b> aplikasi buyer dipasang dari tombol <b>Pasang Aplikasi</b> di Beranda (nama Haechi, ikon bunga pink di hijau tua), aplikasi admin dari tombol <b>Pasang Aplikasi Admin</b> di halaman admin ini (nama Haechi Admin, ikon plum huruf A, langsung membuka panel admin). Pasang satu-satu dari browser HP biar dua-duanya muncul sebagai ikon sendiri di layar utama. Akun GitHub dan Supabase pakai milik Belle sendiri sebelum serah terima, lalu Belle ganti passwordnya.</p>'
       + '<div class="msg" id="setupMsg"></div>');
   bindAdminExtra();
   adminBuilt = true;
@@ -3091,7 +3205,7 @@ function bindAdminExtra(){
   $("admNotifPermBtn").addEventListener("click", function(){
     requestNotif("Order baru masuk (demo)","Contoh notif order buat admin. Badge angka di ikon aplikasi juga dicoba.");
   });
-  $("admInstallBtn").addEventListener("click", installPWA);
+  $("admInstallBtn").addEventListener("click", function(){ installPWA("admin"); });
   bindMusicAdmin();
   $("downloadSqlBtn2").addEventListener("click", downloadSql);
   $("copySqlBtn").addEventListener("click", function(){
