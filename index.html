@@ -2687,12 +2687,32 @@ function showOrderPopup(title, body){
 function savePushToken(token){
   if(!adminSession) return Promise.reject(new Error("Login admin dulu ya."));
   var email = (adminSession.user && adminSession.user.email) || null;
-  return sbFetch("/rest/v1/admin_push_tokens?on_conflict=token", {
-    method:"POST",
-    prefer:"resolution=merge-duplicates,return=minimal",
-    body:{ token:token, admin_email:email,
-           user_agent:String(navigator.userAgent || "").slice(0,300),
-           updated_at:new Date().toISOString() }
+  var ua = String(navigator.userAgent || "").slice(0,300);
+  /* SQL v4: RPC save_my_push_token menyimpan token MILIK user yang login
+     (owner_id diambil dari sesi login di server, bukan dari kiriman web),
+     jadi akun login yang belum terdaftar di tabel admins tetap bisa
+     mendaftarkan HP-nya sendiri. Tabel toko lain tetap terkunci admin. */
+  return sbFetch("/rest/v1/rpc/save_my_push_token", {
+    method:"POST", body:{ p_token:token, p_user_agent:ua }
+  }).catch(function(err){
+    /* Database masih SQL v3 (RPC belum ada): cara lama, hanya jalan
+       kalau akun ini memang admin toko di tabel admins. */
+    if(!isSetupError(err)) throw err;
+    return sbFetch("/rest/v1/admin_push_tokens?on_conflict=token", {
+      method:"POST",
+      prefer:"resolution=merge-duplicates,return=minimal",
+      body:{ token:token, admin_email:email, user_agent:ua,
+             updated_at:new Date().toISOString() }
+    });
+  });
+}
+function deletePushToken(token){
+  return sbFetch("/rest/v1/rpc/delete_my_push_token", {
+    method:"POST", body:{ p_token:token }
+  }).catch(function(err){
+    if(!isSetupError(err)) throw err;
+    return sbFetch("/rest/v1/admin_push_tokens?token=eq." + encodeURIComponent(token),
+      { method:"DELETE", prefer:"return=minimal" });
   });
 }
 function registerFcmToken(){
@@ -2738,7 +2758,9 @@ function enableOrderNotif(){
     if(btn){ btn.disabled = false; btn.textContent = "Izinkan notif order di HP ini"; }
     var m = String(err && err.message || err);
     if(isSetupError(err))
-      m = "Tabel token belum ada — jalankan SQL v3 dulu (menu Setup database), lalu tap Izinkan lagi.";
+      m = "Fungsi simpan token belum ada — jalankan SQL v4 dulu (menu Setup database → Copy SQL v4 notif saja → paste di Supabase SQL Editor → Run), lalu tap Izinkan lagi.";
+    else if(/row-level security|42501|permission denied|violates/i.test(m) || (err && err.status === 403))
+      m = "Token ditolak database karena akun login ini belum terdaftar sebagai admin toko di SQL lama. Jalankan SQL v4 (menu Setup database → Copy SQL v4 notif saja → Supabase SQL Editor → Run), lalu tap Izinkan lagi. SQL v4 hanya mengizinkan simpan token HP sendiri, data toko tetap terkunci admin.";
     else if(/firebase-messaging-sw|404|Failed to register|script/i.test(m))
       m = "File firebase-messaging-sw.js belum ketemu sejajar index.html. Upload file itu ke repo GitHub order (download dari menu Setup database), lalu coba lagi.";
     setNotifStatus("Belum aktif: " + m);
@@ -2752,8 +2774,7 @@ function disableOrderNotif(){
     refreshNotifStatus();
   };
   var delRow = fcmToken && adminSession
-    ? sbFetch("/rest/v1/admin_push_tokens?token=eq." + encodeURIComponent(fcmToken),
-        { method:"DELETE", prefer:"return=minimal" }).catch(function(){})
+    ? deletePushToken(fcmToken).catch(function(){})
     : Promise.resolve();
   delRow.then(function(){
     if(fcmMessaging && fcmMessaging.deleteToken)
@@ -2781,8 +2802,15 @@ function testPushAsli(){
     else
       setNotifStatus("Server jalan, tapi belum ada HP terdaftar. Tap Izinkan notif order di HP ini dulu.");
   }).catch(function(err){
-    setNotifStatus("Tes push gagal: " + err.message
-      + " — cek Edge Function notify-order sudah deploy + secret FIREBASE_SERVICE_ACCOUNT sudah diisi (menu Setup database).");
+    var m = String(err && err.message || err);
+    if(/bukan admin|belum terdaftar token/i.test(m))
+      setNotifStatus("Tes push gagal: " + m
+        + " Perbaikannya berurutan: 1) menu Setup database → Copy SQL v4 notif saja → paste di Supabase SQL Editor → Run. "
+        + "2) Copy kode Edge Function notify-order versi terbaru dari menu yang sama, paste ulang di Supabase Edge Functions, Deploy ulang. "
+        + "3) Balik ke sini, tap Izinkan notif order di HP ini, lalu Tes push asli lagi.");
+    else
+      setNotifStatus("Tes push gagal: " + m
+        + " — cek SQL v4 sudah di-Run, Edge Function notify-order versi terbaru sudah deploy ulang + secret FIREBASE_SERVICE_ACCOUNT sudah diisi (menu Setup database).");
   });
 }
 /* dipanggil setelah login admin: token diperbarui diam-diam kalau izin
@@ -3171,7 +3199,7 @@ function buildAdmin(){
       + '<button class="smallbtn" type="button" id="disableNotifBtn">Matikan di HP ini</button>'
       + '<button class="smallbtn" type="button" id="clearBadgeBtn">Bersihkan badge</button></div>'
       + '<div class="msg" id="notifOrderMsg"></div>'
-      + '<p class="mut" style="margin-top:10px">Syaratnya: file <b>firebase-messaging-sw.js</b> sudah diupload sejajar index.html, SQL v3 sudah di-Run, Edge Function <b>notify-order</b> sudah deploy + secret Firebase terisi. Semua langkahnya ada di menu <b>Setup database</b>. Di iPhone, izinkan dari aplikasi Haechi Admin yang sudah terpasang.</p>'
+      + '<p class="mut" style="margin-top:10px">Syaratnya: file <b>firebase-messaging-sw.js</b> sudah diupload sejajar index.html, SQL <b>v4</b> sudah di-Run (akun login bisa simpan token HP-nya sendiri, data toko tetap terkunci admin), Edge Function <b>notify-order versi terbaru</b> sudah deploy ulang + secret Firebase terisi. Semua langkahnya ada di menu <b>Setup database</b>. Di iPhone, izinkan dari aplikasi Haechi Admin yang sudah terpasang.</p>'
       + '<form id="promoForm" style="margin-top:18px"><div class="field"><label>Judul promo</label><input id="promoJudul" required placeholder="cth: Promo akhir bulan"></div>'
       + '<div class="field"><label>Isi promo</label><textarea id="promoIsi" rows="2" required placeholder="cth: Tanya admin buat harga spesial Netflix bulan ini"></textarea></div>'
       + '<button class="bigbtn" type="submit">Terbitkan promo</button><div class="msg" id="promoMsg"></div></form>'
@@ -3199,10 +3227,12 @@ function buildAdmin(){
       + '<button type="button" class="switch" id="admPromoSwitch" role="switch" aria-checked="false" aria-label="Notifikasi promo"></button></div>'
       + '<button class="bigbtn" type="button" id="admNotifPermBtn">Izinkan notif order di HP ini</button>'
       + '<button class="bigbtn pink" type="button" id="admInstallBtn">Pasang Aplikasi Admin</button>')
-    + adminPanelHTML("setup","Setup database & notif order","SQL tertanam di bawah: download/copy, paste ke Supabase SQL Editor project Haechi, Run. SQL v2 = klaim, rekap akun, testimoni, wording, promo. SQL v3 = tabel token notif order Firebase.",
-      '<div class="btnrow"><button class="smallbtn green" type="button" id="downloadSqlBtn2">Download SQL lengkap (v1 + v2 + v3)</button>'
+    + adminPanelHTML("setup","Setup database & notif order","SQL tertanam di bawah: download/copy, paste ke Supabase SQL Editor project Haechi, Run. SQL v2 = klaim, rekap akun, testimoni, wording, promo. SQL v3 = tabel token notif. SQL v4 = perbaikan token ditolak: user login boleh simpan token HP-nya sendiri (admin toko & data toko tetap aman).",
+      '<div class="btnrow"><button class="smallbtn green" type="button" id="downloadSqlBtn2">Download SQL lengkap (v1 + v2 + v3 + v4)</button>'
       + '<button class="smallbtn" type="button" id="copySqlBtn">Copy SQL v2 saja</button>'
-      + '<button class="smallbtn green" type="button" id="copySqlV3Btn">Copy SQL v3 notif saja</button></div>'
+      + '<button class="smallbtn" type="button" id="copySqlV3Btn">Copy SQL v3 notif saja</button>'
+      + '<button class="smallbtn green" type="button" id="copySqlV4Btn">Copy SQL v4 notif saja</button></div>'
+      + '<p class="mut" style="margin-top:10px"><b>Token notif ditolak / Tes push bilang bukan admin?</b> Tap <b>Copy SQL v4 notif saja</b> di atas → buka Supabase project Haechi → <b>SQL Editor</b> → <b>New query</b> → paste → <b>Run</b> (aman dijalankan ulang, tidak menghapus data). Habis itu copy ulang <b>kode Edge Function notify-order</b> versi terbaru di bawah, paste ulang di Supabase → Edge Functions → notify-order → <b>Deploy</b> ulang. Terakhir balik ke menu Promo &amp; notifikasi order → <b>Izinkan notif order di HP ini</b> → <b>Tes push asli</b>.</p>'
       + '<h4 style="margin:20px 0 0;font-size:16px">Paket upload GitHub repo order — 2 file saja</h4>'
       + '<p class="mut" style="margin:6px 0 0"><b>1. index.html</b> (file web ini) dan <b>2. firebase-messaging-sw.js</b> (download tombol di bawah), dua-duanya di root repo <b>haechistore/order</b>, sejajar. SQL dan Edge Function TIDAK diupload ke GitHub — keduanya dipaste di Supabase.</p>'
       + '<div class="btnrow"><button class="smallbtn green" type="button" id="downloadSwBtn">Download firebase-messaging-sw.js</button>'
@@ -3211,8 +3241,8 @@ function buildAdmin(){
       + '<h4 style="margin:20px 0 0;font-size:16px">Langkah aktifkan notif order Firebase (sekali saja, berurutan)</h4>'
       + '<ol class="setupsteps">'
       + '<li><b>Upload 2 file ke GitHub</b> repo order: index.html + firebase-messaging-sw.js. Tunggu GitHub Pages selesai deploy.</li>'
-      + '<li><b>SQL v3:</b> copy dari tombol di atas, buka Supabase project Haechi → SQL Editor → paste → Run.</li>'
-      + '<li><b>Edge Function:</b> Supabase → Edge Functions → Deploy a new function → Via editor → nama fungsi <b>notify-order</b> → hapus isi bawaan, paste kode dari tombol Copy di atas → matikan <b>Verify JWT</b> (checkout pembeli memakai publishable key, keamanan dijaga di dalam kode) → Deploy.</li>'
+      + '<li><b>SQL v4 (wajib, menggantikan peran v3):</b> tap <b>Copy SQL v4 notif saja</b>, buka Supabase project Haechi → SQL Editor → New query → paste → Run. Ini yang mengizinkan akun login menyimpan token HP-nya sendiri; tabel produk/order/loyalty tetap hanya admin toko.</li>'
+      + '<li><b>Edge Function (yang sudah pernah deploy wajib deploy ulang versi terbaru ini, biar Tes push tidak ditolak):</b> Supabase → Edge Functions → Deploy a new function / buka fungsi <b>notify-order</b> yang sudah ada → Via editor → hapus isi lama, paste kode terbaru dari tombol Copy di atas → matikan <b>Verify JWT</b> (checkout pembeli memakai publishable key, keamanan dijaga di dalam kode) → Deploy.</li>'
       + '<li><b>Secret Firebase (paste sendiri, jangan kirim ke chat):</b> Firebase Console project haechi-store → ikon gerigi Project settings → tab Service accounts → Generate new private key → file JSON terdownload. Lalu Supabase → Edge Functions → Secrets → Add secret: nama <b>FIREBASE_SERVICE_ACCOUNT</b>, isi = seluruh isi file JSON itu → Save. File JSON jangan diupload ke GitHub, jangan dikirim ke siapa pun.</li>'
       + '<li><b>HP admin:</b> buka aplikasi Haechi Admin yang sudah terpasang → login → menu Promo &amp; notif order → <b>Izinkan notif order di HP ini</b> → Izinkan → <b>Tes push asli</b>.</li>'
       + '<li><b>Tes beneran:</b> checkout 1 order dari HP/browser lain, HP admin harus bunyi + badge angka naik. Order demo itu bisa dihapus dari Rekapan.</li>'
@@ -3497,6 +3527,11 @@ function bindAdminExtra(){
       showMsg("setupMsg","SQL v3 notif tercopy. Paste ke Supabase SQL Editor lalu Run.",true);
     });
   });
+  $("copySqlV4Btn").addEventListener("click", function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(embeddedText("sqlV4Text")).then(function(){
+      showMsg("setupMsg","SQL v4 notif tercopy. Paste ke Supabase SQL Editor (New query) lalu Run. Habis itu deploy ulang Edge Function notify-order versi terbaru, lalu Izinkan notif + Tes push asli.",true);
+    });
+  });
   $("downloadSwBtn").addEventListener("click", function(){
     downloadTextFile("firebase-messaging-sw.js", embeddedText("fcmSwText"), "text/javascript");
     showMsg("setupMsg","firebase-messaging-sw.js terdownload. Upload ke root repo GitHub order, sejajar index.html.",true);
@@ -3585,7 +3620,7 @@ var SQL_V2 = [
 "notify pgrst, 'reload schema';"
 ].join("\n");
 /* teks tertanam di blok <script type="text/plain"> di akhir file:
-   SQL v3, firebase-messaging-sw.js, Edge Function notify-order */
+   SQL v3, SQL v4, firebase-messaging-sw.js, Edge Function notify-order */
 function embeddedText(id){
   var el = document.getElementById(id);
   return el ? el.textContent.replace(/^\n+/, "").replace(/\s+$/, "") + "\n" : "";
@@ -3599,7 +3634,7 @@ function downloadTextFile(name, text, type){
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
 }
 function downloadSql(){
-  var blob = new Blob([SQL_V1 + "\n\n" + SQL_V2 + "\n\n" + embeddedText("sqlV3Text")], {type:"text/sql"});
+  var blob = new Blob([SQL_V1 + "\n\n" + SQL_V2 + "\n\n" + embeddedText("sqlV3Text") + "\n\n" + embeddedText("sqlV4Text")], {type:"text/sql"});
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "supabase-setup-haechi.sql";
@@ -4063,6 +4098,207 @@ grant select, insert, update, delete
 notify pgrst, 'reload schema';
 </script>
 
+<script type="text/plain" id="sqlV4Text">
+-- ============================================================
+-- HAECHI v4: PERBAIKAN TOKEN NOTIF DITOLAK
+-- Masalah di SQL v3: hanya akun yang terdaftar di tabel admins
+-- yang boleh menyimpan token push. Akun login lain (mis. akun
+-- cadangan/owner yang belum dimasukkan ke admins) ditolak
+-- database, jadi notif tidak pernah aktif dan Tes push gagal.
+--
+-- SQL v4 ini:
+-- * user yang LOGIN boleh menyimpan/menghapus token HP MILIKNYA
+--   SENDIRI saja (owner_id diambil dari sesi login di server);
+-- * TIDAK membuka data toko: produk, order/rekapan, loyalty,
+--   klaim, wording tetap hanya admin toko (public.is_admin());
+-- * TIDAK menambahkan siapa pun ke tabel admins;
+-- * pembeli/anon tetap tidak bisa membaca token sama sekali.
+--
+-- Cara pakai: Supabase project Haechi -> SQL Editor -> New query
+-- -> paste SEMUA isi ini -> Run. Aman dijalankan ulang, tidak
+-- menghapus data. Jalankan setelah SQL v1 (v3 boleh sudah/belum).
+-- PENTING: pastikan Authentication -> Sign In / Providers ->
+-- "Allow new users to sign up" dalam keadaan MATI, supaya hanya
+-- akun yang dibuat owner yang bisa login dan mendaftarkan HP.
+-- ============================================================
+
+-- Tabel admin toko (kalau belum ada; tidak mengisi siapa pun)
+create table if not exists public.admins (
+  id uuid primary key references auth.users(id) on delete cascade,
+  email text,
+  created_at timestamptz not null default now()
+);
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (select 1 from public.admins where id = auth.uid());
+$$;
+
+-- Tabel token push (kalau SQL v3 belum pernah jalan)
+create table if not exists public.admin_push_tokens (
+  id uuid primary key default gen_random_uuid(),
+  token text not null unique,
+  admin_email text,
+  user_agent text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- Pemilik token = user login yang mendaftarkan HP ini
+alter table public.admin_push_tokens
+  add column if not exists owner_id uuid references auth.users(id) on delete cascade;
+
+create index if not exists admin_push_tokens_owner_idx
+  on public.admin_push_tokens (owner_id);
+
+-- Penanda order sudah dinotifkan (dari v3, jaga-jaga belum ada)
+alter table if exists public.orders
+  add column if not exists notified_at timestamptz;
+
+-- Token lama (sebelum v4) diisi pemiliknya dari email yang cocok
+update public.admin_push_tokens t
+set owner_id = u.id
+from auth.users u
+where t.owner_id is null
+  and t.admin_email is not null
+  and lower(u.email) = lower(t.admin_email);
+
+alter table public.admin_push_tokens enable row level security;
+
+-- Ganti policy lama v3 (hanya admin) dengan policy per-pemilik.
+-- Admin toko tetap boleh mengelola semua token.
+drop policy if exists "push_tokens_admin" on public.admin_push_tokens;
+drop policy if exists "push_tokens_select_own_or_admin" on public.admin_push_tokens;
+drop policy if exists "push_tokens_insert_own_or_admin" on public.admin_push_tokens;
+drop policy if exists "push_tokens_update_own_or_admin" on public.admin_push_tokens;
+drop policy if exists "push_tokens_delete_own_or_admin" on public.admin_push_tokens;
+
+create policy "push_tokens_select_own_or_admin" on public.admin_push_tokens
+  for select to authenticated
+  using (
+    public.is_admin()
+    or owner_id = auth.uid()
+    or (owner_id is null
+        and lower(coalesce(admin_email, '')) = lower(coalesce(auth.jwt() ->> 'email', '')))
+  );
+
+create policy "push_tokens_insert_own_or_admin" on public.admin_push_tokens
+  for insert to authenticated
+  with check (
+    auth.uid() is not null
+    and (public.is_admin() or owner_id = auth.uid())
+  );
+
+create policy "push_tokens_update_own_or_admin" on public.admin_push_tokens
+  for update to authenticated
+  using (
+    public.is_admin()
+    or owner_id = auth.uid()
+    or (owner_id is null
+        and lower(coalesce(admin_email, '')) = lower(coalesce(auth.jwt() ->> 'email', '')))
+  )
+  with check (
+    public.is_admin()
+    or owner_id = auth.uid()
+  );
+
+create policy "push_tokens_delete_own_or_admin" on public.admin_push_tokens
+  for delete to authenticated
+  using (
+    public.is_admin()
+    or owner_id = auth.uid()
+    or (owner_id is null
+        and lower(coalesce(admin_email, '')) = lower(coalesce(auth.jwt() ->> 'email', '')))
+  );
+
+-- ---------- RPC simpan/hapus token sendiri ----------
+-- Web memanggil fungsi ini. owner_id & email SELALU diambil dari
+-- sesi login di server (auth.uid()), bukan dari kiriman web, jadi
+-- user tidak bisa menitipkan token atas nama orang lain. Kalau
+-- token yang sama pindah akun di HP yang sama, pemiliknya
+-- diperbarui ke akun yang sedang login.
+drop function if exists public.save_my_push_token(text, text);
+create or replace function public.save_my_push_token(p_token text, p_user_agent text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_email text;
+  v_token text := trim(coalesce(p_token, ''));
+begin
+  if v_uid is null then
+    raise exception 'Login dulu ya, baru izinkan notif order.';
+  end if;
+  if length(v_token) < 20 or length(v_token) > 4096 then
+    raise exception 'Token notif tidak valid.';
+  end if;
+  select u.email into v_email from auth.users u where u.id = v_uid;
+  insert into public.admin_push_tokens (token, owner_id, admin_email, user_agent, updated_at)
+  values (v_token, v_uid, v_email, left(coalesce(p_user_agent, ''), 300), now())
+  on conflict (token) do update
+    set owner_id = excluded.owner_id,
+        admin_email = excluded.admin_email,
+        user_agent = excluded.user_agent,
+        updated_at = now();
+end;
+$$;
+
+drop function if exists public.delete_my_push_token(text);
+create or replace function public.delete_my_push_token(p_token text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_email text;
+begin
+  if v_uid is null then
+    raise exception 'Login dulu ya.';
+  end if;
+  select u.email into v_email from auth.users u where u.id = v_uid;
+  delete from public.admin_push_tokens t
+  where t.token = trim(coalesce(p_token, ''))
+    and (
+      public.is_admin()
+      or t.owner_id = v_uid
+      or (t.owner_id is null
+          and lower(coalesce(t.admin_email, '')) = lower(coalesce(v_email, '')))
+    );
+end;
+$$;
+
+-- ---------- Izin akses API ----------
+revoke all on public.admin_push_tokens from anon;
+grant select, insert, update, delete
+  on public.admin_push_tokens to authenticated;
+revoke execute on function public.save_my_push_token(text, text) from public, anon;
+revoke execute on function public.delete_my_push_token(text) from public, anon;
+grant execute on function public.save_my_push_token(text, text) to authenticated;
+grant execute on function public.delete_my_push_token(text) to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
+notify pgrst, 'reload schema';
+
+-- ============================================================
+-- SELESAI. Langkah berikutnya di web Haechi Admin:
+-- 1. Menu Setup database -> Copy kode Edge Function notify-order
+--    versi terbaru -> paste ulang di Supabase Edge Functions
+--    -> Deploy ulang (biar Tes push menerima pemilik token).
+-- 2. Menu Promo & notifikasi order -> Izinkan notif order di
+--    HP ini -> Izinkan -> Tes push asli.
+-- ============================================================
+</script>
+
 <script type="text/plain" id="fcmSwText">
 // Haechi Premium Store — Firebase Cloud Messaging service worker.
 // File ini WAJIB diupload sejajar index.html di root repo GitHub order,
@@ -4273,7 +4509,7 @@ async function sendToAdmins(
   const rows = await tRes.json().catch(() => []);
   if (!tRes.ok) {
     throw new Error(
-      "Gagal baca tabel admin_push_tokens (SQL v3 sudah di-Run?): " +
+      "Gagal baca tabel admin_push_tokens (SQL v4 sudah di-Run?): " +
         JSON.stringify(rows).slice(0, 200),
     );
   }
@@ -4377,13 +4613,33 @@ Deno.serve(async (req: Request) => {
       if (!uRes.ok || !user?.id) {
         return json({ error: "Tes push wajib login admin." }, 401);
       }
+      // Tes push boleh buat: (a) admin toko di tabel admins, ATAU
+      // (b) user login yang HP-nya sudah terdaftar tokennya sendiri
+      // lewat SQL v4 (owner_id / admin_email = akun login ini).
+      // Akun login tanpa token tetap ditolak, data toko tidak dibuka.
       const aRes = await fetch(
         SUPABASE_URL + "/rest/v1/admins?select=id&id=eq." + user.id,
         { headers: sbHeaders() },
       );
       const admins = await aRes.json().catch(() => []);
-      if (!Array.isArray(admins) || !admins.length) {
-        return json({ error: "Akun ini bukan admin toko." }, 403);
+      let bolehTes = Array.isArray(admins) && admins.length > 0;
+      if (!bolehTes) {
+        const email = String(user.email ?? "").trim().toLowerCase();
+        const tRes = await fetch(
+          SUPABASE_URL +
+            "/rest/v1/admin_push_tokens?select=token&or=(owner_id.eq." +
+            user.id + ",admin_email.eq." + encodeURIComponent(email) +
+            ")&limit=1",
+          { headers: sbHeaders() },
+        );
+        const toks = await tRes.json().catch(() => []);
+        bolehTes = tRes.ok && Array.isArray(toks) && toks.length > 0;
+      }
+      if (!bolehTes) {
+        return json({
+          error:
+            "Akun ini belum terdaftar token notifnya (bukan admin toko di SQL lama). Jalankan SQL v4, tap Izinkan notif order di HP ini, lalu Tes push lagi.",
+        }, 403);
       }
       const out = await sendToAdmins(
         "Tes notif order Haechi",
