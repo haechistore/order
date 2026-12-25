@@ -322,6 +322,31 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
 .forgotbtn{display:block;width:100%;text-align:center;font-weight:900;color:#1778ab;padding:14px;min-height:50px;font-size:15.5px}
 .stamprow{display:flex;align-items:center;gap:12px;background:#fff7fb;border:1.5px dashed #f0a8c8;border-radius:16px;padding:14px 16px;margin-top:14px}
 .stamprow .tx{flex:1}.stamprow b{display:block;color:#7a1140}.stamprow small{color:var(--mut);font-weight:800}
+/* ===== 25 Des sore: kartu produk ringkas, picker bottom sheet, kalender custom ===== */
+.productcard{width:100%;text-align:left;display:block;padding:16px 18px}
+.productcard .cardhead{margin-bottom:0}
+.productcard:active{transform:scale(.99)}
+.cardhead .pname{display:block;font-size:20px;font-weight:900;line-height:1.15}
+.cardhead .cat{display:block}
+.varsummary{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.varsummary span{background:linear-gradient(90deg,#eaf7ff,#ffeef6);border:1.5px solid #fff;color:#2f6b45;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.seevar{background:var(--green);color:#fff;border-radius:999px;padding:9px 16px;font-weight:900;min-height:40px;display:inline-flex;align-items:center;box-shadow:0 5px 12px rgba(90,170,60,.4)}
+.incarttag{color:#b03a6b;font-weight:900;font-size:13px}
+.sheet .cardhead{margin-bottom:2px;padding-right:46px}
+.pickerwrap{z-index:95}
+.pickersearch{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:800;color:var(--ink);background:#fff;outline:0;margin-top:10px;min-height:50px}
+.pickerlist{max-height:54vh;overflow:auto;padding-bottom:6px}
+.pickerlist .menuitem .chev{font-size:18px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.calhead b{font-size:17px;color:#17452c}
+.calnav{width:46px;height:46px;border-radius:50%;background:#eef8f1;border:2px solid #fff;font-weight:900;font-size:20px;color:#2f6b45;flex:none}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.caldow{text-align:center;font-size:12px;font-weight:900;color:var(--mut);padding:4px 0}
+.calday{min-height:46px;border-radius:14px;background:#fff;border:1.5px solid rgba(47,125,79,.16);font-weight:900;color:#17452c}
+.calday.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.calday.today{outline:2.5px solid #ff9ec7;outline-offset:1px}
+.calblank{min-height:46px}
 
 
 </style>
@@ -370,18 +395,14 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
       <button class="quick" type="button" data-go="testimoni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg>All testimonials<small>Kata pembeli</small></button>
       <button class="quick" type="button" data-go="loyalty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>Tukar stamp<small>10 stamp = hadiah</small></button>
     </div>
-    <div class="deluxestrip" id="deluxeStrip">
-      <button class="pillbtn" type="button" id="musicToggleBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span id="musicLabel">Musik latar: mati</span> <span class="tagdeluxe">Deluxe</span></button>
-      <button class="pillbtn" type="button" data-open-sheet="pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/></svg>Suara, tema &amp; notif</button>
-    </div>
     <h2 class="sec">Paling dicari</h2>
-    <p class="secsub">Yang paling sering ditanyain pembeli — harga sesuai pricelist ya, kak.</p>
+    <p class="secsub">Yang paling sering ditanyain pembeli — tap kartunya buat lihat variannya ya, kak.</p>
     <div class="grid" id="featured"></div>
 
     <h2 class="sec">Cara order</h2>
     <p class="secsub">Tiga langkah, langsung nyambung ke admin.</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h4>Pilih varian</h4><p>Tap tombol + Tambah di varian dan durasi yang kamu mau.</p></div>
+      <div class="step"><div class="n">1</div><h4>Tap produknya</h4><p>Kartu produknya ringkas — tap, variannya muncul di bawah. Pilih durasi, lalu + Tambah.</p></div>
       <div class="step"><div class="n">2</div><h4>Cek keranjang</h4><p>Atur jumlahnya, lihat totalnya. Belum bayar apa-apa di sini.</p></div>
       <div class="step"><div class="n">3</div><h4>Checkout WhatsApp</h4><p>Pesananmu terkirim ke admin. Bayar via DANA / QRIS / SPay setelah admin konfirmasi stok.</p></div>
     </div>
@@ -390,7 +411,7 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
   <!-- PRICELIST -->
   <section class="view" id="view-pricelist">
     <h2 class="sec" style="margin-top:26px">Pricelist lengkap</h2>
-    <p class="secsub">Semua produk &amp; varian Haechi Premium Store. Stok bisa berubah — admin konfirmasi dulu sebelum kamu bayar.</p>
+    <p class="secsub">Tap produknya buat lihat varian &amp; harga lengkapnya. Stok bisa berubah — admin konfirmasi dulu sebelum kamu bayar.</p>
     <form class="search" id="searchForm2" style="margin:0 0 4px">
       <input id="searchPL" type="search" placeholder="Cari produk…" aria-label="Cari produk di pricelist">
       <button type="submit">Cari</button>
@@ -426,6 +447,8 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
       </div>
       <div class="field"><label for="buyerName">Nama kamu</label><input id="buyerName" placeholder="cth: Kak Rina" autocomplete="name"></div>
       <div class="field"><label for="buyerWa">Nomor WhatsApp kamu</label><input id="buyerWa" type="tel" inputmode="tel" placeholder="cth: 0812xxxxxxx" autocomplete="tel"></div>
+      <div class="field"><label for="buyerDevice">Merek device kamu</label><input id="buyerDevice" placeholder="cth: Samsung Galaxy A52 / iPhone 13 / laptop" autocomplete="off"></div>
+      <div class="field"><label for="buyerLocation">Lokasi kamu (kota)</label><input id="buyerLocation" placeholder="cth: Jakarta Selatan" autocomplete="address-level2"></div>
       <div class="field"><label for="buyerNote">Catatan buat admin (opsional)</label><textarea id="buyerNote" rows="2" placeholder="cth: buat HP Android ya kak"></textarea></div>
       <div class="field"><label>Checkout ke admin</label>
         <button type="button" class="pickerbtn" id="adminPickerBtn"><span><span id="adminPickerName">Admin Haechi (utama)</span><small id="adminPickerNum">0881-1821-741</small></span><span class="chev">›</span></button></div>
@@ -462,18 +485,13 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
       <div class="msg" id="testiMsg"></div>
     </div>
 
-    <div class="panel">
-      <h3 style="margin:0;font-size:18px;font-weight:900">Upload testimoni bergambar</h3>
-      <p class="mut" style="margin:4px 0 0">Pilih kategori, aplikasi, lalu variannya. Screenshot bukti ordermu otomatis dikasih watermark logo Haechi, tinggal download lalu kirim ke admin.</p>
-      <div data-upload-testi="buyer"></div>
-    </div>
   </section>
 
   <!-- INFO -->
   <section class="view" id="view-info">
     <h2 class="sec" style="margin-top:26px">Info toko</h2>
     <p class="secsub">Haechi Premium Store — Aman • Garansi • Trusted.</p>
-    <div class="infoitem"><h4>Cara order</h4><p id="infoOrderText">Pilih varian di pricelist, masukin ke keranjang, lalu checkout via WhatsApp. Admin akan konfirmasi stok dulu sebelum kamu bayar, jadi nggak ada cerita bayar tapi stok kosong.</p></div>
+    <div class="infoitem"><h4>Cara order</h4><p id="infoOrderText">Tap produk di pricelist, pilih varian yang muncul di bawah, masukin ke keranjang, lalu checkout via WhatsApp. Admin akan konfirmasi stok dulu sebelum kamu bayar, jadi nggak ada cerita bayar tapi stok kosong.</p></div>
     <div class="infoitem"><h4>Pembayaran</h4><p id="infoPaymentText">DANA, QRIS, dan SPay. Detail pembayarannya dikirim admin di WhatsApp setelah stok dikonfirmasi.</p></div>
     <div class="infoitem"><h4>Jam operasional &amp; proses order</h4><p id="infoHoursText">Admin online setiap hari pukul <b>07.00–00.00 WIB</b>. Proses order <b>10 menit–3 jam</b>, maksimal <b>1×24 jam</b> setelah pembayaran terkonfirmasi.</p></div>
     <div class="infoitem"><h4>Garansi</h4><p id="infoWarrantyText">Semua produk bergaransi sesuai ketentuan masing-masing varian. Kalau ada kendala selama masa garansi, chat admin aja — dibantu sampai beres. Klaim garansi diproses <b>2–4 hari</b> ya, kak, jadi mohon ditunggu dengan sabar. Detail garansi per produk tanya admin ya, kak, biar jelas dari awal.</p></div>
@@ -638,6 +656,13 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
     <div id="sheetContent"></div>
   </div>
 </div>
+<div class="sheetwrap pickerwrap" id="pickerWrap" aria-hidden="true">
+  <div class="sheetbg" data-close-picker></div>
+  <div class="sheet" role="dialog" aria-modal="true" id="pickerBox">
+    <div class="grab"></div><button type="button" data-close-picker aria-label="Tutup pilihan" style="position:absolute;top:12px;right:16px;width:40px;height:40px;border-radius:50%;background:#eef8f1;font-weight:900;font-size:18px;color:#17452c">×</button>
+    <div id="pickerContent"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <div class="tourwrap" id="tourWrap" aria-hidden="true">
   <div class="tourhole" id="tourHole"></div>
@@ -743,10 +768,26 @@ function esc(s){ return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":
 function keyOf(p,g,l){ return p+"|"+g+"|"+l; }
 function minPrice(p){ var m=1e9; p.groups.forEach(function(g){g[1].forEach(function(v){if(v[1]<m)m=v[1];});}); return m; }
 
+function variantCount(p){ var n=0; p.groups.forEach(function(g){ n+=g[1].length; }); return n; }
+function inCartQty(product){ var n=0; for(var k in cart) if(cart[k].product===product) n+=cart[k].qty; return n; }
 function cardHTML(p){
-  var h = '<article class="card"><div class="cardhead"><div class="mono" style="background:'+p.color+'">'+esc(p.name.charAt(0))+'</div>'
-    + '<div><h3>'+esc(p.name)+'</h3><div class="cat">'+esc(p.cat)+'</div></div>'
-    + '<div class="from">mulai<b>'+rp(minPrice(p))+'</b></div></div>';
+  var qty = inCartQty(p.name);
+  var chips = p.groups.slice(0,4).map(function(g){ return '<span>'+esc(g[0])+'</span>'; }).join("");
+  if(p.groups.length > 4) chips += '<span>+'+(p.groups.length-4)+' varian lain</span>';
+  return '<button type="button" class="card productcard" data-open-product="'+esc(p.name)+'" aria-label="Lihat varian '+esc(p.name)+'">'
+    + '<span class="cardhead" style="display:flex"><span class="mono" style="background:'+p.color+'">'+esc(p.name.charAt(0))+'</span>'
+    + '<span><span class="pname">'+esc(p.name)+'</span><span class="cat">'+esc(p.cat)+' • '+variantCount(p)+' pilihan</span></span>'
+    + '<span class="from">mulai<b>'+rp(minPrice(p))+'</b></span></span>'
+    + '<span class="varsummary">'+chips+'</span>'
+    + '<span class="cardfoot"><span class="incarttag">'+(qty ? qty+' di keranjang ✓' : '')+'</span>'
+    + '<span class="seevar">Lihat varian ›</span></span></button>';
+}
+var openProductName = null;
+function productSheetHTML(p){
+  var h = '<div class="cardhead"><div class="mono" style="background:'+p.color+'">'+esc(p.name.charAt(0))+'</div>'
+    + '<div><h3 style="margin:0;font-size:21px;font-weight:900">'+esc(p.name)+'</h3><div class="cat">'+esc(p.cat)+'</div></div>'
+    + '<div class="from">mulai<b>'+rp(minPrice(p))+'</b></div></div>'
+    + '<p class="sub">Pilih varian &amp; durasinya, tap + Tambah buat masukin ke keranjang.</p>';
   p.groups.forEach(function(g){
     h += '<div class="grp"><span class="grpname">'+esc(g[0])+'</span>';
     g[1].forEach(function(v){
@@ -757,7 +798,14 @@ function cardHTML(p){
     h += '</div>';
   });
   if(p.note) h += '<div class="note">'+esc(p.note)+'</div>';
-  return h + '</article>';
+  h += '<button class="bigbtn" type="button" data-go="keranjang" data-close-sheet>Lihat keranjang &amp; checkout</button>';
+  return h;
+}
+function openProductSheet(name){
+  var p = PRODUCTS.filter(function(x){ return x.name === name; })[0];
+  if(!p) return;
+  openProductName = name;
+  openSheet(productSheetHTML(p));
 }
 
 function renderFeatured(){
@@ -834,6 +882,8 @@ function cartReceiptData(code){
     code: code || window.__orderCode || "(belum checkout)",
     buyer: (document.getElementById("buyerName").value.trim() || "Tanpa nama"),
     wa: document.getElementById("buyerWa") ? document.getElementById("buyerWa").value.trim() : "",
+    device: document.getElementById("buyerDevice") ? document.getElementById("buyerDevice").value.trim() : "",
+    location: document.getElementById("buyerLocation") ? document.getElementById("buyerLocation").value.trim() : "",
     note: document.getElementById("buyerNote").value.trim(),
     items: keys.map(function(k){ var it=cart[k];
       return {product:it.product, group:it.group, label:it.label, qty:it.qty, price:it.price*1000}; }),
@@ -852,6 +902,8 @@ function updateCheckout(){
   if(!keys.length){ btn.href="#"; return; }
   var name = document.getElementById("buyerName").value.trim() || "Nama Pemesan";
   var waBuyer = document.getElementById("buyerWa") ? document.getElementById("buyerWa").value.trim() : "";
+  var device = document.getElementById("buyerDevice") ? document.getElementById("buyerDevice").value.trim() : "";
+  var lokasi = document.getElementById("buyerLocation") ? document.getElementById("buyerLocation").value.trim() : "";
   var note = document.getElementById("buyerNote").value.trim();
   var loyCode = document.getElementById("buyerLoyCode") ? document.getElementById("buyerLoyCode").value.trim().toUpperCase() : "";
   var parts = {};
@@ -863,6 +915,14 @@ function updateCheckout(){
       +"\n└ harga : "+rp(it.price*it.qty);
   }).join("\n");
   var tpl = (typeof WORDING!=="undefined" && WORDING.checkoutTemplate) || "{pesanan}\nTotal: {total}";
+  /* template lama dari database belum punya placeholder device/lokasi:
+     sisipkan barisnya biar tetap ikut terkirim ke WhatsApp admin */
+  if(tpl.indexOf("{device") < 0 && tpl.indexOf("{lokasi") < 0){
+    if(tpl.indexOf("{waLine}") > -1) tpl = tpl.replace("{waLine}", "{waLine}{deviceLine}{lokasiLine}");
+    else if(tpl.indexOf("{catatanLine}") > -1) tpl = tpl.replace("{catatanLine}", "{deviceLine}{lokasiLine}{catatanLine}");
+    else if(tpl.indexOf("{pesanan}") > -1) tpl = tpl.replace("{pesanan}", "{deviceLine}{lokasiLine}{pesanan}");
+    else tpl += "\n{deviceLine}{lokasiLine}";
+  }
   var vals = {
     "{nama}": name, "{wa}": waBuyer || "-", "{waktu}": waktu,
     "{kode}": window.__orderCode || "-", "{admin}": adm.name,
@@ -871,7 +931,10 @@ function updateCheckout(){
     "{catatan}": note || "-", "{pesanan}": pesanan,
     "{subtotal}": rp(cartTotalK()), "{diskon}": rp(discountK()),
     "{total}": "IDR "+(netTotalK()*1000).toLocaleString("id-ID"),
+    "{device}": device || "-", "{lokasi}": lokasi || "-",
     "{waLine}": waBuyer ? "⊹ nomor WA : "+waBuyer+"\n" : "",
+    "{deviceLine}": device ? "⊹ merek device : "+device+"\n" : "",
+    "{lokasiLine}": lokasi ? "⊹ lokasi : "+lokasi+"\n" : "",
     "{kodeLine}": window.__orderCode ? "⊹ kode order : "+window.__orderCode+"\n" : "",
     "{voucherLine}": VOUCHER.code ? "⊹ voucher : "+VOUCHER.code+" (-"+rp(discountK())+")\n" : "",
     "{stampLine}": stampRedeemOn ? "⊹ tukar stamp : ya, kode kartu "+(loyCode||"-")+" (stamp dipotong admin setelah verifikasi)\n" : "",
@@ -903,12 +966,18 @@ document.addEventListener("click", function(e){
   if(chip){ activeCat = chip.dataset.cat; renderChips(); renderAll();
     if(document.getElementById("view-beranda").classList.contains("on")) go("pricelist");
     return; }
+  var prod = e.target.closest("[data-open-product]");
+  if(prod){ openProductSheet(prod.dataset.openProduct); return; }
   var add = e.target.closest("[data-add]");
   if(add){
     var k = add.dataset.add;
-    if(cart[k]){ go("keranjang"); return; }
+    if(cart[k]){ closeSheet(); go("keranjang"); return; }
     cart[k] = {product:add.dataset.p, group:add.dataset.g, label:add.dataset.l, price:+add.dataset.price, qty:1};
     refresh();
+    if(openProductName === add.dataset.p){
+      var pp = PRODUCTS.filter(function(x){ return x.name === openProductName; })[0];
+      if(pp) document.getElementById("sheetContent").innerHTML = productSheetHTML(pp);
+    }
     toast(add.dataset.p+" "+add.dataset.l+" masuk keranjang");
     return;
   }
@@ -1044,6 +1113,8 @@ document.getElementById("checkoutBtn").addEventListener("click", function(e){
     code: window.__orderCode,
     buyer_name: document.getElementById("buyerName").value.trim() || null,
     note: [document.getElementById("buyerWa") && document.getElementById("buyerWa").value.trim() ? "WA: "+document.getElementById("buyerWa").value.trim() : "",
+           document.getElementById("buyerDevice") && document.getElementById("buyerDevice").value.trim() ? "Device: "+document.getElementById("buyerDevice").value.trim() : "",
+           document.getElementById("buyerLocation") && document.getElementById("buyerLocation").value.trim() ? "Lokasi: "+document.getElementById("buyerLocation").value.trim() : "",
            stampRedeemOn ? "Tukar stamp, kode kartu "+loyCode : "",
            document.getElementById("buyerNote").value.trim()].filter(Boolean).join(" • ") || null,
     items: items,
@@ -1610,6 +1681,8 @@ var ICONS = {
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/></svg>',
   db:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
   phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+  volume:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
+  volumeX:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
 };
 function $(id){ return document.getElementById(id); }
@@ -1735,6 +1808,7 @@ document.addEventListener("click", function(e){
   if(b.matches("[data-order-status],[data-qr]")) return playSound("key");
   if(b.matches("[data-theme],[data-tema-tool],[data-glossy],[data-warna-reset]")) return playSound("theme");
   if(b.id === "checkoutBtn" || b.matches(".wabtn")) return playSound("checkout");
+  if(b.matches("[data-open-product]")) return playSound("sheet");
   if(b.matches("[data-go],[data-cat],[data-open-menu],[data-menu-act],[data-admin-menu],[data-admin-back],.tab,.menuitem,.adminmenu")) return playSound("nav");
   if(b.matches('[data-open-sheet="tukar"]')) return playSound("stamp");
   if(b.matches('[data-open-sheet="klaim"]')) return playSound("claim");
@@ -1782,25 +1856,211 @@ function setMusic(on){
   if(lbl) lbl.textContent = "Musik latar: " + (on ? ("nyala" + (customMusic.name ? " — "+customMusic.name : "")) : "mati");
   document.querySelectorAll("[data-music-switch]").forEach(function(s){ s.classList.toggle("on", on); s.setAttribute("aria-checked", on); });
 }
-document.addEventListener("click", function(e){
-  if(e.target.closest("#musicToggleBtn")) setMusic(!musicOn);
-});
 
 /* ---------- bottom sheet ---------- */
 function openSheet(html){
   $("sheetContent").innerHTML = html;
+  enhancePickers($("sheetContent"));
   $("sheetWrap").classList.add("open");
   $("sheetWrap").setAttribute("aria-hidden","false");
   /* suara sheet dimainkan handler klik di atas, biar nggak dobel */
 }
 function closeSheet(){
+  openProductName = null;
   $("sheetWrap").classList.remove("open");
   $("sheetWrap").setAttribute("aria-hidden","true");
 }
 document.addEventListener("click", function(e){
   if(e.target.closest("[data-close-sheet]")) closeSheet();
 });
-document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Escape") return;
+  if($("pickerWrap").classList.contains("open")) closePickerSheet();
+  else closeSheet();
+});
+
+/* ---------- picker bottom sheet: pengganti dropdown bawaan HP ----------
+   Semua <select> dan input tanggal disembunyikan, diganti tombol
+   satu gaya web yang membuka pilihan di bottom sheet (overlay di
+   atas sheet utama, jadi form di sheet nggak hilang). Nilai tetap
+   dibaca dari elemen aslinya, jadi logika lama nggak berubah. */
+var pickerOnPick = null, pickerOptions = [], pickerCurrent = "";
+function closePickerSheet(){
+  $("pickerWrap").classList.remove("open");
+  $("pickerWrap").setAttribute("aria-hidden","true");
+  pickerOnPick = null;
+}
+function renderPickerList(filter){
+  var q = (filter || "").trim().toLowerCase();
+  var list = pickerOptions.filter(function(o){ return !q || o.label.toLowerCase().indexOf(q) > -1; });
+  $("pickerList").innerHTML = list.length ? list.map(function(o){
+    var on = String(o.value) === String(pickerCurrent);
+    return '<button class="menuitem" type="button" data-pick-value="'+esc(String(o.value))+'" aria-pressed="'+on+'">'
+      + '<span>'+esc(o.label)+'</span><span class="chev">'+(on ? "✓" : "›")+'</span></button>';
+  }).join("") : '<p class="mut" style="margin-top:14px">Pilihannya nggak ketemu, kak.</p>';
+  $("pickerList").querySelectorAll("[data-pick-value]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.dataset.pickValue, cb = pickerOnPick;
+      closePickerSheet();
+      if(cb) cb(v);
+    });
+  });
+}
+function openPickerSheet(title, options, current, onPick){
+  pickerOptions = options; pickerCurrent = current; pickerOnPick = onPick;
+  $("pickerContent").innerHTML = '<h3>'+esc(title)+'</h3><p class="sub">Tap salah satu pilihan di bawah ini.</p>'
+    + (options.length > 8 ? '<input class="pickersearch" id="pickerSearch" type="search" placeholder="Cari pilihan…" aria-label="Cari pilihan">' : '')
+    + '<div class="pickerlist" id="pickerList"></div>';
+  renderPickerList("");
+  var search = $("pickerSearch");
+  if(search) search.addEventListener("input", function(){ renderPickerList(this.value); });
+  $("pickerWrap").classList.add("open");
+  $("pickerWrap").setAttribute("aria-hidden","false");
+  playSound("sheet");
+}
+document.addEventListener("click", function(e){
+  if(e.target.closest("[data-close-picker]")) closePickerSheet();
+});
+function pickerTitleFor(el){
+  var field = el.closest(".field");
+  var lab = field ? field.querySelector("label") : null;
+  return lab ? lab.textContent.trim() : "Pilih";
+}
+function syncPickerBtn(sel){
+  var btn = sel.parentNode ? sel.parentNode.querySelector('[data-picker-for="'+sel.id+'"]') : null;
+  if(!btn) return;
+  var opt = sel.options[sel.selectedIndex];
+  btn.querySelector("[data-picker-label]").textContent = opt ? opt.textContent : "Pilih";
+}
+function enhanceSelect(sel){
+  if(sel.dataset.pickerDone || !sel.id) return;
+  sel.dataset.pickerDone = "1";
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "pickerbtn";
+  btn.dataset.pickerFor = sel.id;
+  btn.setAttribute("aria-haspopup","dialog");
+  btn.innerHTML = '<span data-picker-label>Pilih</span><span class="chev">⌄</span>';
+  sel.parentNode.insertBefore(btn, sel);
+  sel.classList.add("hp");
+  sel.setAttribute("aria-hidden","true");
+  sel.tabIndex = -1;
+  var field = sel.closest(".field");
+  var lab = field ? field.querySelector("label") : null;
+  if(lab){ lab.removeAttribute("for"); lab.style.cursor = "pointer";
+    lab.addEventListener("click", function(){ btn.click(); }); }
+  btn.addEventListener("click", function(){
+    var opts = Array.prototype.map.call(sel.options, function(o){
+      return { value:o.value, label:o.textContent };
+    });
+    if(!opts.length){ toast("Pilihannya belum ada, kak"); return; }
+    openPickerSheet(pickerTitleFor(sel), opts, sel.value, function(v){
+      sel.value = v;
+      syncPickerBtn(sel);
+      sel.dispatchEvent(new Event("change", {bubbles:true}));
+      sel.dispatchEvent(new Event("input", {bubbles:true}));
+      playSound("success");
+    });
+  });
+  sel.addEventListener("change", function(){ syncPickerBtn(sel); });
+  if(window.MutationObserver)
+    new MutationObserver(function(){ syncPickerBtn(sel); }).observe(sel, {childList:true});
+  syncPickerBtn(sel);
+}
+/* kalender custom satu gaya web, pengganti pemilih tanggal bawaan HP */
+var CAL_MONTHS = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+var calState = null;
+function calIso(y,m,d){ return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"); }
+function fmtCalLabel(iso){
+  if(!iso) return "Pilih tanggal";
+  var pt = iso.split("-");
+  return (+pt[2])+" "+CAL_MONTHS[+pt[1]-1]+" "+pt[0];
+}
+function renderCalendar(){
+  var y = calState.y, m = calState.m;
+  var first = new Date(y, m, 1).getDay(); /* 0 = Minggu */
+  var days = new Date(y, m+1, 0).getDate();
+  var today = new Date(), todayIso = calIso(today.getFullYear(), today.getMonth(), today.getDate());
+  var h = '<h3>'+esc(calState.title)+'</h3><p class="sub">Tap tanggalnya di kalender ini.</p>'
+    + '<div class="calhead"><button type="button" class="calnav" data-cal-nav="-1" aria-label="Bulan sebelumnya">‹</button>'
+    + '<b>'+CAL_MONTHS[m]+' '+y+'</b>'
+    + '<button type="button" class="calnav" data-cal-nav="1" aria-label="Bulan berikutnya">›</button></div>'
+    + '<div class="calgrid">'
+    + ["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(function(d){ return '<span class="caldow">'+d+'</span>'; }).join("");
+  for(var i=0;i<first;i++) h += '<span class="calblank"></span>';
+  for(var d=1;d<=days;d++){
+    var iso = calIso(y,m,d);
+    h += '<button type="button" class="calday'+(iso===calState.current?" on":"")+(iso===todayIso?" today":"")+'" data-cal-day="'+iso+'">'+d+'</button>';
+  }
+  h += '</div><div class="btnrow">'
+    + '<button class="smallbtn green" type="button" data-cal-day="'+todayIso+'">Hari ini</button>'
+    + (calState.current ? '<button class="smallbtn red" type="button" data-cal-clear>Hapus tanggal</button>' : '')
+    + '</div>';
+  $("pickerContent").innerHTML = h;
+  $("pickerContent").querySelectorAll("[data-cal-nav]").forEach(function(b){
+    b.addEventListener("click", function(){
+      calState.m += +b.dataset.calNav;
+      if(calState.m < 0){ calState.m = 11; calState.y--; }
+      if(calState.m > 11){ calState.m = 0; calState.y++; }
+      renderCalendar(); playSound("tap");
+    });
+  });
+  $("pickerContent").querySelectorAll("[data-cal-day]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var cb = calState.onPick, v = b.dataset.calDay;
+      closePickerSheet();
+      if(cb) cb(v);
+    });
+  });
+  var clr = $("pickerContent").querySelector("[data-cal-clear]");
+  if(clr) clr.addEventListener("click", function(){
+    var cb = calState.onPick;
+    closePickerSheet();
+    if(cb) cb("");
+  });
+}
+function openCalendarSheet(title, current, onPick){
+  var base = current ? current.split("-") : null;
+  var now = new Date();
+  calState = { title:title, current:current || "", onPick:onPick,
+    y: base ? +base[0] : now.getFullYear(), m: base ? +base[1]-1 : now.getMonth() };
+  renderCalendar();
+  $("pickerWrap").classList.add("open");
+  $("pickerWrap").setAttribute("aria-hidden","false");
+  playSound("sheet");
+}
+function enhanceDateInput(inp){
+  if(inp.dataset.pickerDone || !inp.id) return;
+  inp.dataset.pickerDone = "1";
+  inp.removeAttribute("required"); /* validasi manual, input aslinya disembunyikan */
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "pickerbtn";
+  btn.dataset.pickerFor = inp.id;
+  btn.setAttribute("aria-haspopup","dialog");
+  btn.innerHTML = '<span data-picker-label>'+esc(fmtCalLabel(inp.value))+'</span><span class="chev">⌄</span>';
+  inp.parentNode.insertBefore(btn, inp);
+  inp.classList.add("hp");
+  inp.setAttribute("aria-hidden","true");
+  inp.tabIndex = -1;
+  var field = inp.closest(".field");
+  var lab = field ? field.querySelector("label") : null;
+  if(lab){ lab.removeAttribute("for"); lab.style.cursor = "pointer";
+    lab.addEventListener("click", function(){ btn.click(); }); }
+  btn.addEventListener("click", function(){
+    openCalendarSheet(pickerTitleFor(inp), inp.value, function(v){
+      inp.value = v;
+      btn.querySelector("[data-picker-label]").textContent = fmtCalLabel(v);
+      inp.dispatchEvent(new Event("change", {bubbles:true}));
+      inp.dispatchEvent(new Event("input", {bubbles:true}));
+      playSound("success");
+    });
+  });
+}
+function enhancePickers(root){
+  if(!root || !root.querySelectorAll) return;
+  root.querySelectorAll("select").forEach(enhanceSelect);
+  root.querySelectorAll('input[type="date"]').forEach(enhanceDateInput);
+}
+
 function productOptions(sel){
   return PRODUCTS.map(function(p){ return '<option'+(p.name===sel?" selected":"")+'>'+esc(p.name)+'</option>'; }).join("");
 }
@@ -1819,13 +2079,12 @@ function menuSheetHTML(){
     ["shield","Klaim garansi","Akun bermasalah selama masa garansi","sheet:klaim"],
     ["key","Cek akun","Kode akses, status, sisa masa aktif","sheet:cekakun"],
     ["star","All testimonials","Kata pembeli Haechi","go:testimoni"],
-    ["img","Upload testimoni","Screenshot + watermark logo Haechi","go:testimoni"],
-    ["book","Tutorial panduan order","Fitur Deluxe, bisa dimatikan","sheet:tutorial"],
-    ["palette","Tema & warna per menu","Palet glossy, ganti sesukamu","sheet:tema"],
-    ["gear","Suara, musik & notifikasi","Mute, musik Deluxe, izin notif","sheet:pengaturan"],
+    ["book","Tutorial order","Panduan cara order, langkah demi langkah","sheet:tutorial"],
+    [soundOn ? "volume" : "volumeX", soundOn ? "Mute suara" : "Suara mati — nyalakan lagi",
+      soundOn ? "Matikan suara klik tombol" : "Nyalakan suara klik tombol","mute"],
     ["phone","Pasang aplikasi (PWA)","Tambah ke layar utama HP","install"]
   ];
-  return '<h3>Menu Haechi</h3><p class="sub">Semua layanan toko dalam satu tempat.</p>'
+  return '<h3>Menu Haechi</h3><p class="sub">Layanan toko dalam satu tempat.</p>'
     + items.map(function(it){
         return '<button class="menuitem" type="button" data-menu-act="'+it[3]+'">'+ICONS[it[0]]
           + '<span>'+it[1]+'<small>'+it[2]+'</small></span><span class="chev">›</span></button>';
@@ -1835,6 +2094,14 @@ document.addEventListener("click", function(e){
   var m = e.target.closest("[data-menu-act]");
   if(m){
     var act = m.dataset.menuAct;
+    if(act === "mute"){
+      soundOn = !soundOn;
+      if(!soundOn && musicOn) setMusic(false);
+      openSheet(menuSheetHTML());
+      toast(soundOn ? "Suara klik nyala lagi" : "Suara klik mati (mute)");
+      if(soundOn) playSound("success");
+      return;
+    }
     closeSheet();
     if(act.indexOf("go:") === 0) go(act.slice(3));
     else if(act.indexOf("sheet:") === 0) setTimeout(function(){ openNamedSheet(act.slice(6)); }, 60);
@@ -1850,8 +2117,6 @@ function openNamedSheet(name){
   if(name === "cekakun") return openSheet(cekAkunSheetHTML()), bindCekAkun();
   if(name === "tukar") return openSheet(tukarSheetHTML()), bindTukar();
   if(name === "tutorial") return startTour();
-  if(name === "tema") return openSheet(temaSheetHTML("buyer")), bindTemaTool("buyer");
-  if(name === "pengaturan") return openSheet(pengaturanSheetHTML()), bindPengaturan();
 }
 
 /* ---------- 1. klaim garansi ---------- */
@@ -1869,14 +2134,14 @@ var WORDING = {
   admin2Name:"", admin2Number:"",
   telegramHandle:"@testihaechistore", telegramLink:"https://t.me/testihaechistore",
   instagramHandle:"", instagramLink:"",
-  infoOrder:"Pilih varian di pricelist, masukin ke keranjang, lalu checkout via WhatsApp. Admin akan konfirmasi stok dulu sebelum kamu bayar, jadi nggak ada cerita bayar tapi stok kosong.",
+  infoOrder:"Tap produk di pricelist, pilih varian yang muncul di bawah, masukin ke keranjang, lalu checkout via WhatsApp. Admin akan konfirmasi stok dulu sebelum kamu bayar, jadi nggak ada cerita bayar tapi stok kosong.",
   infoPayment:"DANA, QRIS, dan SPay. Detail pembayarannya dikirim admin di WhatsApp setelah stok dikonfirmasi.",
   infoHours:"Admin online setiap hari pukul 07.00\u201300.00 WIB. Proses order 10 menit\u20133 jam, maksimal 1\u00d724 jam setelah pembayaran terkonfirmasi.",
   infoWarranty:"Semua produk bergaransi sesuai ketentuan masing-masing varian. Kalau ada kendala selama masa garansi, chat admin aja \u2014 dibantu sampai beres. Klaim garansi diproses 2\u20134 hari ya, kak, jadi mohon ditunggu dengan sabar. Detail garansi per produk tanya admin ya, kak, biar jelas dari awal.",
   infoLoyalty:"Daftar gratis di tab Loyalty, kumpulin stamp tiap belanja, 10 stamp bisa ditukar hadiah dari admin. Tunjukin QR / kode kartumu ke admin pas order ya, kak.",
   footerText:"Aman \u2022 Garansi \u2022 Trusted \u2014 Payment DANA / QRIS / SPay"
 };
-WORDING.checkoutTemplate = "𓆩♡𓆪  ⋆｡˚ 𝐇𝐚𝐞𝐜𝐡𝐢 𝐒𝐭𝐨𝐫𝐞 𝐁𝐢𝐥𝐥 𓂃 ࣪˖ ִֶָ𐀔\n୨୧ ────── ୨ৎ ────── ୨୧\n\n꒰ა ♡ ໒꒱  hello, thank you for ordering!\nyour happiness is our little sunshine 𓍯\n\n୨୧  payment details 𓂃 ࣪˖\n⊹ payment : DANA / QRIS / SPay\n\n𐙚  order information\n⊹ nama : {nama}\n⊹ waktu : {waktu}\n{waLine}{kodeLine}{voucherLine}{stampLine}{catatanLine}𓇼  order details 𓂃\n{pesanan}\n\n୨ৎ ─────────────── ୨ৎ\n꒰ა  total payment : {total}  ໒꒱\n୨ৎ ─────────────── ୨ৎ\n\n૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა thank you for trusting us!\nhope you enjoy your purchase and have a lovely day ♡\n\n𓂃 ࣪˖ ִֶָ𐀔 with love,\n𝐇𝐚𝐞𝐜𝐡𝐢 𝐒𝐭𝐨𝐫𝐞 𓆩♡𓆪";
+WORDING.checkoutTemplate = "𓆩♡𓆪  ⋆｡˚ 𝐇𝐚𝐞𝐜𝐡𝐢 𝐒𝐭𝐨𝐫𝐞 𝐁𝐢𝐥𝐥 𓂃 ࣪˖ ִֶָ𐀔\n୨୧ ────── ୨ৎ ────── ୨୧\n\n꒰ა ♡ ໒꒱  hello, thank you for ordering!\nyour happiness is our little sunshine 𓍯\n\n୨୧  payment details 𓂃 ࣪˖\n⊹ payment : DANA / QRIS / SPay\n\n𐙚  order information\n⊹ nama : {nama}\n⊹ waktu : {waktu}\n{waLine}{deviceLine}{lokasiLine}{kodeLine}{voucherLine}{stampLine}{catatanLine}𓇼  order details 𓂃\n{pesanan}\n\n୨ৎ ─────────────── ୨ৎ\n꒰ა  total payment : {total}  ໒꒱\n୨ৎ ─────────────── ୨ৎ\n\n૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა thank you for trusting us!\nhope you enjoy your purchase and have a lovely day ♡\n\n𓂃 ࣪˖ ִֶָ𐀔 with love,\n𝐇𝐚𝐞𝐜𝐡𝐢 𝐒𝐭𝐨𝐫𝐞 𓆩♡𓆪";
 function klaimSheetHTML(){
   return '<h3>Klaim garansi</h3><p class="sub">Isi datanya, klaimmu terkirim ke admin lewat WhatsApp. Cukup email akun ya, kak — admin tidak pernah minta password atau PIN profil. Klaim diproses 2–4 hari.</p>'
     + '<form id="klaimForm">'
@@ -2002,11 +2267,11 @@ var TOUR = [
    body:"Ketik nama aplikasinya di kolom ini, misalnya Netflix atau Canva, lalu tap Cari. Langsung ketemu, nggak perlu scroll jauh."},
   {view:"beranda", sel:"#homeChips", title:"Pilih kategori",
    body:"Atau saring pakai kategori: Streaming, AI & Kerja, Desain & Edit, Musik. Tap salah satu, isi pricelist-nya langsung menyesuaikan."},
-  {view:"beranda", sel:"#featured .card", title:"Satu kartu, satu aplikasi",
-   body:"Setiap kartu itu satu aplikasi. Di bagian atas kartu ada nama, kategori, dan harga mulai dari yang paling murah."},
-  {view:"beranda", sel:"#featured .card .grp", title:"Pilih varian",
-   body:"Di dalam kartu ada pilihan varian, contohnya 1P1U atau Privat. Sharing lebih murah karena dipakai bareng pembeli lain, privat khusus buat kamu sendiri."},
-  {view:"beranda", sel:"#featured .card .vrow", title:"Pilih durasi",
+  {view:"beranda", sel:"#featured .card", title:"Tap kartunya dulu",
+   body:"Kartu produknya ringkas biar nggak penuh: nama, kategori, harga mulai, dan ringkasan varian. Tap kartunya, pilihan lengkapnya muncul di bawah."},
+  {view:"beranda", sel:"#sheetContent .grp", fixed:true, openProduct:true, title:"Pilih varian",
+   body:"Nah, ini variannya, contohnya 1P1U atau Privat. Sharing lebih murah karena dipakai bareng pembeli lain, privat khusus buat kamu sendiri."},
+  {view:"beranda", sel:"#sheetContent .vrow", fixed:true, openProduct:true, title:"Pilih durasi",
    body:"Di bawah varian ada durasi beserta harganya. Tap + Tambah di durasi yang cocok, itemnya langsung masuk keranjang."},
   {view:"keranjang", sel:"#cartList .cartitem", title:"Atur jumlah & cek total",
    body:"Di keranjang, atur jumlah pakai tombol − dan +. Total harganya langsung kehitung di bawah. Punya kode voucher dari admin? Masukkan sekalian ya, kak."},
@@ -2055,6 +2320,10 @@ function tourPosition(){
 function tourShow(i){
   tourStep = Math.max(0, Math.min(i, TOUR.length - 1));
   var st = TOUR[tourStep];
+  if(st.openProduct){
+    var fp = PRODUCTS.filter(function(x){ return x.name === "Netflix"; })[0] || PRODUCTS[0];
+    if(fp) openProductSheet(fp.name);
+  } else closeSheet();
   if(st.view === "keranjang") tourEnsureExample();
   var viewEl = $("view-" + st.view);
   if(viewEl && !viewEl.classList.contains("on")) go(st.view);
@@ -2094,6 +2363,7 @@ function startTour(){
 }
 function endTour(finished){
   tourOn = false;
+  closeSheet();
   var wrap = $("tourWrap");
   wrap.classList.remove("on", "glide"); wrap.setAttribute("aria-hidden", "true");
   tourDropExample();
@@ -2138,10 +2408,6 @@ go = function(view){
   applyMenuColor(view);
   if(view === "admin" && adminSession) showAdminPanel(null);
 };
-function temaSheetHTML(scope){
-  return '<h3>Tema & warna per menu</h3><p class="sub">Pilih tema toko, atau ubah warna menu satu-satu pakai palet glossy di bawah.</p>'
-    + '<div data-tema-tool="'+scope+'"></div>';
-}
 function temaToolHTML(scope){
   return '<div class="themegrid">' + THEMES.map(function(t,i){
       return '<button type="button" class="themebtn" data-theme="'+i+'" style="background:'+t[2]+';color:'+t[3]+'">'+t[0]+'</button>';
@@ -2161,6 +2427,7 @@ function bindTemaTool(scope){
   var host = document.querySelector('[data-tema-tool="'+scope+'"]');
   if(!host) return;
   if(!host.innerHTML) host.innerHTML = temaToolHTML(scope);
+  enhancePickers(host);
   host.querySelectorAll("[data-theme]").forEach(function(b){
     b.onclick = function(){
       var t = THEMES[+b.dataset.theme];
@@ -2191,44 +2458,8 @@ function bindTemaTool(scope){
   };
 }
 
-/* ---------- pengaturan: suara/mute, musik, notif, promo, PWA ---------- */
+/* ---------- notif promo & PWA (pengaturannya di admin) ---------- */
 var notifPromoOn = false;
-function pengaturanSheetHTML(){
-  return '<h3>Suara, musik & notifikasi</h3><p class="sub">Semua bisa dimatikan. Musik latar dan tutorial adalah fitur Deluxe (demo di web ini).</p>'
-    + '<div class="togglerow"><div class="tx"><b>Suara klik tombol</b><small>Suara beda tiap tombol: tambah, checkout, klaim, stamp.</small></div>'
-    + '<button type="button" class="switch'+(soundOn?" on":"")+'" id="soundSwitch" role="switch" aria-checked="'+soundOn+'" aria-label="Suara klik"></button></div>'
-    + '<div class="togglerow"><div class="tx"><b>Musik latar Deluxe</b><small>'+(customMusic.name ? "Musik pilihan owner: "+esc(customMusic.name) : "Nada lembut bawaan web, tanpa file tambahan.")+'</small></div>'
-    + '<button type="button" class="switch'+(musicOn?" on":"")+'" data-music-switch role="switch" aria-checked="'+musicOn+'" aria-label="Musik latar"></button></div>'
-    + '<div class="togglerow"><div class="tx"><b>Tutorial panduan order Deluxe</b><small>Tombol Tutorial Order di atas Beranda.</small></div>'
-    + '<button type="button" class="switch'+(!tutorialOff?" on":"")+'" id="tutSwitch" role="switch" aria-checked="'+(!tutorialOff)+'" aria-label="Tutorial"></button></div>'
-    + '<div class="togglerow"><div class="tx"><b>Notifikasi promo</b><small>Info promo toko di panel notifikasi HP.</small></div>'
-    + '<button type="button" class="switch'+(notifPromoOn?" on":"")+'" id="promoSwitch" role="switch" aria-checked="'+notifPromoOn+'" aria-label="Notifikasi promo"></button></div>'
-    + '<button class="bigbtn" type="button" id="notifPermBtn">Izinkan notifikasi & tes demo</button>'
-    + '<button class="bigbtn pink" type="button" id="installBtn2">Pasang aplikasi ke layar utama (PWA)</button>'
-    + '<div class="msg" id="setMsg"></div>';
-}
-function bindPengaturan(){
-  $("soundSwitch").addEventListener("click", function(){
-    soundOn = !soundOn;
-    this.classList.toggle("on", soundOn); this.setAttribute("aria-checked", soundOn);
-    if(!soundOn && musicOn) setMusic(false);
-    if(soundOn) playSound("success");
-    toast(soundOn ? "Suara klik nyala" : "Suara klik mati (mute)");
-  });
-  document.querySelector("[data-music-switch]").addEventListener("click", function(){ setMusic(!musicOn); });
-  $("tutSwitch").addEventListener("click", function(){
-    tutorialOff = !tutorialOff;
-    this.classList.toggle("on", !tutorialOff);
-    applyTutorialVisibility();
-  });
-  $("promoSwitch").addEventListener("click", function(){
-    notifPromoOn = !notifPromoOn;
-    this.classList.toggle("on", notifPromoOn);
-    if(notifPromoOn) requestNotif("Promo Haechi aktif","Nanti promo toko muncul di panel notifikasi HP kamu. Ini contoh demo ya, kak.");
-  });
-  $("notifPermBtn").addEventListener("click", function(){ requestNotif("Order baru masuk (demo)","Contoh notif order buat admin. Badge angka di ikon aplikasi juga dicoba."); });
-  $("installBtn2").addEventListener("click", installPWA);
-}
 function requestNotif(title, body){
   function show(){
     try{
@@ -2344,14 +2575,15 @@ function uploadTestiHTML(scope){
     + '<div class="field"><label>Link arsip Telegram / Google Drive (opsional)</label><input id="wmArchive-'+scope+'" placeholder="cth: t.me/testihaechistore" autocomplete="off"></div>'
     + '<canvas class="wmpreview" id="upCanvas-'+scope+'" hidden></canvas>'
     + '<div class="btnrow"><button class="smallbtn green" type="button" id="upDownload-'+scope+'" disabled>Download hasil watermark</button>'
-    + '<a class="smallbtn" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" id="upWa-'+scope+'" href="#">Kirim info ke admin</a></div>'
-    + '<p class="mut" style="margin-top:8px">Gambar diproses di HP kamu sendiri. Atur posisi, ukuran, transparansi, dan blur-nya, lihat pratinjaunya, lalu download dan lampirkan gambarnya di chat WhatsApp admin. Link arsip ikut tertulis di watermark dan pesan WhatsApp.</p>'
+    + '<a class="smallbtn" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" id="upWa-'+scope+'" href="#">Kirim info via WhatsApp</a></div>'
+    + '<p class="mut" style="margin-top:8px">Gambar diproses di HP kamu sendiri. Atur posisi, ukuran, transparansi, dan blur-nya, lihat pratinjaunya, lalu download dan lampirkan gambarnya di chat WhatsApp. Link arsip ikut tertulis di watermark dan pesan WhatsApp.</p>'
     + '<div class="msg" id="upMsg-'+scope+'"></div>';
 }
 function bindUploadTesti(scope){
   var host = document.querySelector('[data-upload-testi="'+scope+'"]');
   if(!host) return;
   host.innerHTML = uploadTestiHTML(scope);
+  enhancePickers(host);
   wmState[scope] = { img:null, pos:"bawah" };
   var catSel = $("upCat-"+scope), appSel = $("upApp-"+scope), varSel = $("upVar-"+scope);
   function fillApps(){
@@ -2462,7 +2694,7 @@ function bindUploadTesti(scope){
     img.onload = function(){
       wmState[scope].img = img;
       drawWM(); updateWa();
-      showMsg("upMsg-"+scope,"Watermark ditempel. Atur posisi, ukuran, transparansi, blur, caption, dan link arsipnya — pratinjau langsung berubah. Download lalu kirim ke admin ya, kak.",true);
+      showMsg("upMsg-"+scope,"Watermark ditempel. Atur posisi, ukuran, transparansi, blur, caption, dan link arsipnya — pratinjau langsung berubah. Download hasilnya, siap dikirim.",true);
       playSound("testi");
     };
     img.onerror = function(){ showMsg("upMsg-"+scope,"Gambarnya nggak kebaca, coba file lain ya, kak."); };
@@ -2553,7 +2785,7 @@ function buildAdmin(){
       + '<h4 style="margin:20px 0 0;font-size:16px">Semua rekap akun</h4><div id="accountsList"></div>')
     + adminPanelHTML("testimoni","Moderasi testimoni","Testimoni pembeli yang lolos rate limit masuk antrean ini. Setujui biar tampil di All testimonials.",
       '<div class="btnrow"><button class="smallbtn" type="button" id="testiRefreshBtn">Refresh testimoni</button></div><div class="msg" id="adminTestiMsg"></div><div id="adminTestiList"></div>')
-    + adminPanelHTML("uploadtesti","Upload Testi","Sama seperti punya pembeli: pilih kategori, aplikasi, varian, lalu screenshot dikasih watermark logo Haechi.",
+    + adminPanelHTML("uploadtesti","Upload Testi","Khusus admin: pilih kategori, aplikasi, varian, lalu screenshot bukti order dikasih watermark logo Haechi. Pembeli cukup tulis testimoni di halaman Testimoni.",
       '<div data-upload-testi="admin"></div>')
     + adminPanelHTML("voucher","Voucher","Kode diskon yang bisa dipakai pembeli di keranjang. DEMO10 itu contoh demo.",
       '<form id="voucherForm"><div class="field"><label>Kode voucher</label><input id="vouCode" required placeholder="cth: HAECHI5" style="text-transform:uppercase"></div>'
@@ -2590,6 +2822,9 @@ function buildAdmin(){
       + '<div class="msg" id="musicMsg"></div>'
       + '<div class="togglerow"><div class="tx"><b>Suara klik tombol</b><small>Suara beda per tombol, bisa mute.</small></div>'
       + '<button type="button" class="switch'+(soundOn?" on":"")+'" id="admSoundSwitch" role="switch" aria-checked="'+soundOn+'" aria-label="Suara klik"></button></div>'
+      + '<div class="togglerow"><div class="tx"><b>Notifikasi promo</b><small>Info promo toko di panel notifikasi HP. Terbitkan promonya di menu Promo.</small></div>'
+      + '<button type="button" class="switch" id="admPromoSwitch" role="switch" aria-checked="false" aria-label="Notifikasi promo"></button></div>'
+      + '<button class="bigbtn" type="button" id="admNotifPermBtn">Izinkan notifikasi &amp; tes demo</button>'
       + '<button class="bigbtn pink" type="button" id="admInstallBtn">Pasang aplikasi (PWA)</button>')
     + adminPanelHTML("setup","Setup database","Satu file ini sudah tertanam semua asetnya buat upload ke GitHub haechistore/order. SQL di bawah juga tertanam: download, paste ke Supabase SQL Editor project Haechi, Run. SQL v2 menambah tabel klaim, rekap akun, testimoni, wording, dan promo.",
       '<div class="btnrow"><button class="smallbtn green" type="button" id="downloadSqlBtn2">Download SQL lengkap (v1 + v2)</button>'
@@ -2732,7 +2967,7 @@ var WORDING_FIELDS = [
   ["storeName","Nama toko",1],["heroTag","Tagline hero",1],
   ["heroSub","Subjudul hero",2],["payBanner","Banner pembayaran",1],
   ["checkoutNote","Catatan di keranjang (payment & jam operasional)",2],
-  ["checkoutTemplate","Template checkout WhatsApp \u2014 placeholder {nama} {waktu} {pesanan} {total} {subtotal} {diskon} {admin}, baris opsional {waLine} {kodeLine} {voucherLine} {stampLine} {catatanLine}. Ejaannya jangan diubah",8],
+  ["checkoutTemplate","Template checkout WhatsApp \u2014 placeholder {nama} {waktu} {pesanan} {total} {subtotal} {diskon} {admin}, baris opsional {waLine} {deviceLine} {lokasiLine} {kodeLine} {voucherLine} {stampLine} {catatanLine}. Ejaannya jangan diubah",8],
   ["claimTemplate","Template klaim garansi \u2014 placeholder {nama} {produk} {varian} {email} {kendala} {tanggal} {kode}",4],
   ["tukarTemplate","Template tukar stamp \u2014 placeholder {kode} {hadiah}",3],
   ["testiTemplate","Template kirim testimoni bergambar \u2014 placeholder {kategori} {aplikasi} {varian}",3],
@@ -2774,6 +3009,7 @@ function bindAdminExtra(){
   $("accProduct").addEventListener("change", function(){ $("accVariant").innerHTML = variantOptions(this.value); });
   $("accountForm").addEventListener("submit", function(e){
     e.preventDefault();
+    if(!$("accExpires").value){ showMsg("accMsg","Tanggal expired-nya pilih dulu di kalender ya."); playSound("error"); return; }
     var rec = {
       code: genAccessCode(), buyer_name: $("accBuyer").value.trim(),
       phone: $("accPhone").value.trim(), product: $("accProduct").value,
@@ -2845,6 +3081,15 @@ function bindAdminExtra(){
     this.classList.toggle("on", soundOn);
     if(!soundOn && musicOn) setMusic(false);
     if(soundOn) playSound("success");
+  });
+  $("admPromoSwitch").addEventListener("click", function(){
+    notifPromoOn = !notifPromoOn;
+    this.classList.toggle("on", notifPromoOn);
+    this.setAttribute("aria-checked", notifPromoOn);
+    if(notifPromoOn) requestNotif("Promo Haechi aktif","Nanti promo toko muncul di panel notifikasi HP kamu. Ini contoh demo ya, kak.");
+  });
+  $("admNotifPermBtn").addEventListener("click", function(){
+    requestNotif("Order baru masuk (demo)","Contoh notif order buat admin. Badge angka di ikon aplikasi juga dicoba.");
   });
   $("admInstallBtn").addEventListener("click", installPWA);
   bindMusicAdmin();
@@ -3064,7 +3309,7 @@ function receiptCanvas(d){
     lines.push({t: it.product + " — " + it.group + " " + it.label, bold:true});
     lines.push({t: "  " + rpFull(it.price) + " x " + (it.qty || 1), r: rpFull(it.price * (it.qty || 1))});
   });
-  var H = 300 + lines.length * lh + 260 + (d.note ? 70 : 0);
+  var H = 300 + lines.length * lh + 260 + (d.note ? 70 : 0) + (d.device ? lh : 0) + (d.location ? lh : 0);
   var cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
   var ctx = cv.getContext("2d");
@@ -3084,6 +3329,8 @@ function receiptCanvas(d){
   ctx.fillStyle = "#23402a"; ctx.font = "800 25px Nunito, sans-serif";
   ctx.fillText("Pembeli: " + (d.buyer || "Tanpa nama"), pad, y, W-pad*2); y += lh;
   if(d.wa){ ctx.fillText("WhatsApp: " + d.wa, pad, y, W-pad*2); y += lh; }
+  if(d.device){ ctx.fillText("Merek device: " + d.device, pad, y, W-pad*2); y += lh; }
+  if(d.location){ ctx.fillText("Lokasi: " + d.location, pad, y, W-pad*2); y += lh; }
   ctx.fillStyle = "#5c7a63"; ctx.font = "700 23px Nunito, sans-serif";
   ctx.fillText((d.dateText || fmtTime(new Date().toISOString())) + " • Status: " + (d.status || "Belum bayar"), pad, y, W-pad*2); y += lh + 8;
   ctx.strokeStyle = "#cfe5d6"; ctx.setLineDash([8,7]); ctx.lineWidth = 3;
@@ -3132,6 +3379,9 @@ function downloadReceipt(d){
 function receiptText(d){
   var lines = ["Struk order " + ((typeof WORDING!=="undefined" && WORDING.storeName) || "Haechi Premium Store"),
     "Kode: " + d.code, "Pembeli: " + (d.buyer || "Tanpa nama")];
+  if(d.wa) lines.push("WhatsApp: " + d.wa);
+  if(d.device) lines.push("Merek device: " + d.device);
+  if(d.location) lines.push("Lokasi: " + d.location);
   (d.items || []).forEach(function(it){
     lines.push("- " + it.product + " — " + it.group + " " + it.label + " x" + (it.qty||1) + " = " + rpFull(it.price*(it.qty||1)));
   });
@@ -3158,14 +3408,19 @@ document.addEventListener("click", function(e){
   if(!o) return;
   var note = o.note || "";
   var waMatch = note.match(/WA:\s*([0-9+ -]{9,})/);
+  var devMatch = note.match(/Device:\s*([^•]+)/);
+  var locMatch = note.match(/Lokasi:\s*([^•]+)/);
   var subtotal = (o.items || []).reduce(function(s,it){ return s + it.price*(it.qty||1); }, 0);
   openReceiptSheet({
     code:o.code, buyer:o.buyer_name || "Tanpa nama",
     wa: waMatch ? waMatch[1].trim() : "",
+    device: devMatch ? devMatch[1].trim() : "",
+    location: locMatch ? locMatch[1].trim() : "",
     items:o.items || [], subtotal:subtotal,
     discount: Math.max(0, subtotal - (o.total || 0)), voucher:"",
     total:o.total || 0, status:o.status,
-    note: note.replace(/WA:\s*[0-9+ -]+/,"").replace(/^ • /,"").trim(),
+    note: note.replace(/WA:\s*[0-9+ -]+/,"").replace(/Device:\s*[^•]+/,"").replace(/Lokasi:\s*[^•]+/,"")
+      .replace(/•\s*•/g,"•").replace(/^\s*•\s*/,"").replace(/\s*•\s*$/,"").trim(),
     dateText: fmtTime(o.created_at)
   }, waMatch ? waMatch[1] : WA, waMatch ? "Kirim struk ke pembeli via WhatsApp" : "Kirim struk via WhatsApp");
   playSound("key");
@@ -3277,6 +3532,9 @@ function bindCartExtras(){
   if(picker) picker.addEventListener("click", openAdminPicker);
   var waInp = $("buyerWa");
   if(waInp) waInp.addEventListener("input", updateCheckout);
+  ["buyerDevice","buyerLocation"].forEach(function(id){
+    var el = $(id); if(el) el.addEventListener("input", updateCheckout);
+  });
   var loyInp = $("buyerLoyCode");
   if(loyInp) loyInp.addEventListener("input", updateCheckout);
   var sw = $("stampRedeemSwitch");
@@ -3330,8 +3588,8 @@ function bindCartExtras(){
 buildAdmin();
 renderAllTesti();
 bindTestiForm();
-bindUploadTesti("buyer");
 bindCartExtras();
+enhancePickers(document);
 applyWording();
 loadStoreExtras();
 if(!handlePasswordRecovery()) restoreAdminSession();
