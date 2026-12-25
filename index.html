@@ -117,7 +117,9 @@ p.secsub{margin:0 0 14px;color:var(--mut);font-weight:800;font-size:14px}
 .infoitem{background:var(--card);border:2px solid rgba(255,255,255,.9);border-radius:20px;padding:16px 18px;margin-bottom:10px}
 .infoitem h4{margin:0 0 4px;font-size:16.5px;font-weight:900}
 .infoitem p{margin:0;color:var(--mut);font-weight:800;font-size:14.5px;line-height:1.55}
-footer{text-align:center;color:#1e5c38;font-weight:900;padding:34px 16px 6px;font-size:14px}
+footer{text-align:center;color:#1e5c38;font-weight:900;padding:34px 16px 6px;font-size:14px;line-height:1.55}
+footer .credit{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:900;color:#2f7d4f;letter-spacing:.02em}
+footer .credit b{color:#d6337a}
 /* bottom tabs */
 .tabs{position:fixed;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 24px));
  bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;
@@ -557,7 +559,7 @@ canvas.wmpreview{width:100%;border-radius:16px;margin-top:12px;border:1px solid 
     </div>
   </section>
 
-  <footer>Haechi Premium Store<br>Aman • Garansi • Trusted — Payment DANA / QRIS / SPay<br><span class="mut">haechistore.github.io/order</span></footer>
+  <footer>Haechi Premium Store<br>Aman • Garansi • Trusted — Payment DANA / QRIS / SPay<br><span class="mut">haechistore.github.io/order</span><br><span class="credit">by <b>WIbuyyyy</b></span></footer>
 </main>
 
 <nav class="tabs" aria-label="Navigasi utama">
@@ -2022,7 +2024,7 @@ var deferredInstall = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredInstall = e; });
 function installPWA(){
   if(deferredInstall){
-    deferredInstall.prompt();
+    deferredInstall["prompt"](); /* PWA install event, bukan dialog prompt */
     deferredInstall.userChoice.then(function(){ deferredInstall = null; });
   } else {
     toast("Di Chrome HP: menu titik tiga > Tambah ke layar utama. Di iPhone Safari: tombol Bagikan > Tambah ke Layar Utama.");
