@@ -36,14 +36,14 @@ messaging.onBackgroundMessage(function (payload) {
   if (self.navigator && self.navigator.setAppBadge && badge > 0) {
     self.navigator.setAppBadge(badge).catch(function () {});
   }
-  return self.registration.showNotification(d.title || "Order baru masuk", {
-    body: d.body || "Ada order baru di Haechi Premium Store.",
+  return self.registration.showNotification(d.title || "Haechi Admin", {
+    body: d.body || "Ada order / chat baru di Haechi Premium Store.",
     icon: ICON,
     badge: ICON,
-    tag: d.code || "haechi-order",
+    tag: (d.type || "order") + "-" + (d.code || d.thread || "haechi"),
     renotify: true,
     vibrate: [150, 70, 150],
-    data: { url: d.url || "./?admin=1", code: d.code || "" }
+    data: { url: d.url || "./?admin=1", code: d.code || "", type: d.type || "order", thread: d.thread || "" }
   });
 });
 

@@ -427,6 +427,61 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
 .calblank{min-height:46px}
 
 
+
+/* ===== chat web pembeli <-> admin ===== */
+.chatfab{position:fixed;right:16px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;background:linear-gradient(180deg,#ff7fb5,#f24d8f);color:#fff;font-weight:900;border:2px solid #fff;border-radius:999px;padding:13px 20px;min-height:54px;display:flex;align-items:center;gap:9px;box-shadow:0 12px 28px rgba(242,77,143,.5);font-size:15.5px}
+.chatfab svg{width:23px;height:23px}
+.chatfab .badge{position:absolute;top:-7px;right:-4px}
+.chatpanel{position:fixed;inset:0;z-index:96;display:none;background:rgba(18,48,32,.45)}
+.chatpanel.open{display:block}
+.chatbox{position:absolute;right:0;bottom:0;width:min(440px,100%);height:min(760px,100dvh);background:#fbfffc;border-radius:24px 0 0 0;display:flex;flex-direction:column;box-shadow:-14px 0 44px rgba(18,48,32,.35);overflow:hidden}
+@media(max-width:560px){.chatbox{border-radius:0}}
+.chathead{background:linear-gradient(90deg,#17452c,#2f7d4f);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.chathead .ava{width:44px;height:44px;flex:none;border-radius:50%;background:linear-gradient(180deg,#ffd7ea,#ff9ec7);display:grid;place-items:center}
+.chathead h3{margin:0;font-size:18px;font-weight:900;line-height:1.2}
+.chathead small{display:block;font-weight:800;opacity:.88;font-size:12.5px}
+.chathead button{margin-left:auto;width:42px;height:42px;flex:none;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-weight:900;font-size:19px}
+.chatprofile{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 0}
+.chatprofile input{border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:800;color:var(--ink);background:#fff;outline:0;min-width:0;min-height:46px}
+.chatmsgs{flex:1;overflow:auto;padding:16px 14px;background:linear-gradient(180deg,#eaf7ff,#eef8f1)}
+.chatrow{display:flex;margin-bottom:10px}
+.chatrow.mine{justify-content:flex-end}
+.chatbubble{max-width:82%;background:#fff;border:1px solid rgba(47,125,79,.16);border-radius:18px 18px 18px 6px;padding:11px 14px;font-weight:700;line-height:1.5;color:#23402a;word-break:break-word}
+.chatrow.mine .chatbubble{background:#d9f2c2;border-radius:18px 18px 6px 18px}
+.chattime{display:block;margin-top:5px;font-size:11px;font-weight:900;color:#7a9a84;text-align:right}
+.chatempty{text-align:center;color:var(--mut);font-weight:800;line-height:1.6;padding:26px 16px}
+.chatempty b{color:#17452c;font-size:17px}
+.ordercard{max-width:92%;background:#fff;border:2px solid #ffd7ea;border-radius:18px;padding:14px 16px;box-shadow:0 8px 22px rgba(214,90,150,.18)}
+.octop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.octop b{color:#7a1140}
+.ocline{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px dashed rgba(47,125,79,.18);font-weight:800;font-size:14px}
+.ocline b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.octotal{font-size:16px;color:#17452c;border-bottom:0}
+.chatform{display:flex;gap:8px;padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#fff;border-top:1px solid rgba(47,125,79,.16)}
+.chatform textarea{flex:1;border:2px solid var(--line);border-radius:16px;padding:11px 14px;font-weight:800;color:var(--ink);background:#fff;outline:0;resize:none;min-height:50px;max-height:120px}
+.chatform button{background:#2f7d4f;color:#fff;font-weight:900;border-radius:999px;padding:0 22px;min-height:50px;flex:none}
+.chatform button[disabled]{opacity:.5}
+.chatmsgline{padding:0 14px;color:#8c1d1d;font-weight:800;font-size:13.5px}
+.chatmsgline:empty{display:none}
+.chatbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(180deg,#ff7fb5,#f24d8f);color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:15px;margin-top:10px;box-shadow:0 10px 24px rgba(242,77,143,.45);min-height:54px}
+.chatbtn[disabled]{opacity:.55}
+.menubadge{position:absolute;top:10px;right:34px;background:#ff5c93;color:#fff;font-size:11.5px;font-weight:900;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
+.menubadge[hidden]{display:none}
+.threaditem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid rgba(47,125,79,.16);border-radius:16px;padding:12px 14px;margin-top:8px;min-height:64px}
+.threaditem.on{border-color:#2f7d4f;box-shadow:inset 0 0 0 1.5px rgba(47,125,79,.35)}
+.threadava{width:44px;height:44px;flex:none;border-radius:50%;background:linear-gradient(180deg,#ffd7ea,#ff9ec7);color:#7a1140;display:grid;place-items:center;font-weight:900;font-size:18px}
+.threadtx{flex:1;min-width:0}
+.threadtx b{display:block;color:#17452c}
+.threadtx small{display:block;color:var(--mut);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.threadtx .threadtime{font-size:11.5px}
+.threadbadge{background:#ff5c93;color:#fff;font-size:12px;font-weight:900;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 7px;flex:none}
+.admchatmsgs{max-height:52vh;min-height:220px;border:1px solid rgba(47,125,79,.16);border-radius:18px;margin-top:12px}
+.admchatback{display:none}
+@media(max-width:640px){
+  #admChatWrap.convo #admChatThreads{display:none}
+  #admChatWrap.convo .admchatback{display:inline-flex}
+  #admChatWrap:not(.convo) #admChatConvo{display:none}
+}
 </style>
 </head>
 <body>
@@ -533,6 +588,8 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
         <button type="button" class="pickerbtn" id="adminPickerBtn"><span><span id="adminPickerName">Admin Haechi (utama)</span><small id="adminPickerNum">0881-1821-741</small></span><span class="chev">›</span></button></div>
       <div class="btnrow"><button class="smallbtn" type="button" id="cartReceiptBtn">Download struk order (PNG)</button></div>
       <a class="wabtn" id="checkoutBtn" href="#" target="_blank" rel="noopener">Checkout via WhatsApp</a>
+      <button type="button" class="chatbtn" id="checkoutChatBtn">Checkout Chat Web</button>
+      <p class="mut" style="margin:8px 0 0;text-align:center">Checkout Chat Web: kartu order langsung masuk chat admin di web ini, admin konfirmasi stok &amp; pembayaran di chat. Tanpa pindah aplikasi.</p>
       <p class="mut" style="margin:8px 0 0;text-align:center">Setelah checkout terkirim, keranjang kosong otomatis.</p>
     </div>
   </section>
@@ -709,7 +766,7 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
       </div>
       <div class="admsec" id="adminMenuHome">
         <h3>Menu admin</h3>
-        <p>13 menu pengelolaan toko. Tap satu menu, isinya dibuka sendiri-sendiri biar nggak scroll panjang.</p>
+        <p>14 menu pengelolaan toko. Tap satu menu, isinya dibuka sendiri-sendiri biar nggak scroll panjang.</p>
         <div class="admingrid" id="adminGrid"></div>
       </div>
       <div id="adminExtraPanels"></div>
@@ -744,6 +801,26 @@ input[type=range]{width:100%;accent-color:#2f7d4f;min-height:36px}
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<button type="button" class="chatfab" id="chatFab" aria-label="Chat admin Haechi di web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg>Chat Admin<span class="badge" id="chatFabBadge" hidden>0</span></button>
+<div class="chatpanel" id="chatPanel" aria-hidden="true">
+  <div class="chatbox" role="dialog" aria-modal="true" aria-label="Chat admin Haechi">
+    <div class="chathead">
+      <span class="ava" aria-hidden="true"><svg viewBox="0 0 100 100" width="28" height="28"><g fill="#f24d8f"><ellipse cx="50" cy="28" rx="12" ry="17"/><ellipse cx="50" cy="72" rx="12" ry="17"/><ellipse cx="28" cy="50" rx="17" ry="12"/><ellipse cx="72" cy="50" rx="17" ry="12"/></g><circle cx="50" cy="50" r="14" fill="#ffd76e"/></svg></span>
+      <div><h3>Admin Haechi</h3><small>Chat langsung di web • 07.00–00.00 WIB</small></div>
+      <button type="button" id="chatCloseBtn" aria-label="Tutup chat">×</button>
+    </div>
+    <div class="chatprofile">
+      <input id="chatName" placeholder="Nama kamu" autocomplete="name" aria-label="Nama kamu">
+      <input id="chatPhone" type="tel" inputmode="tel" placeholder="Nomor WhatsApp" autocomplete="tel" aria-label="Nomor WhatsApp">
+    </div>
+    <div class="chatmsgs" id="chatMsgs"></div>
+    <p class="chatmsgline" id="chatMsg"></p>
+    <form class="chatform" id="chatForm">
+      <textarea id="chatInput" rows="1" maxlength="2000" placeholder="Tulis pesan buat admin…" aria-label="Tulis pesan"></textarea>
+      <button type="submit" id="chatSendBtn">Kirim</button>
+    </form>
+  </div>
+</div>
 <div class="tourwrap" id="tourWrap" aria-hidden="true">
   <div class="tourhole" id="tourHole"></div>
   <div class="tourcard below" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
@@ -1085,7 +1162,7 @@ refresh();
 /* ============================================================
    SUPABASE — katalog dinamis, rekapan order, loyalty, admin.
    Publishable key memang aman ditaruh di web publik; keamanan
-   dijaga Row Level Security (lihat data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIEhBRUNISSBQUkVNSVVNIFNUT1JFIOKAlCBTRVRVUCBTVVBBQkFTRSAoc2VrYWxpIGphbGFuKQotLSBDYXJhIHBha2FpOgotLSAxLiBCdWthIGRhc2hib2FyZCBTdXBhYmFzZSBwcm9qZWN0IGhhZWNoaS1vcmRlcgotLSAyLiBNZW51IFNRTCBFZGl0b3IgLT4gTmV3IHF1ZXJ5IC0+IHBhc3RlIFNFTVVBIGlzaSBmaWxlIGluaSAtPiBSdW4KLS0gMy4gTWVudSBBdXRoZW50aWNhdGlvbiAtPiBVc2VycyAtPiBBZGQgdXNlcjoKLS0gICAgYnVhdCBha3VuIGFkbWluIChlbWFpbCArIHBhc3N3b3JkIHB1bnlhIEJlbGxlIHNlbmRpcmkpCi0tIDQuIEphbGFua2FuIGJhcmlzIElOU0VSVCBJTlRPIHB1YmxpYy5hZG1pbnMgZGkgcGFsaW5nIGJhd2FoCi0tICAgIChnYW50aSBlbWFpbG55YSBkZW5nYW4gZW1haWwgYWRtaW4geWFuZyBiYXJ1c2FuIGRpYnVhdCkKLS0gNS4gTWVudSBBdXRoZW50aWNhdGlvbiAtPiBTaWduIEluIC8gUHJvdmlkZXJzIC0+IG1hdGlrYW4KLS0gICAgIkFsbG93IG5ldyB1c2VycyB0byBzaWduIHVwIiBzdXBheWEgdGlkYWsgYWRhIHlhbmcgYmlzYQotLSAgICBkYWZ0YXIgamFkaSBhZG1pbiBzZW5kaXJpLgotLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCmNyZWF0ZSBleHRlbnNpb24gaWYgbm90IGV4aXN0cyBwZ2NyeXB0bzsKCi0tIC0tLS0tLS0tLS0gVEFCRUwgLS0tLS0tLS0tLQoKLS0gQWRtaW4geWFuZyBib2xlaCBtZW5nZWxvbGEgdG9rbyAoZGlpc2kgbWFudWFsIGxld2F0IFNRTCBkaSBiYXdhaCkKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLmFkbWlucyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSByZWZlcmVuY2VzIGF1dGgudXNlcnMoaWQpIG9uIGRlbGV0ZSBjYXNjYWRlLAogIGVtYWlsIHRleHQsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgotLSBLYXRhbG9nIHByb2R1ayAoZ3JvdXBzID0gW1siTmFtYSBHcnVwIixbWyJMYWJlbCB2YXJpYW4iLCBoYXJnYVJpYnVdLCAuLi5dXSwgLi4uXSkKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLnByb2R1Y3RzICgKICBpZCB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgbmFtZSB0ZXh0IG5vdCBudWxsLAogIGNhdGVnb3J5IHRleHQgbm90IG51bGwgZGVmYXVsdCAnTGFpbm55YScsCiAgY29sb3IgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcjN2NjMjRhJywKICBub3RlIHRleHQsCiAgZ3JvdXBzIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ1tdJzo6anNvbmIsCiAgc29ydF9vcmRlciBpbnQgbm90IG51bGwgZGVmYXVsdCAwLAogIGFjdGl2ZSBib29sZWFuIG5vdCBudWxsIGRlZmF1bHQgdHJ1ZSwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgdXBkYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgotLSBSZWthcGFuIG9yZGVyOiBjaGVja291dCBkYXJpIHdlYiBtYXN1ayBzaW5pIHNlYmFnYWkgJ0JlbHVtIGJheWFyJwpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMub3JkZXJzICgKICBpZCB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgY29kZSB0ZXh0IG5vdCBudWxsIHVuaXF1ZSwKICBidXllcl9uYW1lIHRleHQsCiAgbm90ZSB0ZXh0LAogIGl0ZW1zIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ1tdJzo6anNvbmIsCiAgdG90YWwgaW50IG5vdCBudWxsIGRlZmF1bHQgMCwgICAgICAgICAgIC0tIGRhbGFtIHJ1cGlhaCBwZW51aAogIHN0YXR1cyB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ0JlbHVtIGJheWFyJwogICAgY2hlY2sgKHN0YXR1cyBpbiAoJ0JlbHVtIGJheWFyJywnRGliYXlhcicsJ0JhdGFsJykpLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwKICB1cGRhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCi0tIExveWFsdHkgY2FyZCBjdXN0b21lcgpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMubG95YWx0eV9jdXN0b21lcnMgKAogIGlkIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICBjb2RlIHRleHQgbm90IG51bGwgdW5pcXVlLCAgICAgICAgICAgICAgLS0gaXNpIFFSLCBjb250b2ggSEFFQ0hJLThLMlA0UTdYOVoxQQogIG5hbWUgdGV4dCBub3QgbnVsbCwKICBwaG9uZSB0ZXh0IG5vdCBudWxsIHVuaXF1ZSwgICAgICAgICAgICAgLS0gZm9ybWF0IDYyOHh4eHh4eHh4eHgKICBzdGFtcHMgaW50IG5vdCBudWxsIGRlZmF1bHQgMCBjaGVjayAoc3RhbXBzID49IDApLAogIHRvdGFsX3N0YW1wcyBpbnQgbm90IG51bGwgZGVmYXVsdCAwLCAgICAtLSB0b3RhbCBzdGFtcCBzZXBhbmphbmcgbWFzYQogIHJlZGVlbWVkIGludCBub3QgbnVsbCBkZWZhdWx0IDAsICAgICAgICAtLSBiZXJhcGEga2FsaSB0dWthciBoYWRpYWgKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgdXBkYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgotLSBSaXdheWF0IHN0YW1wIC8gdHVrYXIgaGFkaWFoCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5sb3lhbHR5X2V2ZW50cyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIGN1c3RvbWVyX2lkIHV1aWQgbm90IG51bGwgcmVmZXJlbmNlcyBwdWJsaWMubG95YWx0eV9jdXN0b21lcnMoaWQpIG9uIGRlbGV0ZSBjYXNjYWRlLAogIGRlbHRhIGludCBub3QgbnVsbCwgICAgICAgICAgICAgICAgICAgICAtLSArMSBzdGFtcCwgLTEwIHR1a2FyIGhhZGlhaCwgZHN0CiAgcmVhc29uIHRleHQsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgotLSAtLS0tLS0tLS0tIEZVTkdTSSBDRUsgQURNSU4gLS0tLS0tLS0tLQpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMuaXNfYWRtaW4oKQpyZXR1cm5zIGJvb2xlYW4KbGFuZ3VhZ2Ugc3FsCnN0YWJsZQpzZWN1cml0eSBkZWZpbmVyCnNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYwphcyAkJAogIHNlbGVjdCBleGlzdHMgKHNlbGVjdCAxIGZyb20gcHVibGljLmFkbWlucyB3aGVyZSBpZCA9IGF1dGgudWlkKCkpOwokJDsKCi0tIC0tLS0tLS0tLS0gUk9XIExFVkVMIFNFQ1VSSVRZIC0tLS0tLS0tLS0KYWx0ZXIgdGFibGUgcHVibGljLmFkbWlucyAgICAgICAgICAgIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CmFsdGVyIHRhYmxlIHB1YmxpYy5wcm9kdWN0cyAgICAgICAgICBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwphbHRlciB0YWJsZSBwdWJsaWMub3JkZXJzICAgICAgICAgICAgZW5hYmxlIHJvdyBsZXZlbCBzZWN1cml0eTsKYWx0ZXIgdGFibGUgcHVibGljLmxveWFsdHlfY3VzdG9tZXJzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CmFsdGVyIHRhYmxlIHB1YmxpYy5sb3lhbHR5X2V2ZW50cyAgICBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKLS0gYWRtaW5zOiB1c2VyIGxvZ2luIGhhbnlhIGJpc2EgbWVsaWhhdCBiYXJpcyBkaXJpbnlhIHNlbmRpcmkKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJhZG1pbnNfc2VsZWN0X293biIgb24gcHVibGljLmFkbWluczsKY3JlYXRlIHBvbGljeSAiYWRtaW5zX3NlbGVjdF9vd24iIG9uIHB1YmxpYy5hZG1pbnMKICBmb3Igc2VsZWN0IHRvIGF1dGhlbnRpY2F0ZWQgdXNpbmcgKGlkID0gYXV0aC51aWQoKSk7CgotLSBwcm9kdWN0czogcHVibGlrIGhhbnlhIGxpaGF0IHlhbmcgYWt0aWY7IGFkbWluIGJlYmFzIGtlbG9sYQpkcm9wIHBvbGljeSBpZiBleGlzdHMgInByb2R1Y3RzX3NlbGVjdF9wdWJsaWMiIG9uIHB1YmxpYy5wcm9kdWN0czsKY3JlYXRlIHBvbGljeSAicHJvZHVjdHNfc2VsZWN0X3B1YmxpYyIgb24gcHVibGljLnByb2R1Y3RzCiAgZm9yIHNlbGVjdCB0byBhbm9uLCBhdXRoZW50aWNhdGVkCiAgdXNpbmcgKGFjdGl2ZSA9IHRydWUgb3IgcHVibGljLmlzX2FkbWluKCkpOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9kdWN0c19pbnNlcnRfYWRtaW4iIG9uIHB1YmxpYy5wcm9kdWN0czsKY3JlYXRlIHBvbGljeSAicHJvZHVjdHNfaW5zZXJ0X2FkbWluIiBvbiBwdWJsaWMucHJvZHVjdHMKICBmb3IgaW5zZXJ0IHRvIGF1dGhlbnRpY2F0ZWQgd2l0aCBjaGVjayAocHVibGljLmlzX2FkbWluKCkpOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9kdWN0c191cGRhdGVfYWRtaW4iIG9uIHB1YmxpYy5wcm9kdWN0czsKY3JlYXRlIHBvbGljeSAicHJvZHVjdHNfdXBkYXRlX2FkbWluIiBvbiBwdWJsaWMucHJvZHVjdHMKICBmb3IgdXBkYXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAocHVibGljLmlzX2FkbWluKCkpIHdpdGggY2hlY2sgKHB1YmxpYy5pc19hZG1pbigpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAicHJvZHVjdHNfZGVsZXRlX2FkbWluIiBvbiBwdWJsaWMucHJvZHVjdHM7CmNyZWF0ZSBwb2xpY3kgInByb2R1Y3RzX2RlbGV0ZV9hZG1pbiIgb24gcHVibGljLnByb2R1Y3RzCiAgZm9yIGRlbGV0ZSB0byBhdXRoZW50aWNhdGVkIHVzaW5nIChwdWJsaWMuaXNfYWRtaW4oKSk7CgotLSBvcmRlcnM6IHB1YmxpayBib2xlaCBJTlNFUlQgb3JkZXIgYmFydSAoc3RhdHVzIHdhamliICdCZWx1bSBiYXlhcicpLAotLSB0YXBpIHRpZGFrIGJpc2EgbWVtYmFjYS9tZW5ndWJhaCByZWthcGFuLiBBZG1pbiBiaXNhIHNlbXVhbnlhLgpkcm9wIHBvbGljeSBpZiBleGlzdHMgIm9yZGVyc19pbnNlcnRfcHVibGljIiBvbiBwdWJsaWMub3JkZXJzOwpjcmVhdGUgcG9saWN5ICJvcmRlcnNfaW5zZXJ0X3B1YmxpYyIgb24gcHVibGljLm9yZGVycwogIGZvciBpbnNlcnQgdG8gYW5vbiwgYXV0aGVudGljYXRlZAogIHdpdGggY2hlY2sgKHN0YXR1cyA9ICdCZWx1bSBiYXlhcicgYW5kIHRvdGFsID49IDApOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJvcmRlcnNfc2VsZWN0X2FkbWluIiBvbiBwdWJsaWMub3JkZXJzOwpjcmVhdGUgcG9saWN5ICJvcmRlcnNfc2VsZWN0X2FkbWluIiBvbiBwdWJsaWMub3JkZXJzCiAgZm9yIHNlbGVjdCB0byBhdXRoZW50aWNhdGVkIHVzaW5nIChwdWJsaWMuaXNfYWRtaW4oKSk7Cgpkcm9wIHBvbGljeSBpZiBleGlzdHMgIm9yZGVyc191cGRhdGVfYWRtaW4iIG9uIHB1YmxpYy5vcmRlcnM7CmNyZWF0ZSBwb2xpY3kgIm9yZGVyc191cGRhdGVfYWRtaW4iIG9uIHB1YmxpYy5vcmRlcnMKICBmb3IgdXBkYXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAocHVibGljLmlzX2FkbWluKCkpIHdpdGggY2hlY2sgKHB1YmxpYy5pc19hZG1pbigpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAib3JkZXJzX2RlbGV0ZV9hZG1pbiIgb24gcHVibGljLm9yZGVyczsKY3JlYXRlIHBvbGljeSAib3JkZXJzX2RlbGV0ZV9hZG1pbiIgb24gcHVibGljLm9yZGVycwogIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZCB1c2luZyAocHVibGljLmlzX2FkbWluKCkpOwoKLS0gbG95YWx0eTogaGFueWEgYWRtaW4geWFuZyBiaXNhIGFrc2VzIHRhYmVsIGxhbmdzdW5nLgotLSBDdXN0b21lciBkYWZ0YXIvY2VrIHN0YW1wIGxld2F0IGZ1bmdzaSBSUEMgZGkgYmF3YWggKHRpZGFrIGJpc2EKLS0gbWVuZ2ludGlwIGRhdGEgY3VzdG9tZXIgbGFpbiwgdGlkYWsgYmlzYSBuYW1iYWggc3RhbXAgc2VuZGlyaSkuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAibG95YWx0eV9jdXN0b21lcnNfYWRtaW4iIG9uIHB1YmxpYy5sb3lhbHR5X2N1c3RvbWVyczsKY3JlYXRlIHBvbGljeSAibG95YWx0eV9jdXN0b21lcnNfYWRtaW4iIG9uIHB1YmxpYy5sb3lhbHR5X2N1c3RvbWVycwogIGZvciBhbGwgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChwdWJsaWMuaXNfYWRtaW4oKSkgd2l0aCBjaGVjayAocHVibGljLmlzX2FkbWluKCkpOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJsb3lhbHR5X2V2ZW50c19hZG1pbiIgb24gcHVibGljLmxveWFsdHlfZXZlbnRzOwpjcmVhdGUgcG9saWN5ICJsb3lhbHR5X2V2ZW50c19hZG1pbiIgb24gcHVibGljLmxveWFsdHlfZXZlbnRzCiAgZm9yIGFsbCB0byBhdXRoZW50aWNhdGVkCiAgdXNpbmcgKHB1YmxpYy5pc19hZG1pbigpKSB3aXRoIGNoZWNrIChwdWJsaWMuaXNfYWRtaW4oKSk7CgotLSAtLS0tLS0tLS0tIFJQQyBMT1lBTFRZIFVOVFVLIENVU1RPTUVSIC0tLS0tLS0tLS0KCi0tIERhZnRhciBsb3lhbHR5OiBub21vciBXQSB5YW5nIHN1ZGFoIHRlcmRhZnRhciBkaXRvbGFrIChrb2RlIGthcnR1Ci0tIHRpZGFrIHBlcm5haCBkaWtlbWJhbGlrYW4gaGFueWEgYmVybW9kYWwgbm9tb3IgV0EsIHN1cGF5YSBrYXJ0dQotLSBvcmFuZyBsYWluIHRpZGFrIGJpc2EgZGlhbWJpbC9kaWludGlwKQotLSBEUk9QIGR1bHUgKGJ1a2FuIGN1bWEgQ1JFQVRFIE9SIFJFUExBQ0UpOiBkZWZpbmlzaSBsYW1hIGZ1bmdzaSBpbmkKLS0gYmlzYSBtYXNpaCBtZW55aW1wYW4gbmFtYSBwYXJhbWV0ZXIva29sb20gb3V0cHV0ICJwaG9uZSIsIGRhbgotLSBQb3N0Z3JlcyBtZW5vbGFrIG1lbmdnYW50aSBuYW1hIHBhcmFtZXRlciBsZXdhdCBPUiBSRVBMQUNFIC0tCi0tIGFraWJhdG55YSBmdW5nc2kgbGFtYSB0ZXRhcCBqYWxhbiBkYW4gZXJyb3IgcnVudGltZQotLSAnY29sdW1uIHJlZmVyZW5jZSAicGhvbmUiIGlzIGFtYmlndW91cycuIERyb3AgKyBjcmVhdGUgZGkgYmF3YWgKLS0gbWVtYXN0aWthbiBkZWZpbmlzaSBiYXJ1IHlhbmcgZGlwYWthaS4gR3JhbnQgZXhlY3V0ZSBkaSBiYWdpYW4KLS0gYmF3YWggZmlsZSBpbmkgbWVtYXNhbmcgdWxhbmcgaXppbm55YS4KZHJvcCBmdW5jdGlvbiBpZiBleGlzdHMgcHVibGljLmxveWFsdHlfcmVnaXN0ZXIodGV4dCwgdGV4dCk7CmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5sb3lhbHR5X3JlZ2lzdGVyKHBfbmFtZSB0ZXh0LCBwX3Bob25lIHRleHQpCnJldHVybnMgdGFibGUgKGNvZGUgdGV4dCwgbmFtZSB0ZXh0LCBzdGFtcHMgaW50LCB0b3RhbF9zdGFtcHMgaW50LCByZWRlZW1lZCBpbnQpCmxhbmd1YWdlIHBscGdzcWwKc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMKYXMgJCQKZGVjbGFyZQogIHZfcGhvbmUgdGV4dDsKICB2X2NvZGUgdGV4dDsKICB2X3JvdyBwdWJsaWMubG95YWx0eV9jdXN0b21lcnMlcm93dHlwZTsKYmVnaW4KICB2X3Bob25lIDo9IHJlZ2V4cF9yZXBsYWNlKGNvYWxlc2NlKHBfcGhvbmUsJycpLCAnW14wLTldJywgJycsICdnJyk7CiAgaWYgbGVmdCh2X3Bob25lLCAxKSA9ICcwJyB0aGVuIHZfcGhvbmUgOj0gJzYyJyB8fCBzdWJzdHIodl9waG9uZSwgMik7IGVuZCBpZjsKICBpZiBsZW5ndGgodl9waG9uZSkgPCAxMCBvciBsZW5ndGgodl9waG9uZSkgPiAxNSB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ05vbW9yIFdoYXRzQXBwIHRpZGFrIHZhbGlkJzsKICBlbmQgaWY7CiAgaWYgbGVuZ3RoKHRyaW0oY29hbGVzY2UocF9uYW1lLCcnKSkpIDwgMiB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ05hbWEgd2FqaWIgZGlpc2knOwogIGVuZCBpZjsKCiAgLS0gS29sb20gV0FKSUIgZGktcXVhbGlmeSBwYWthaSBhbGlhcyB0YWJlbCAoYy5waG9uZSk6IG5hbWEga29sb20KICAtLSBwb2xvcyBiaXNhIGJlbnRyb2sgZGVuZ2FuIG5hbWEgcGFyYW1ldGVyL2tvbG9tIG91dHB1dCBmdW5nc2kKICAtLSBQTC9wZ1NRTCBkYW4gbWVtaWN1ICdjb2x1bW4gcmVmZXJlbmNlICJwaG9uZSIgaXMgYW1iaWd1b3VzJy4KICBpZiBleGlzdHMgKHNlbGVjdCAxIGZyb20gcHVibGljLmxveWFsdHlfY3VzdG9tZXJzIGMgd2hlcmUgYy5waG9uZSA9IHZfcGhvbmUpIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnTm9tb3IgV2hhdHNBcHAgaW5pIHN1ZGFoIHRlcmRhZnRhci4gUGFrYWkga29kZSBrYXJ0dSBidWF0IGNlayBzdGFtcCwgYXRhdSB0YW55YSBhZG1pbiBrYWxhdSBsdXBhIGtvZGVueWEuJzsKICBlbmQgaWY7CgogIGxvb3AKICAgIC0tIEpBTkdBTiBwYWthaSBnZW5fcmFuZG9tX2J5dGVzKCk6IGRpIFN1cGFiYXNlIHBnY3J5cHRvIGFkYSBkaSBzY2hlbWEKICAgIC0tICJleHRlbnNpb25zIiwgc2VkYW5na2FuIGZ1bmdzaSBpbmkgc2VhcmNoX3BhdGgtbnlhIGN1bWEgInB1YmxpYyIsCiAgICAtLSBqYWRpIHJ1bnRpbWUgZXJyb3IgImZ1bmN0aW9uIGdlbl9yYW5kb21fYnl0ZXMoaW50ZWdlcikgZG9lcyBub3QgZXhpc3QiLgogICAgdl9jb2RlIDo9ICdIQUVDSEktJyB8fCBzdWJzdHIodXBwZXIobWQ1KHJhbmRvbSgpOjp0ZXh0IHx8IGNsb2NrX3RpbWVzdGFtcCgpOjp0ZXh0IHx8IHZfcGhvbmUpKSwgMSwgMTIpOwogICAgZXhpdCB3aGVuIG5vdCBleGlzdHMgKHNlbGVjdCAxIGZyb20gcHVibGljLmxveWFsdHlfY3VzdG9tZXJzIGMgd2hlcmUgYy5jb2RlID0gdl9jb2RlKTsKICBlbmQgbG9vcDsKCiAgaW5zZXJ0IGludG8gcHVibGljLmxveWFsdHlfY3VzdG9tZXJzIChjb2RlLCBuYW1lLCBwaG9uZSkKICB2YWx1ZXMgKHZfY29kZSwgdHJpbShwX25hbWUpLCB2X3Bob25lKQogIHJldHVybmluZyAqIGludG8gdl9yb3c7CgogIHJldHVybiBxdWVyeSBzZWxlY3Qgdl9yb3cuY29kZSwgdl9yb3cubmFtZSwgdl9yb3cuc3RhbXBzLCB2X3Jvdy50b3RhbF9zdGFtcHMsIHZfcm93LnJlZGVlbWVkOwplbmQ7CiQkOwoKLS0gQ2VrIGthcnR1IEhBTllBIHBha2FpIGtvZGUga2FydHUgKGJ1a2FuIG5vbW9yIFdBLCBkZW1pIGtlYW1hbmFuKQpkcm9wIGZ1bmN0aW9uIGlmIGV4aXN0cyBwdWJsaWMubG95YWx0eV9sb29rdXAodGV4dCk7CmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5sb3lhbHR5X2xvb2t1cChwX2tleSB0ZXh0KQpyZXR1cm5zIHRhYmxlIChjb2RlIHRleHQsIG5hbWUgdGV4dCwgc3RhbXBzIGludCwgdG90YWxfc3RhbXBzIGludCwgcmVkZWVtZWQgaW50KQpsYW5ndWFnZSBwbHBnc3FsCnNlY3VyaXR5IGRlZmluZXIKc2V0IHNlYXJjaF9wYXRoID0gcHVibGljCmFzICQkCmRlY2xhcmUKICB2X2tleSB0ZXh0IDo9IHVwcGVyKHRyaW0oY29hbGVzY2UocF9rZXksJycpKSk7CmJlZ2luCiAgcmV0dXJuIHF1ZXJ5CiAgICBzZWxlY3QgYy5jb2RlLCBjLm5hbWUsIGMuc3RhbXBzLCBjLnRvdGFsX3N0YW1wcywgYy5yZWRlZW1lZAogICAgZnJvbSBwdWJsaWMubG95YWx0eV9jdXN0b21lcnMgYwogICAgd2hlcmUgYy5jb2RlID0gdl9rZXkKICAgIGxpbWl0IDE7CmVuZDsKJCQ7CgotLSAtLS0tLS0tLS0tIElaSU4gQUtTRVMgQVBJIChEYXRhIEFQSSkgLS0tLS0tLS0tLQpncmFudCB1c2FnZSBvbiBzY2hlbWEgcHVibGljIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQ7CmdyYW50IHNlbGVjdCBvbiBwdWJsaWMucHJvZHVjdHMgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKZ3JhbnQgaW5zZXJ0IG9uIHB1YmxpYy5vcmRlcnMgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKZ3JhbnQgc2VsZWN0IG9uIHB1YmxpYy5hZG1pbnMgdG8gYXV0aGVudGljYXRlZDsKZ3JhbnQgc2VsZWN0LCBpbnNlcnQsIHVwZGF0ZSwgZGVsZXRlCiAgb24gcHVibGljLnByb2R1Y3RzLCBwdWJsaWMub3JkZXJzLCBwdWJsaWMubG95YWx0eV9jdXN0b21lcnMsIHB1YmxpYy5sb3lhbHR5X2V2ZW50cwogIHRvIGF1dGhlbnRpY2F0ZWQ7CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmlzX2FkbWluKCkgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMubG95YWx0eV9yZWdpc3Rlcih0ZXh0LCB0ZXh0KSB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5sb3lhbHR5X2xvb2t1cCh0ZXh0KSB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwoKLS0gUGFrc2EgUG9zdGdSRVNUIG11YXQgdWxhbmcgc2NoZW1hIGNhY2hlIHN1cGF5YSBSUEMgbGFuZ3N1bmcga2ViYWNhIEFQSQpub3RpZnkgcGdyc3QsICdyZWxvYWQgc2NoZW1hJzsKCi0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQotLSBURVJBS0hJUjogZGFmdGFya2FuIGFrdW4gYWRtaW4uCi0tIEdhbnRpIGVtYWlsIGRpIGJhd2FoIGRlbmdhbiBlbWFpbCBha3VuIHlhbmcgZGlidWF0IGRpCi0tIEF1dGhlbnRpY2F0aW9uIC0+IFVzZXJzLCBsYWx1IGphbGFua2FuIGJhcmlzIGluaSBzYWphOgotLQotLSBpbnNlcnQgaW50byBwdWJsaWMuYWRtaW5zIChpZCwgZW1haWwpCi0tIHNlbGVjdCBpZCwgZW1haWwgZnJvbSBhdXRoLnVzZXJzIHdoZXJlIGVtYWlsID0gJ2VtYWlsLWFkbWluQGNvbnRvaC5jb20nCi0tIG9uIGNvbmZsaWN0IChpZCkgZG8gbm90aGluZzsKLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgoKLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIEhBRUNISSB2MzogTk9USUYgT1JERVIgRklSRUJBU0UgKEZDTSkKLS0gSmFsYW5rYW4gU0VURUxBSCBTUUwgdjEsIGRpIFN1cGFiYXNlIFNRTCBFZGl0b3IgcHJvamVjdCBIYWVjaGkuCi0tIEFtYW4gZGlqYWxhbmthbiB1bGFuZy4KLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgotLSBUb2tlbiBwdXNoIEhQIGFkbWluICgxIGJhcmlzIHBlciBIUC9icm93c2VyIGFkbWluIHlhbmcgbWVuZ2l6aW5rYW4pCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5hZG1pbl9wdXNoX3Rva2VucyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIHRva2VuIHRleHQgbm90IG51bGwgdW5pcXVlLAogIGFkbWluX2VtYWlsIHRleHQsCiAgdXNlcl9hZ2VudCB0ZXh0LAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwKICB1cGRhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCi0tIFBlbmFuZGEgb3JkZXIgc3VkYWggZGlub3RpZmthbiwgYmlhciBwdXNoIHRpZGFrIGRvYmVsIC8gdGlkYWsgYmlzYQotLSBkaS1zcGFtIGRlbmdhbiBtZW1hbmdnaWwgRWRnZSBGdW5jdGlvbiBiZXJrYWxpLWthbGkuCmFsdGVyIHRhYmxlIHB1YmxpYy5vcmRlcnMKICBhZGQgY29sdW1uIGlmIG5vdCBleGlzdHMgbm90aWZpZWRfYXQgdGltZXN0YW1wdHo7CgphbHRlciB0YWJsZSBwdWJsaWMuYWRtaW5fcHVzaF90b2tlbnMgZW5hYmxlIHJvdyBsZXZlbCBzZWN1cml0eTsKCi0tIEhhbnlhIGFkbWluIGxvZ2luIHlhbmcgYm9sZWggYmFjYS90dWxpcyB0b2tlbi4gUGVtYmVsaSAoYW5vbikgdGlkYWsKLS0gYmlzYSBtZWxpaGF0IHRva2VuIHNhbWEgc2VrYWxpLiBFZGdlIEZ1bmN0aW9uIG1lbWFrYWkgc2VydmljZSByb2xlLAotLSBqYWRpIHRldGFwIGJpc2EgbWVtYmFjYSB0b2tlbiBidWF0IG1lbmdpcmltIHB1c2guCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAicHVzaF90b2tlbnNfYWRtaW4iIG9uIHB1YmxpYy5hZG1pbl9wdXNoX3Rva2VuczsKY3JlYXRlIHBvbGljeSAicHVzaF90b2tlbnNfYWRtaW4iIG9uIHB1YmxpYy5hZG1pbl9wdXNoX3Rva2VucwogIGZvciBhbGwgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChwdWJsaWMuaXNfYWRtaW4oKSkgd2l0aCBjaGVjayAocHVibGljLmlzX2FkbWluKCkpOwoKZ3JhbnQgc2VsZWN0LCBpbnNlcnQsIHVwZGF0ZSwgZGVsZXRlCiAgb24gcHVibGljLmFkbWluX3B1c2hfdG9rZW5zIHRvIGF1dGhlbnRpY2F0ZWQ7Cgpub3RpZnkgcGdyc3QsICdyZWxvYWQgc2NoZW1hJzsK).
+   dijaga Row Level Security (lihat assets/supabase-setup.sql).
    Kalau database belum disetup/kosong, web tetap jalan pakai
    katalog bawaan + checkout WhatsApp biasa.
    ============================================================ */
@@ -1324,6 +1401,7 @@ function enterAdmin(session, email, remember){
       toast("Selamat datang, admin");
       loadCatalog().then(function(){ loadOrders(); });
       if(typeof initOrderNotif === "function") initOrderNotif();
+      if(typeof initAdminChat === "function") initAdminChat();
       if(typeof buildAdmin === "function") buildAdmin();
       if(typeof showAdminPanel === "function") showAdminPanel(null);
     });
@@ -1419,6 +1497,7 @@ function handlePasswordRecovery(){
 document.getElementById("adminLogoutBtn").addEventListener("click", function(){
   sbFetch("/auth/v1/logout", { method:"POST" }).catch(function(){});
   adminSession = null; loyAdminCustomer = null;
+  if(typeof stopAdminChat === "function") stopAdminChat();
   var saved = adminStoreRead();
   adminStoreWrite(saved && saved.email ? { email:saved.email, refresh_token:null } : null);
   document.getElementById("adminPanel").hidden = true;
@@ -1802,6 +1881,7 @@ var ICONS = {
   phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
   volume:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
   volumeX:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
 };
 function $(id){ return document.getElementById(id); }
@@ -2656,7 +2736,7 @@ function refreshNotifStatus(){
 }
 /* popup order di dalam web (web lagi dibuka admin) */
 var orderPopupTimer = null;
-function showOrderPopup(title, body){
+function showOrderPopup(title, body, goPanel){
   var pop = document.getElementById("orderPopup");
   if(!pop){
     pop = document.createElement("div");
@@ -2672,10 +2752,14 @@ function showOrderPopup(title, body){
     document.getElementById("orderPopupGo").addEventListener("click", function(){
       pop.classList.remove("show");
       go("admin");
-      if(typeof showAdminPanel === "function") showAdminPanel("rekapan");
-      loadOrders();
+      var target = pop.dataset.goPanel || "rekapan";
+      if(typeof showAdminPanel === "function") showAdminPanel(target);
+      if(target === "chat" && typeof loadAdminChatThreads === "function") loadAdminChatThreads(false);
+      else loadOrders();
     });
   }
+  pop.dataset.goPanel = goPanel || "rekapan";
+  document.getElementById("orderPopupGo").textContent = goPanel === "chat" ? "Buka chat" : "Lihat rekapan";
   document.getElementById("orderPopupTitle").textContent = title;
   document.getElementById("orderPopupBody").textContent = body;
   pop.classList.add("show");
@@ -2688,10 +2772,10 @@ function savePushToken(token){
   if(!adminSession) return Promise.reject(new Error("Login admin dulu ya."));
   var email = (adminSession.user && adminSession.user.email) || null;
   var ua = String(navigator.userAgent || "").slice(0,300);
-  /* SQL v4: RPC save_my_push_token menyimpan token MILIK user yang login
-     (owner_id diambil dari sesi login di server, bukan dari kiriman web),
-     jadi akun login yang belum terdaftar di tabel admins tetap bisa
-     mendaftarkan HP-nya sendiri. Tabel toko lain tetap terkunci admin. */
+  /* SQL v5: RPC save_my_push_token hanya menerima akun yang
+     terdaftar sebagai admin toko (tabel admins), owner_id diambil
+     dari sesi login di server. Token akun lain ditolak, biar
+     notif chat/order tidak bocor. */
   return sbFetch("/rest/v1/rpc/save_my_push_token", {
     method:"POST", body:{ p_token:token, p_user_agent:ua }
   }).catch(function(err){
@@ -2731,10 +2815,12 @@ function registerFcmToken(){
     window.__fcmOnMessageBound = true;
     fcmMessaging.onMessage(function(payload){
       var d = (payload && payload.data) || {};
-      showOrderPopup(d.title || "Order baru masuk", d.body || "Ada order baru di Haechi.");
+      showOrderPopup(d.title || "Order baru masuk", d.body || "Ada order baru di Haechi.",
+        d.type === "chat" ? "chat" : "rekapan");
       var n = parseInt(d.badge, 10);
       try{ if(navigator.setAppBadge && n > 0) navigator.setAppBadge(n); }catch(e){}
       loadOrders();
+      if(typeof loadAdminChatThreads === "function") loadAdminChatThreads(false);
     });
     return savePushToken(token);
   });
@@ -2758,9 +2844,9 @@ function enableOrderNotif(){
     if(btn){ btn.disabled = false; btn.textContent = "Izinkan notif order di HP ini"; }
     var m = String(err && err.message || err);
     if(isSetupError(err))
-      m = "Fungsi simpan token belum ada — jalankan SQL v4 dulu (menu Setup database → Copy SQL v4 notif saja → paste di Supabase SQL Editor → Run), lalu tap Izinkan lagi.";
+      m = "Fungsi simpan token belum ada — jalankan SQL v5 dulu (menu Setup database → Copy SQL v5 chat + notif → paste di Supabase SQL Editor → Run), lalu tap Izinkan lagi.";
     else if(/row-level security|42501|permission denied|violates/i.test(m) || (err && err.status === 403))
-      m = "Token ditolak database karena akun login ini belum terdaftar sebagai admin toko di SQL lama. Jalankan SQL v4 (menu Setup database → Copy SQL v4 notif saja → Supabase SQL Editor → Run), lalu tap Izinkan lagi. SQL v4 hanya mengizinkan simpan token HP sendiri, data toko tetap terkunci admin.";
+      m = "Token ditolak database karena akun login ini belum terdaftar sebagai admin toko. Jalankan SQL v5 (menu Setup database → Copy SQL v5 chat + notif → Supabase SQL Editor → Run) dan pastikan akun ini masuk tabel admins, lalu tap Izinkan lagi. Token push hanya boleh milik admin toko, biar notif chat/order tidak bocor ke akun lain.";
     else if(/firebase-messaging-sw|404|Failed to register|script/i.test(m))
       m = "File firebase-messaging-sw.js belum ketemu sejajar index.html. Upload file itu ke repo GitHub order (download dari menu Setup database), lalu coba lagi.";
     setNotifStatus("Belum aktif: " + m);
@@ -2805,12 +2891,12 @@ function testPushAsli(){
     var m = String(err && err.message || err);
     if(/bukan admin|belum terdaftar token/i.test(m))
       setNotifStatus("Tes push gagal: " + m
-        + " Perbaikannya berurutan: 1) menu Setup database → Copy SQL v4 notif saja → paste di Supabase SQL Editor → Run. "
+        + " Perbaikannya berurutan: 1) menu Setup database → Copy SQL v5 chat + notif → paste di Supabase SQL Editor → Run, pastikan akun login ini masuk tabel admins. "
         + "2) Copy kode Edge Function notify-order versi terbaru dari menu yang sama, paste ulang di Supabase Edge Functions, Deploy ulang. "
         + "3) Balik ke sini, tap Izinkan notif order di HP ini, lalu Tes push asli lagi.");
     else
       setNotifStatus("Tes push gagal: " + m
-        + " — cek SQL v4 sudah di-Run, Edge Function notify-order versi terbaru sudah deploy ulang + secret FIREBASE_SERVICE_ACCOUNT sudah diisi (menu Setup database).");
+        + " — cek SQL v5 sudah di-Run + akun ini masuk tabel admins, Edge Function notify-order versi terbaru sudah deploy ulang + secret FIREBASE_SERVICE_ACCOUNT sudah diisi (menu Setup database).");
   });
 }
 /* dipanggil setelah login admin: token diperbarui diam-diam kalau izin
@@ -3108,6 +3194,7 @@ function bindUploadTesti(scope){
 var ADMIN_MENUS = [
   ["katalog","list","Katalog","Tambah, edit, sembunyikan produk"],
   ["rekapan","box","Rekapan order","Checkout masuk, tandai dibayar"],
+  ["chat","chat","Chat pembeli","Balas chat web & kartu checkout"],
   ["akun","key","Rekap akun","Kode akses, expired, pengingat"],
   ["klaim","shield","Klaim garansi","Klaim masuk dari pembeli"],
   ["stamp","heart","Loyalty","Scan QR, tambah stamp, tukar hadiah"],
@@ -3131,6 +3218,7 @@ function showAdminPanel(name){
   if(name === "klaim") loadAdminClaims();
   if(name === "akun") loadAdminAccounts();
   if(name === "testimoni") loadAdminTesti();
+  if(name === "chat" && typeof loadAdminChatThreads === "function") loadAdminChatThreads(false);
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function adminPanelHTML(id, title, desc, inner){
@@ -3155,7 +3243,7 @@ function buildAdmin(){
   var queue = ["rekapan","stamp","katalog"];
   secs.forEach(function(sec, i){
     if(i === 0) return; /* halo tetap di atas */
-    if(sec.id === "adminMenuHome") return; /* grid 13 menu tetap tampil */
+    if(sec.id === "adminMenuHome") return; /* grid menu tetap tampil */
     var wrap = document.createElement("div");
     wrap.className = "adminpanel"; wrap.dataset.panel = queue.shift() || ("panel"+i);
     sec.parentNode.insertBefore(wrap, sec);
@@ -3192,14 +3280,14 @@ function buildAdmin(){
       + '<button class="bigbtn" type="submit">Simpan wording</button><div class="msg" id="wordingMsg"></div></form>')
     + adminPanelHTML("warna","Tema & warna per menu","Palet glossy buat tiap menu: tombol & aksen, latar menu, kartu.",
       '<div data-tema-tool="admin"></div>')
-    + adminPanelHTML("promo","Promo & notifikasi order","Order masuk dari checkout pembeli dikirim sebagai push Firebase ke HP admin yang mengizinkan: bunyi di panel notifikasi, badge angka di ikon Haechi Admin, popup kalau web lagi dibuka. Promo tampil sebagai banner di beranda pembeli.",
+    + adminPanelHTML("promo","Promo & notifikasi order","Order masuk & chat web pembeli dikirim sebagai push Firebase ke HP admin yang mengizinkan: bunyi di panel notifikasi, badge angka di ikon Haechi Admin, popup kalau web lagi dibuka. Promo tampil sebagai banner di beranda pembeli.",
       '<div class="togglerow"><div class="tx"><b>Notif order di HP ini</b><small id="notifOrderStatus">Memeriksa status notifikasi…</small></div></div>'
       + '<button class="bigbtn" type="button" id="enableNotifBtn">Izinkan notif order di HP ini</button>'
       + '<div class="btnrow"><button class="smallbtn green" type="button" id="testPushBtn">Tes push asli</button>'
       + '<button class="smallbtn" type="button" id="disableNotifBtn">Matikan di HP ini</button>'
       + '<button class="smallbtn" type="button" id="clearBadgeBtn">Bersihkan badge</button></div>'
       + '<div class="msg" id="notifOrderMsg"></div>'
-      + '<p class="mut" style="margin-top:10px">Syaratnya: file <b>firebase-messaging-sw.js</b> sudah diupload sejajar index.html, SQL <b>v4</b> sudah di-Run (akun login bisa simpan token HP-nya sendiri, data toko tetap terkunci admin), Edge Function <b>notify-order versi terbaru</b> sudah deploy ulang + secret Firebase terisi. Semua langkahnya ada di menu <b>Setup database</b>. Di iPhone, izinkan dari aplikasi Haechi Admin yang sudah terpasang.</p>'
+      + '<p class="mut" style="margin-top:10px">Syaratnya: file <b>firebase-messaging-sw.js</b> sudah diupload sejajar index.html, SQL <b>v5</b> sudah di-Run (token push hanya boleh milik akun admin toko di tabel admins), Edge Function <b>notify-order versi terbaru</b> sudah deploy ulang + secret Firebase terisi. Semua langkahnya ada di menu <b>Setup database</b>. Di iPhone, izinkan dari aplikasi Haechi Admin yang sudah terpasang.</p>'
       + '<form id="promoForm" style="margin-top:18px"><div class="field"><label>Judul promo</label><input id="promoJudul" required placeholder="cth: Promo akhir bulan"></div>'
       + '<div class="field"><label>Isi promo</label><textarea id="promoIsi" rows="2" required placeholder="cth: Tanya admin buat harga spesial Netflix bulan ini"></textarea></div>'
       + '<button class="bigbtn" type="submit">Terbitkan promo</button><div class="msg" id="promoMsg"></div></form>'
@@ -3227,21 +3315,36 @@ function buildAdmin(){
       + '<button type="button" class="switch" id="admPromoSwitch" role="switch" aria-checked="false" aria-label="Notifikasi promo"></button></div>'
       + '<button class="bigbtn" type="button" id="admNotifPermBtn">Izinkan notif order di HP ini</button>'
       + '<button class="bigbtn pink" type="button" id="admInstallBtn">Pasang Aplikasi Admin</button>')
-    + adminPanelHTML("setup","Setup database & notif order","SQL tertanam di bawah: download/copy, paste ke Supabase SQL Editor project Haechi, Run. SQL v2 = klaim, rekap akun, testimoni, wording, promo. SQL v3 = tabel token notif. SQL v4 = perbaikan token ditolak: user login boleh simpan token HP-nya sendiri (admin toko & data toko tetap aman).",
-      '<div class="btnrow"><button class="smallbtn green" type="button" id="downloadSqlBtn2">Download SQL lengkap (v1 + v2 + v3 + v4)</button>'
+    + adminPanelHTML("chat","Chat pembeli","Chat web dari pembeli masuk di sini, termasuk kartu order checkout Chat Web. Balasanmu tampil langsung di web pembeli. Pesan baru juga memicu push Firebase ke HP admin yang mengizinkan notif.",
+      '<div id="admChatWrap"><div id="admChatThreads"></div>'
+      + '<div id="admChatConvo"><div class="btnrow"><button class="smallbtn admchatback" type="button" id="admChatBackBtn">‹ Daftar chat</button>'
+      + '<button class="smallbtn" type="button" id="admChatRefreshBtn">↻ Refresh chat</button></div>'
+      + '<h4 id="admChatTitle" style="margin:14px 0 0;font-size:17px">Pilih chat pembeli</h4>'
+      + '<p class="mut" id="admChatSub" style="margin:2px 0 0">Tap nama pembeli di daftar buat buka percakapannya.</p>'
+      + '<div class="chatmsgs admchatmsgs" id="admChatMsgs"></div>'
+      + '<form class="chatform" id="admChatForm" style="padding-left:0;padding-right:0">'
+      + '<textarea id="admChatInput" rows="1" maxlength="2000" placeholder="Balas pembeli…" aria-label="Balas pembeli"></textarea>'
+      + '<button type="submit" id="admChatSendBtn">Kirim</button></form></div></div>'
+      + '<p class="chatmsgline" id="admChatMsg" style="padding:0"></p>')
+    + adminPanelHTML("setup","Setup database & notif order","SQL tertanam di bawah: download/copy, paste ke Supabase SQL Editor project Haechi, Run. SQL v2 = klaim, rekap akun, testimoni, wording, promo. SQL v3 = tabel token notif. SQL v4 = perbaikan token ditolak. SQL v5 = chat web pembeli + checkout Chat Web + notif chat.",
+      '<div class="btnrow"><button class="smallbtn green" type="button" id="downloadSqlBtn2">Download SQL lengkap (v1–v5)</button>'
       + '<button class="smallbtn" type="button" id="copySqlBtn">Copy SQL v2 saja</button>'
       + '<button class="smallbtn" type="button" id="copySqlV3Btn">Copy SQL v3 notif saja</button>'
-      + '<button class="smallbtn green" type="button" id="copySqlV4Btn">Copy SQL v4 notif saja</button></div>'
-      + '<p class="mut" style="margin-top:10px"><b>Token notif ditolak / Tes push bilang bukan admin?</b> Tap <b>Copy SQL v4 notif saja</b> di atas → buka Supabase project Haechi → <b>SQL Editor</b> → <b>New query</b> → paste → <b>Run</b> (aman dijalankan ulang, tidak menghapus data). Habis itu copy ulang <b>kode Edge Function notify-order</b> versi terbaru di bawah, paste ulang di Supabase → Edge Functions → notify-order → <b>Deploy</b> ulang. Terakhir balik ke menu Promo &amp; notifikasi order → <b>Izinkan notif order di HP ini</b> → <b>Tes push asli</b>.</p>'
+      + '<button class="smallbtn" type="button" id="copySqlV4Btn">Copy SQL v4 notif saja</button>'
+      + '<button class="smallbtn green" type="button" id="copySqlV5Btn">Copy SQL v5 chat + notif</button>'
+      + '<button class="smallbtn" type="button" id="downloadSqlV5Btn">Download SQL v5</button></div>'
+      + '<p class="mut" style="margin-top:10px"><b>Aktifkan chat web (sekali saja, berurutan):</b> 1) Copy SQL v5 → Supabase SQL Editor → New query → paste → Run. 2) Copy kode Edge Function notify-order versi terbaru di bawah → paste ulang di Supabase Edge Functions → Deploy ulang (Verify JWT mati). 3) Download zip GitHub rata root di bawah, unzip, upload 2 filenya ke root repo order. 4) Tes: chat + checkout Chat Web dari HP/browser lain, HP admin harus bunyi + badge naik.</p>'
+      + '<p class="mut" style="margin-top:10px"><b>Token notif ditolak / Tes push bilang bukan admin?</b> Tap <b>Copy SQL v5 chat + notif</b> di atas → buka Supabase project Haechi → <b>SQL Editor</b> → <b>New query</b> → paste → <b>Run</b> (aman dijalankan ulang, tidak menghapus data), dan pastikan email akun login admin sudah masuk tabel <b>admins</b> — token push hanya boleh milik admin toko. Habis itu copy ulang <b>kode Edge Function notify-order</b> versi terbaru di bawah, paste ulang di Supabase → Edge Functions → notify-order → <b>Deploy</b> ulang. Terakhir balik ke menu Promo &amp; notifikasi order → <b>Izinkan notif order di HP ini</b> → <b>Tes push asli</b>.</p>'
       + '<h4 style="margin:20px 0 0;font-size:16px">Paket upload GitHub repo order — 2 file saja</h4>'
       + '<p class="mut" style="margin:6px 0 0"><b>1. index.html</b> (file web ini) dan <b>2. firebase-messaging-sw.js</b> (download tombol di bawah), dua-duanya di root repo <b>haechistore/order</b>, sejajar. SQL dan Edge Function TIDAK diupload ke GitHub — keduanya dipaste di Supabase.</p>'
-      + '<div class="btnrow"><button class="smallbtn green" type="button" id="downloadSwBtn">Download firebase-messaging-sw.js</button>'
+      + '<div class="btnrow"><button class="smallbtn green" type="button" id="downloadZipBtn">Download zip GitHub rata root</button>'
+      + '<button class="smallbtn" type="button" id="downloadSwBtn">Download firebase-messaging-sw.js</button>'
       + '<button class="smallbtn" type="button" id="copyEdgeBtn">Copy kode Edge Function notify-order</button>'
       + '<button class="smallbtn" type="button" id="downloadEdgeBtn">Download kode Edge Function</button></div>'
       + '<h4 style="margin:20px 0 0;font-size:16px">Langkah aktifkan notif order Firebase (sekali saja, berurutan)</h4>'
       + '<ol class="setupsteps">'
-      + '<li><b>Upload 2 file ke GitHub</b> repo order: index.html + firebase-messaging-sw.js. Tunggu GitHub Pages selesai deploy.</li>'
-      + '<li><b>SQL v4 (wajib, menggantikan peran v3):</b> tap <b>Copy SQL v4 notif saja</b>, buka Supabase project Haechi → SQL Editor → New query → paste → Run. Ini yang mengizinkan akun login menyimpan token HP-nya sendiri; tabel produk/order/loyalty tetap hanya admin toko.</li>'
+      + '<li><b>Upload zip rata root ke GitHub</b> repo order: download zip di atas, unzip, upload index.html + firebase-messaging-sw.js ke root (tanpa folder). Tunggu GitHub Pages selesai deploy.</li><li><b>SQL v5 chat (wajib buat chat web):</b> tap <b>Copy SQL v5 chat + notif</b>, paste di Supabase SQL Editor → Run. Aman dijalankan ulang, tidak menghapus data.</li>'
+      + '<li><b>Jangan jalankan SQL v4 lagi setelah v5</b> — v4 aturan lama (token boleh akun login mana pun) dan sudah ditutup v5 demi keamanan chat/order.</li>'
       + '<li><b>Edge Function (yang sudah pernah deploy wajib deploy ulang versi terbaru ini, biar Tes push tidak ditolak):</b> Supabase → Edge Functions → Deploy a new function / buka fungsi <b>notify-order</b> yang sudah ada → Via editor → hapus isi lama, paste kode terbaru dari tombol Copy di atas → matikan <b>Verify JWT</b> (checkout pembeli memakai publishable key, keamanan dijaga di dalam kode) → Deploy.</li>'
       + '<li><b>Secret Firebase (paste sendiri, jangan kirim ke chat):</b> Firebase Console project haechi-store → ikon gerigi Project settings → tab Service accounts → Generate new private key → file JSON terdownload. Lalu Supabase → Edge Functions → Secrets → Add secret: nama <b>FIREBASE_SERVICE_ACCOUNT</b>, isi = seluruh isi file JSON itu → Save. File JSON jangan diupload ke GitHub, jangan dikirim ke siapa pun.</li>'
       + '<li><b>HP admin:</b> buka aplikasi Haechi Admin yang sudah terpasang → login → menu Promo &amp; notif order → <b>Izinkan notif order di HP ini</b> → Izinkan → <b>Tes push asli</b>.</li>'
@@ -3479,6 +3582,20 @@ function bindAdminExtra(){
     showMsg("promoMsg","Promo tampil sebagai banner di beranda pembeli.",true);
     playSound("success");
   });
+  $("admChatThreads").addEventListener("click", function(e){
+    var b = e.target.closest("[data-chat-thread]");
+    if(b) openAdmChatThread(b.dataset.chatThread);
+  });
+  $("admChatForm").addEventListener("submit", sendAdmChat);
+  $("admChatInput").addEventListener("keydown", function(e){
+    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendAdmChat(e); }
+  });
+  $("admChatRefreshBtn").addEventListener("click", function(){
+    loadAdminChatThreads(false); loadAdmChatMsgs();
+  });
+  $("admChatBackBtn").addEventListener("click", function(){
+    var wrap = $("admChatWrap"); if(wrap) wrap.classList.remove("convo");
+  });
   $("enableNotifBtn").addEventListener("click", enableOrderNotif);
   $("disableNotifBtn").addEventListener("click", disableOrderNotif);
   $("testPushBtn").addEventListener("click", testPushAsli);
@@ -3529,9 +3646,19 @@ function bindAdminExtra(){
   });
   $("copySqlV4Btn").addEventListener("click", function(){
     if(navigator.clipboard) navigator.clipboard.writeText(embeddedText("sqlV4Text")).then(function(){
-      showMsg("setupMsg","SQL v4 notif tercopy. Paste ke Supabase SQL Editor (New query) lalu Run. Habis itu deploy ulang Edge Function notify-order versi terbaru, lalu Izinkan notif + Tes push asli.",true);
+      showMsg("setupMsg","SQL v4 tercopy (arsip lama). Buat chat + notif pakai SQL v5 ya — jangan jalankan v4 setelah v5, aturan tokennya sudah ditutup v5.",true);
     });
   });
+  $("copySqlV5Btn").addEventListener("click", function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(embeddedText("sqlV5Text")).then(function(){
+      showMsg("setupMsg","SQL v5 chat + notif tercopy. Paste ke Supabase SQL Editor (New query) lalu Run. Habis itu deploy ulang Edge Function notify-order versi terbaru.",true);
+    });
+  });
+  $("downloadSqlV5Btn").addEventListener("click", function(){
+    downloadTextFile("supabase-chat-notif-v5.sql", embeddedText("sqlV5Text"), "text/sql");
+    showMsg("setupMsg","SQL v5 terdownload. Isinya dipaste di Supabase SQL Editor, bukan diupload ke GitHub.",true);
+  });
+  $("downloadZipBtn").addEventListener("click", downloadGithubZip);
   $("downloadSwBtn").addEventListener("click", function(){
     downloadTextFile("firebase-messaging-sw.js", embeddedText("fcmSwText"), "text/javascript");
     showMsg("setupMsg","firebase-messaging-sw.js terdownload. Upload ke root repo GitHub order, sejajar index.html.",true);
@@ -3620,7 +3747,7 @@ var SQL_V2 = [
 "notify pgrst, 'reload schema';"
 ].join("\n");
 /* teks tertanam di blok <script type="text/plain"> di akhir file:
-   SQL v3, SQL v4, firebase-messaging-sw.js, Edge Function notify-order */
+   SQL v3, SQL v4, SQL v5, firebase-messaging-sw.js, Edge Function notify-order */
 function embeddedText(id){
   var el = document.getElementById(id);
   return el ? el.textContent.replace(/^\n+/, "").replace(/\s+$/, "") + "\n" : "";
@@ -3634,7 +3761,7 @@ function downloadTextFile(name, text, type){
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
 }
 function downloadSql(){
-  var blob = new Blob([SQL_V1 + "\n\n" + SQL_V2 + "\n\n" + embeddedText("sqlV3Text") + "\n\n" + embeddedText("sqlV4Text")], {type:"text/sql"});
+  var blob = new Blob([SQL_V1 + "\n\n" + SQL_V2 + "\n\n" + embeddedText("sqlV3Text") + "\n\n" + embeddedText("sqlV4Text") + "\n\n" + embeddedText("sqlV5Text")], {type:"text/sql"});
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "supabase-setup-haechi.sql";
@@ -4057,6 +4184,482 @@ document.body.dataset.activeView = "beranda";
 /* link admin bersih: panel admin hanya dibuka lewat ?admin=1 */
 if(/[?&]admin=1\b/.test(location.search)) go("admin");
 
+
+/* ============================================================
+   CHAT WEB PEMBELI <-> ADMIN + CHECKOUT CHAT WEB (SQL v5)
+   Pembeli tanpa akun: kunci rahasia acak tersimpan di HP ini,
+   database hanya menyimpan hash-nya (RPC chat_* di SQL v5).
+   Admin membalas dari menu Chat pembeli. Pesan pembeli &
+   kartu checkout memicu push Firebase lewat notify-order.
+   ============================================================ */
+var CHAT_KEY_STORE = "haechiChatKey";
+var CHAT_PROFILE_STORE = "haechiChatProfile";
+var chatOpen = false, chatPollTimer = null, chatUnreadTimer = null;
+var chatLastIds = {};
+var admChatThreads = [], admChatActive = null, admChatPollTimer = null;
+var admChatSeenUnread = null, admChatMsgIds = {};
+var pendingChatThread = null;
+try{ pendingChatThread = new URLSearchParams(location.search).get("chat"); }catch(e){}
+
+function chatKey(){
+  var k = null;
+  try{ k = localStorage.getItem(CHAT_KEY_STORE); }catch(e){}
+  if(!k || k.length < 24){
+    var a = new Uint8Array(24);
+    if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+    else for(var i=0;i<a.length;i++) a[i] = Math.floor(Math.random()*256);
+    k = Array.prototype.map.call(a, function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+    try{ localStorage.setItem(CHAT_KEY_STORE, k); }catch(e){}
+  }
+  return k;
+}
+function chatProfile(){
+  var p = {};
+  try{ p = JSON.parse(localStorage.getItem(CHAT_PROFILE_STORE) || "{}") || {}; }catch(e){}
+  var n = document.getElementById("buyerName"), w = document.getElementById("buyerWa");
+  if(n && n.value.trim()) p.name = n.value.trim();
+  if(w && w.value.trim()) p.phone = w.value.trim();
+  return p;
+}
+function chatSaveProfile(name, phone){
+  try{ localStorage.setItem(CHAT_PROFILE_STORE, JSON.stringify({name:name||"", phone:phone||""})); }catch(e){}
+}
+function chatNotify(messageId){
+  try{
+    fetch(SB_URL + "/functions/v1/notify-order", {
+      method:"POST", keepalive:true,
+      headers:{ "apikey":SB_KEY, "Authorization":"Bearer " + SB_KEY, "Content-Type":"application/json" },
+      body: JSON.stringify({ type:"chat", message_id:messageId })
+    }).catch(function(){});
+  }catch(e){}
+}
+function chatSetupHint(err){
+  return isSetupError(err)
+    ? "Chat web belum aktif di toko ini, kak. Admin perlu menjalankan SQL v5 dulu. Sementara chat admin via WhatsApp ya."
+    : "Chat gagal: " + (err && err.message || err);
+}
+function orderCardHTML(m, forAdmin){
+  var p = m.order_payload || {};
+  var items = Array.isArray(p.items) ? p.items : [];
+  var lines = items.map(function(it){
+    var qty = Math.max(1, Math.min(999, parseInt(it.qty, 10) || 1));
+    var price = Math.max(0, Number(it.price) || 0);
+    return '<div class="ocline"><span>'+esc(String(it.product||""))+" — "+esc(String(it.group||""))+" "+esc(String(it.label||""))
+      + (qty > 1 ? " x"+qty : "")+'</span><b>'+rpFull(price*qty)+'</b></div>';
+  }).join("");
+  return '<div class="ordercard"><div class="octop"><b>Checkout Chat Web</b>'
+    + '<span class="pill wait">'+esc(String(p.status || "Belum bayar"))+'</span></div>'
+    + '<div class="mut">Kode order <b>'+esc(String(p.code || m.order_code || "-"))+'</b>'
+    + (p.buyer_name ? " • "+esc(String(p.buyer_name)) : "")+'</div>'
+    + lines
+    + '<div class="ocline octotal"><span>Total</span><b>'+rpFull(Math.max(0, Number(p.total) || 0))+'</b></div>'
+    + (p.note ? '<div class="mut">'+esc(String(p.note))+'</div>' : "")
+    + '<div class="mut">'+(forAdmin
+        ? "Order ini sudah masuk Rekapan order. Konfirmasi stok & pembayaran ke pembeli di chat ini."
+        : "Admin akan konfirmasi stok dulu di chat ini. Bayar via DANA / QRIS / SPay setelah admin kirim detailnya ya, kak.")
+    + '</div></div>';
+}
+function chatBubbleHTML(m, mine){
+  if(m.sender === "order") return '<div class="chatrow '+(mine?"mine":"theirs")+'">'+orderCardHTML(m, !mine)+'</div>';
+  return '<div class="chatrow '+(mine?"mine":"theirs")+'"><div class="chatbubble">'
+    + esc(String(m.body || "")).replace(/\n/g,"<br>")
+    + '<span class="chattime">'+esc(fmtTime(m.created_at))+'</span></div></div>';
+}
+function chatScrollBottom(id){
+  var el = document.getElementById(id);
+  if(el) el.scrollTop = el.scrollHeight;
+}
+
+/* ---------- sisi pembeli ---------- */
+function setChatBadge(n){
+  var b = document.getElementById("chatFabBadge");
+  if(!b) return;
+  b.hidden = !(n > 0);
+  b.textContent = n > 99 ? "99+" : String(n);
+}
+function refreshChatUnread(){
+  var k = null;
+  try{ k = localStorage.getItem(CHAT_KEY_STORE); }catch(e){}
+  if(!k || chatOpen) return;
+  sbFetch("/rest/v1/rpc/chat_unread_buyer", { method:"POST", body:{ p_buyer_key:k }, timeout:6000 })
+    .then(function(n){ setChatBadge(Number(n) || 0); })
+    .catch(function(){});
+}
+function renderBuyerChat(rows){
+  var box = document.getElementById("chatMsgs");
+  if(!box) return;
+  var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 140;
+  var html = (rows || []).map(function(m){
+    return chatBubbleHTML(m, m.sender === "buyer" || m.sender === "order");
+  }).join("");
+  if(!html) html = '<div class="chatempty"><b>Halo kak!</b><br>Tanya stok, varian, atau garansi di sini. Admin balas langsung di chat ini. Checkout juga bisa lewat tombol <b>Checkout Chat Web</b> di keranjang.</div>';
+  if(box.innerHTML !== html){
+    box.innerHTML = html;
+    if(nearBottom || chatOpen) chatScrollBottom("chatMsgs");
+  }
+  chatLastIds = {};
+  (rows || []).forEach(function(m){ chatLastIds[m.id] = true; });
+}
+function loadBuyerChat(){
+  return sbFetch("/rest/v1/rpc/chat_list_buyer", {
+    method:"POST", body:{ p_buyer_key:chatKey(), p_limit:200 }, timeout:8000
+  }).then(function(rows){
+    renderBuyerChat(rows || []);
+    setChatBadge(0);
+    var msg = document.getElementById("chatMsg");
+    if(msg) msg.textContent = "";
+  }).catch(function(err){
+    var msg = document.getElementById("chatMsg");
+    if(msg) msg.textContent = chatSetupHint(err);
+  });
+}
+function openBuyerChat(){
+  var panel = document.getElementById("chatPanel");
+  if(!panel) return;
+  panel.classList.add("open");
+  panel.setAttribute("aria-hidden","false");
+  chatOpen = true;
+  setChatBadge(0);
+  var p = chatProfile();
+  var nameEl = document.getElementById("chatName"), phoneEl = document.getElementById("chatPhone");
+  if(nameEl && !nameEl.value) nameEl.value = p.name || "";
+  if(phoneEl && !phoneEl.value) phoneEl.value = p.phone || "";
+  sbFetch("/rest/v1/rpc/chat_start", {
+    method:"POST",
+    body:{ p_buyer_key:chatKey(), p_name:p.name || null, p_phone:p.phone || null },
+    timeout:8000
+  }).then(loadBuyerChat).catch(function(err){
+    var msg = document.getElementById("chatMsg");
+    if(msg) msg.textContent = chatSetupHint(err);
+  });
+  if(chatPollTimer) clearInterval(chatPollTimer);
+  chatPollTimer = setInterval(function(){ if(chatOpen && !document.hidden) loadBuyerChat(); }, 5000);
+  setTimeout(function(){
+    var inp = document.getElementById("chatInput");
+    if(inp) inp.focus();
+  }, 250);
+}
+function closeBuyerChat(){
+  var panel = document.getElementById("chatPanel");
+  if(panel){ panel.classList.remove("open"); panel.setAttribute("aria-hidden","true"); }
+  chatOpen = false;
+  if(chatPollTimer){ clearInterval(chatPollTimer); chatPollTimer = null; }
+  refreshChatUnread();
+}
+function sendBuyerChat(e){
+  if(e) e.preventDefault();
+  var inp = document.getElementById("chatInput");
+  var body = inp.value.trim();
+  if(!body) return;
+  var name = document.getElementById("chatName").value.trim();
+  var phone = document.getElementById("chatPhone").value.trim();
+  chatSaveProfile(name, phone);
+  var btn = document.getElementById("chatSendBtn");
+  btn.disabled = true;
+  sbFetch("/rest/v1/rpc/chat_send_buyer", {
+    method:"POST",
+    body:{ p_buyer_key:chatKey(), p_body:body, p_name:name || null, p_phone:phone || null },
+    timeout:10000
+  }).then(function(rows){
+    inp.value = "";
+    if(rows && rows[0] && rows[0].id) chatNotify(rows[0].id);
+    playSound("success");
+    return loadBuyerChat();
+  }).catch(function(err){
+    var msg = document.getElementById("chatMsg");
+    if(msg) msg.textContent = chatSetupHint(err);
+    playSound("error");
+  }).then(function(){ btn.disabled = false; inp.focus(); });
+}
+
+/* ---------- checkout Chat Web ---------- */
+function checkoutChatWeb(){
+  if(checkoutBusy || !Object.keys(cart).length) return;
+  var loyEl = document.getElementById("buyerLoyCode");
+  var loyCode = loyEl ? loyEl.value.trim().toUpperCase() : "";
+  if(stampRedeemOn && !loyCode){ toast("Isi kode kartu loyalty dulu buat tukar stamp ya, kak"); if(loyEl) loyEl.focus(); return; }
+  if(stampRedeemOn && stampChecked && stampChecked.code === loyCode && stampChecked.stamps < LOYALTY_TARGET){
+    toast("Stamp kamu baru "+stampChecked.stamps+"/"+LOYALTY_TARGET+", belum bisa ditukar ya, kak"); return; }
+  checkoutBusy = true;
+  var btn = document.getElementById("checkoutChatBtn");
+  var label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Mengirim ke chat admin…";
+  if(!window.__orderCode) window.__orderCode = genOrderCode();
+  var items = Object.keys(cart).map(function(k){ var it = cart[k];
+    return { product:it.product, group:it.group, label:it.label, qty:it.qty, price:it.price*1000 };
+  });
+  var buyerName = document.getElementById("buyerName").value.trim();
+  var buyerWa = document.getElementById("buyerWa").value.trim();
+  var payload = {
+    code: window.__orderCode,
+    buyer_name: buyerName || null,
+    note: [buyerWa ? "WA: "+buyerWa : "",
+           document.getElementById("buyerDevice").value.trim() ? "Device: "+document.getElementById("buyerDevice").value.trim() : "",
+           document.getElementById("buyerLocation").value.trim() ? "Lokasi: "+document.getElementById("buyerLocation").value.trim() : "",
+           stampRedeemOn ? "Tukar stamp, kode kartu "+loyCode : "",
+           "Checkout Chat Web",
+           document.getElementById("buyerNote").value.trim()].filter(Boolean).join(" • ") || null,
+    items: items,
+    total: netTotalK()*1000,
+    status: "Belum bayar"
+  };
+  var orderSaved = false;
+  sbFetch("/rest/v1/orders", { method:"POST", body:payload, prefer:"return=minimal", timeout:8000 })
+    .then(function(){ orderSaved = true; })
+    .catch(function(err){
+      /* kode bentrok / order sudah tersimpan dari percobaan sebelumnya */
+      if(err && (err.status === 409 || /duplicate|unique/i.test(String(err.message||"")))) orderSaved = true;
+      else throw err;
+    })
+    .then(function(){
+      chatSaveProfile(buyerName, buyerWa);
+      return sbFetch("/rest/v1/rpc/chat_send_order", {
+        method:"POST",
+        body:{ p_buyer_key:chatKey(), p_order_code:payload.code,
+               p_name:buyerName || null, p_phone:buyerWa || null },
+        timeout:10000
+      });
+    })
+    .then(function(rows){
+      if(rows && rows[0] && rows[0].id && !rows[0].already) chatNotify(rows[0].id);
+      cart = {}; VOUCHER = {code:null,pct:0,maxK:0};
+      window.__orderCode = null; stampRedeemOn = false; stampChecked = null;
+      var vc = document.getElementById("voucherCode"); if(vc) vc.value = "";
+      var sw = document.getElementById("stampRedeemSwitch");
+      if(sw){ sw.classList.remove("on"); sw.setAttribute("aria-checked","false"); }
+      var sb = document.getElementById("stampRedeemBox"); if(sb) sb.hidden = true;
+      refresh();
+      playSound("success");
+      toast("Order terkirim ke chat admin. Tunggu konfirmasi stok di chat ya, kak.");
+      openBuyerChat();
+    })
+    .catch(function(err){
+      playSound("error");
+      toast(orderSaved
+        ? "Order kesimpan di rekapan, tapi chat web belum aktif (SQL v5). Checkout via WhatsApp aja ya, kak."
+        : "Checkout Chat Web gagal: " + (err && err.message || err) + ". Coba WhatsApp ya, kak.", 6000);
+    })
+    .then(function(){
+      checkoutBusy = false;
+      btn.disabled = false; btn.textContent = label;
+    });
+}
+
+/* ---------- sisi admin ---------- */
+function admChatUnreadTotal(){
+  return admChatThreads.reduce(function(n,t){ return n + (Number(t.unread_admin)||0); }, 0);
+}
+function renderAdmChatBadge(){
+  var total = admChatUnreadTotal();
+  var menuBtn = document.querySelector('[data-admin-menu="chat"]');
+  if(menuBtn){
+    var b = menuBtn.querySelector(".menubadge");
+    if(!b){ b = document.createElement("span"); b.className = "menubadge"; menuBtn.appendChild(b); }
+    b.hidden = !(total > 0);
+    b.textContent = total > 99 ? "99+" : String(total);
+  }
+  try{
+    if(navigator.setAppBadge && total > 0) navigator.setAppBadge(total);
+  }catch(e){}
+}
+function renderAdmChatThreads(){
+  var box = document.getElementById("admChatThreads");
+  if(!box) return;
+  if(!admChatThreads.length){
+    box.innerHTML = '<p class="mut" style="margin-top:12px">Belum ada chat pembeli. Chat masuk dari tombol Chat di web buyer, checkout Chat Web juga tampil di sini sebagai kartu order.</p>';
+    return;
+  }
+  box.innerHTML = admChatThreads.map(function(t){
+    var name = t.buyer_name || "Pembeli";
+    return '<button type="button" class="threaditem'+(admChatActive === t.id ? " on" : "")+'" data-chat-thread="'+esc(String(t.id))+'">'
+      + '<span class="threadava">'+esc(String(name).charAt(0).toUpperCase() || "P")+'</span>'
+      + '<span class="threadtx"><b>'+esc(String(name))+'</b>'
+      + '<small>'+esc(String(t.last_preview || "Chat baru"))+'</small>'
+      + '<small class="threadtime">'+esc(fmtTime(t.last_message_at))+(t.buyer_phone ? " • "+esc(String(t.buyer_phone)) : "")+'</small></span>'
+      + (Number(t.unread_admin) > 0 ? '<span class="threadbadge">'+Number(t.unread_admin)+'</span>' : "")
+      + '</button>';
+  }).join("");
+}
+function loadAdminChatThreads(announce){
+  if(!adminSession) return Promise.resolve();
+  return sbFetch("/rest/v1/chat_threads?select=*&order=last_message_at.desc&limit=100", { timeout:8000 })
+    .then(function(rows){
+      admChatThreads = rows || [];
+      var total = admChatUnreadTotal();
+      if(announce && admChatSeenUnread !== null && total > admChatSeenUnread){
+        var fresh = admChatThreads.filter(function(t){ return Number(t.unread_admin) > 0; })[0];
+        showOrderPopup("Chat baru dari pembeli",
+          fresh ? ((fresh.buyer_name || "Pembeli") + ": " + (fresh.last_preview || "Ada pesan baru")) : "Ada chat pembeli belum dibaca.",
+          "chat");
+      }
+      admChatSeenUnread = total;
+      renderAdmChatThreads();
+      renderAdmChatBadge();
+      var msg = document.getElementById("admChatMsg");
+      if(msg && msg.dataset.setup) { msg.textContent = ""; delete msg.dataset.setup; }
+    })
+    .catch(function(err){
+      var msg = document.getElementById("admChatMsg");
+      if(msg){
+        msg.dataset.setup = "1";
+        msg.textContent = isSetupError(err)
+          ? "Chat belum aktif: jalankan SQL v5 dulu (menu Setup database → Copy SQL v5 chat + notif → Supabase SQL Editor → Run), lalu deploy ulang Edge Function notify-order."
+          : "Chat gagal dimuat: " + (err && err.message || err);
+      }
+    });
+}
+function renderAdmChatMsgs(rows){
+  var box = document.getElementById("admChatMsgs");
+  if(!box) return;
+  var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 140;
+  var html = (rows || []).map(function(m){
+    return chatBubbleHTML(m, m.sender === "admin");
+  }).join("");
+  if(box.innerHTML !== html){
+    box.innerHTML = html || '<div class="chatempty">Belum ada pesan di thread ini.</div>';
+    if(nearBottom) chatScrollBottom("admChatMsgs");
+  }
+}
+function loadAdmChatMsgs(){
+  if(!adminSession || !admChatActive) return Promise.resolve();
+  return sbFetch("/rest/v1/chat_messages?select=*&thread_id=eq." + encodeURIComponent(admChatActive)
+      + "&order=created_at.asc&limit=300", { timeout:8000 })
+    .then(function(rows){ renderAdmChatMsgs(rows || []); })
+    .catch(function(){});
+}
+function openAdmChatThread(id){
+  admChatActive = id;
+  var t = admChatThreads.filter(function(x){ return x.id === id; })[0];
+  var title = document.getElementById("admChatTitle");
+  if(title) title.textContent = t ? (t.buyer_name || "Pembeli") : "Chat pembeli";
+  var sub = document.getElementById("admChatSub");
+  if(sub) sub.textContent = t && t.buyer_phone ? "WA pembeli: " + t.buyer_phone : "Balas langsung di sini, pembeli baca di web.";
+  var wrap = document.getElementById("admChatWrap");
+  if(wrap) wrap.classList.add("convo");
+  renderAdmChatThreads();
+  loadAdmChatMsgs().then(function(){ chatScrollBottom("admChatMsgs"); });
+  sbFetch("/rest/v1/rpc/chat_mark_read_admin", {
+    method:"POST", body:{ p_thread_id:id }, timeout:8000
+  }).then(function(){ return loadAdminChatThreads(false); }).catch(function(){});
+}
+function sendAdmChat(e){
+  if(e) e.preventDefault();
+  if(!admChatActive){ toast("Pilih chat pembeli dulu ya."); return; }
+  var inp = document.getElementById("admChatInput");
+  var body = inp.value.trim();
+  if(!body) return;
+  var btn = document.getElementById("admChatSendBtn");
+  btn.disabled = true;
+  sbFetch("/rest/v1/rpc/chat_send_admin", {
+    method:"POST", body:{ p_thread_id:admChatActive, p_body:body }, timeout:10000
+  }).then(function(){
+    inp.value = "";
+    playSound("success");
+    return Promise.all([loadAdmChatMsgs(), loadAdminChatThreads(false)]);
+  }).catch(function(err){
+    var msg = document.getElementById("admChatMsg");
+    if(msg) msg.textContent = "Balasan gagal terkirim: " + (err && err.message || err);
+    playSound("error");
+  }).then(function(){ btn.disabled = false; inp.focus(); });
+}
+function initAdminChat(){
+  loadAdminChatThreads(false).then(function(){
+    if(pendingChatThread){
+      var id = pendingChatThread; pendingChatThread = null;
+      go("admin");
+      if(typeof showAdminPanel === "function") showAdminPanel("chat");
+      openAdmChatThread(id);
+    }
+  });
+  if(admChatPollTimer) clearInterval(admChatPollTimer);
+  admChatPollTimer = setInterval(function(){
+    if(!adminSession || document.hidden) return;
+    loadAdminChatThreads(true);
+    if(admChatActive) loadAdmChatMsgs();
+  }, 8000);
+}
+function stopAdminChat(){
+  if(admChatPollTimer){ clearInterval(admChatPollTimer); admChatPollTimer = null; }
+  admChatSeenUnread = null;
+}
+
+/* ---------- zip GitHub rata root (index.html + SW, tanpa folder) ---------- */
+var CRC_TABLE = null;
+function crc32(bytes){
+  if(!CRC_TABLE){
+    CRC_TABLE = [];
+    for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c = (c & 1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1); CRC_TABLE[n]=c>>>0; }
+  }
+  var crc = 0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc>>>8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function makeZipStore(files){
+  var enc = new TextEncoder();
+  var chunks = [], central = [], offset = 0;
+  function u16(v){ return [v & 255, (v>>>8) & 255]; }
+  function u32(v){ return [v & 255, (v>>>8) & 255, (v>>>16) & 255, (v>>>24) & 255]; }
+  files.forEach(function(f){
+    var name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+    var local = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0),
+      u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+    chunks.push(new Uint8Array(local), name, data);
+    var cen = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0),
+      u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0),
+      u32(0), u32(offset));
+    central.push(new Uint8Array(cen), name);
+    offset += local.length + name.length + data.length;
+  });
+  var centralSize = central.reduce(function(n,c){ return n + c.length; }, 0);
+  var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0),
+    u16(files.length), u16(files.length), u32(centralSize), u32(offset), u16(0)));
+  return new Blob(chunks.concat(central, [end]), {type:"application/zip"});
+}
+function downloadGithubZip(){
+  var btn = document.getElementById("downloadZipBtn");
+  if(btn){ btn.disabled = true; btn.textContent = "Menyiapkan zip…"; }
+  fetch("index.html", { cache:"no-store" })
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
+    .catch(function(){ return "<!doctype html>\n" + document.documentElement.outerHTML; })
+    .then(function(html){
+      if(html.indexOf("chat_send_buyer") === -1)
+        html = "<!doctype html>\n" + document.documentElement.outerHTML;
+      var blob = makeZipStore([
+        { name:"index.html", text:html },
+        { name:"firebase-messaging-sw.js", text:embeddedText("fcmSwText") }
+      ]);
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "haechi-github-root.zip";
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+      showMsg("setupMsg","Zip rata root terdownload: isinya index.html + firebase-messaging-sw.js tanpa folder. Di GitHub repo order: Add file → Upload files → seret 2 file hasil unzip ke root, Commit. SQL v5 + Edge Function tetap dipaste di Supabase, bukan ke GitHub.",true);
+    })
+    .catch(function(err){
+      showMsg("setupMsg","Zip gagal dibuat: " + (err && err.message || err));
+    })
+    .then(function(){ if(btn){ btn.disabled = false; btn.textContent = "Download zip GitHub rata root"; } });
+}
+
+/* ---------- pasang tombol & polling pembeli ---------- */
+(function initChatUI(){
+  var fab = document.getElementById("chatFab");
+  if(fab) fab.addEventListener("click", function(){ playSound("nav"); openBuyerChat(); });
+  var close = document.getElementById("chatCloseBtn");
+  if(close) close.addEventListener("click", closeBuyerChat);
+  var form = document.getElementById("chatForm");
+  if(form) form.addEventListener("submit", sendBuyerChat);
+  var inp = document.getElementById("chatInput");
+  if(inp) inp.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendBuyerChat(e); }
+  });
+  var cc = document.getElementById("checkoutChatBtn");
+  if(cc) cc.addEventListener("click", checkoutChatWeb);
+  refreshChatUnread();
+  if(chatUnreadTimer) clearInterval(chatUnreadTimer);
+  chatUnreadTimer = setInterval(function(){ if(!document.hidden) refreshChatUnread(); }, 15000);
+})();
+
 </script>
 
 <!-- ===== Teks tertanam buat menu Setup database (bukan dijalankan di halaman ini) ===== -->
@@ -4299,6 +4902,462 @@ notify pgrst, 'reload schema';
 -- ============================================================
 </script>
 
+<script type="text/plain" id="sqlV5Text">
+-- ============================================================
+-- HAECHI v5: CHAT WEB PEMBELI <-> ADMIN + NOTIF CHAT/ORDER
+-- Jalankan SETELAH SQL v1-v4, di Supabase SQL Editor project
+-- Haechi (SQL Editor -> New query -> paste semua -> Run).
+-- Aman dijalankan ulang: tidak menghapus data lama.
+--
+-- Cara kerja:
+-- - Pembeli chat langsung di web (tanpa akun). HP pembeli
+--   menyimpan kunci rahasia acak; database hanya menyimpan
+--   hash-nya. Pembeli hanya bisa membaca thread miliknya
+--   lewat fungsi RPC di bawah, tidak bisa mengintip chat
+--   pembeli lain dan tidak bisa menyamar jadi admin.
+-- - Admin membaca & membalas dari panel admin (login admin).
+-- - Checkout Chat Web: kartu order masuk ke chat admin dan
+--   rekapan order, lalu Edge Function notify-order mengirim
+--   push Firebase ke HP admin (chat biasa juga memicu push).
+-- - Setelah SQL ini: deploy ulang Edge Function notify-order
+--   versi terbaru (menu Setup database di panel admin).
+-- ============================================================
+
+create extension if not exists pgcrypto;
+
+-- ---------- TABEL CHAT ----------
+create table if not exists public.chat_threads (
+  id uuid primary key default gen_random_uuid(),
+  buyer_key_hash text not null unique,   -- hash kunci rahasia HP pembeli
+  buyer_name text,
+  buyer_phone text,
+  unread_admin int not null default 0 check (unread_admin >= 0),
+  unread_buyer int not null default 0 check (unread_buyer >= 0),
+  last_message_at timestamptz not null default now(),
+  last_preview text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.chat_messages (
+  id uuid primary key default gen_random_uuid(),
+  thread_id uuid not null references public.chat_threads(id) on delete cascade,
+  sender text not null check (sender in ('buyer','admin','order')),
+  body text not null default '',
+  order_code text,
+  order_payload jsonb,                   -- kartu order: items, total, dll
+  notified_at timestamptz,               -- penanda push sudah dikirim
+  read_by_admin_at timestamptz,
+  read_by_buyer_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists chat_threads_last_idx
+  on public.chat_threads (last_message_at desc);
+create index if not exists chat_messages_thread_idx
+  on public.chat_messages (thread_id, created_at);
+-- satu kartu order per kode order, tidak bisa dobel/spam
+create unique index if not exists chat_messages_order_code_uidx
+  on public.chat_messages (order_code)
+  where sender = 'order' and order_code is not null;
+
+-- ---------- RLS: tabel langsung hanya admin ----------
+alter table public.chat_threads  enable row level security;
+alter table public.chat_messages enable row level security;
+
+drop policy if exists "chat_threads_admin" on public.chat_threads;
+create policy "chat_threads_admin" on public.chat_threads
+  for all to authenticated
+  using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "chat_messages_admin" on public.chat_messages;
+create policy "chat_messages_admin" on public.chat_messages
+  for all to authenticated
+  using (public.is_admin()) with check (public.is_admin());
+
+revoke all on public.chat_threads, public.chat_messages from anon;
+grant select, insert, update, delete
+  on public.chat_threads, public.chat_messages to authenticated;
+
+-- ---------- HELPER INTERNAL (tidak bisa dipanggil publik) ----------
+create or replace function public.chat_thread_for(
+  p_buyer_key text, p_name text, p_phone text)
+returns public.chat_threads
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_hash text;
+  v_row public.chat_threads%rowtype;
+begin
+  if length(coalesce(p_buyer_key,'')) < 24 then
+    raise exception 'Kunci chat tidak valid. Muat ulang webnya ya, kak.';
+  end if;
+  v_hash := md5(p_buyer_key);
+  insert into public.chat_threads (buyer_key_hash, buyer_name, buyer_phone)
+  values (v_hash,
+          nullif(left(trim(coalesce(p_name,'')), 80), ''),
+          nullif(left(regexp_replace(coalesce(p_phone,''), '[^0-9+]', '', 'g'), 20), ''))
+  on conflict (buyer_key_hash) do update
+    set buyer_name  = coalesce(excluded.buyer_name, public.chat_threads.buyer_name),
+        buyer_phone = coalesce(excluded.buyer_phone, public.chat_threads.buyer_phone),
+        updated_at  = now()
+  returning * into v_row;
+  return v_row;
+end;
+$$;
+revoke execute on function public.chat_thread_for(text, text, text)
+  from public, anon, authenticated;
+
+-- ---------- RPC PEMBELI ----------
+-- Mulai / lanjutkan chat dari HP ini
+drop function if exists public.chat_start(text, text, text);
+create or replace function public.chat_start(
+  p_buyer_key text, p_name text, p_phone text)
+returns table (thread_id uuid, buyer_name text, unread_buyer int)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare v_row public.chat_threads%rowtype;
+begin
+  v_row := public.chat_thread_for(p_buyer_key, p_name, p_phone);
+  return query select v_row.id, v_row.buyer_name, v_row.unread_buyer;
+end;
+$$;
+
+-- Pembeli kirim pesan teks
+drop function if exists public.chat_send_buyer(text, text, text, text);
+create or replace function public.chat_send_buyer(
+  p_buyer_key text, p_body text, p_name text, p_phone text)
+returns table (id uuid, created_at timestamptz)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_thread public.chat_threads%rowtype;
+  v_body text := left(trim(coalesce(p_body,'')), 2000);
+  v_id uuid;
+  v_at timestamptz;
+begin
+  if v_body = '' then raise exception 'Pesannya kosong, kak.'; end if;
+  v_thread := public.chat_thread_for(p_buyer_key, p_name, p_phone);
+  if (select count(*) from public.chat_messages m
+      where m.thread_id = v_thread.id and m.sender = 'buyer'
+        and m.created_at > now() - interval '1 minute') >= 10 then
+    raise exception 'Kirimnya terlalu cepat, kak. Tunggu sebentar ya.';
+  end if;
+  insert into public.chat_messages (thread_id, sender, body)
+  values (v_thread.id, 'buyer', v_body)
+  returning chat_messages.id, chat_messages.created_at into v_id, v_at;
+  update public.chat_threads t
+     set unread_admin = t.unread_admin + 1,
+         last_message_at = v_at,
+         last_preview = left(v_body, 120),
+         updated_at = now()
+   where t.id = v_thread.id;
+  return query select v_id, v_at;
+end;
+$$;
+
+-- Pembeli baca thread miliknya (sekalian tandai balasan admin terbaca)
+drop function if exists public.chat_list_buyer(text, int);
+create or replace function public.chat_list_buyer(
+  p_buyer_key text, p_limit int)
+returns table (id uuid, sender text, body text, order_code text,
+               order_payload jsonb, created_at timestamptz)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare v_thread public.chat_threads%rowtype;
+begin
+  if length(coalesce(p_buyer_key,'')) < 24 then
+    raise exception 'Kunci chat tidak valid.';
+  end if;
+  select * into v_thread from public.chat_threads t
+   where t.buyer_key_hash = md5(p_buyer_key);
+  if not found then return; end if;
+  update public.chat_messages m
+     set read_by_buyer_at = now()
+   where m.thread_id = v_thread.id and m.sender = 'admin'
+     and m.read_by_buyer_at is null;
+  update public.chat_threads t set unread_buyer = 0, updated_at = now()
+   where t.id = v_thread.id and t.unread_buyer > 0;
+  return query
+    select x.id, x.sender, x.body, x.order_code, x.order_payload, x.created_at
+    from (
+      select m.* from public.chat_messages m
+       where m.thread_id = v_thread.id
+       order by m.created_at desc
+       limit greatest(1, least(coalesce(p_limit, 200), 300))
+    ) x
+    order by x.created_at asc;
+end;
+$$;
+
+-- Badge belum dibaca pembeli (tanpa membuat thread baru)
+drop function if exists public.chat_unread_buyer(text);
+create or replace function public.chat_unread_buyer(p_buyer_key text)
+returns int
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(
+    (select t.unread_buyer from public.chat_threads t
+      where t.buyer_key_hash = md5(coalesce(p_buyer_key,''))), 0);
+$$;
+
+-- Checkout Chat Web: kartu order dari order yang benar-benar
+-- tersimpan di rekapan (maks 1 hari, status Belum bayar).
+-- Isi kartu diambil dari tabel orders, bukan dari kiriman web,
+-- jadi total/item tidak bisa dipalsukan lewat chat.
+drop function if exists public.chat_send_order(text, text, text, text);
+create or replace function public.chat_send_order(
+  p_buyer_key text, p_order_code text, p_name text, p_phone text)
+returns table (id uuid, created_at timestamptz, already boolean)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_thread public.chat_threads%rowtype;
+  v_order public.orders%rowtype;
+  v_id uuid;
+  v_at timestamptz;
+  v_body text;
+begin
+  select * into v_order from public.orders o
+   where o.code = upper(trim(coalesce(p_order_code,'')));
+  if not found then
+    raise exception 'Ordernya belum tersimpan di rekapan, kak. Coba checkout lagi.';
+  end if;
+  if v_order.created_at < now() - interval '1 day' then
+    raise exception 'Order ini sudah lama, kak. Buat order baru ya.';
+  end if;
+  v_thread := public.chat_thread_for(p_buyer_key,
+    coalesce(p_name, v_order.buyer_name), p_phone);
+  v_body := 'Checkout Chat Web ' || v_order.code
+            || ' — total Rp' || to_char(v_order.total, 'FM999G999G999')
+            || ', belum bayar.';
+  insert into public.chat_messages
+    (thread_id, sender, body, order_code, order_payload)
+  values (v_thread.id, 'order', v_body, v_order.code,
+          jsonb_build_object(
+            'code', v_order.code,
+            'buyer_name', v_order.buyer_name,
+            'note', v_order.note,
+            'items', v_order.items,
+            'total', v_order.total,
+            'status', v_order.status))
+  on conflict (order_code) where sender = 'order' and order_code is not null
+  do nothing
+  returning chat_messages.id, chat_messages.created_at into v_id, v_at;
+  if v_id is null then
+    select m.id, m.created_at into v_id, v_at
+      from public.chat_messages m
+     where m.sender = 'order' and m.order_code = v_order.code;
+    return query select v_id, v_at, true;
+    return;
+  end if;
+  update public.chat_threads t
+     set unread_admin = t.unread_admin + 1,
+         last_message_at = v_at,
+         last_preview = left(v_body, 120),
+         updated_at = now()
+   where t.id = v_thread.id;
+  return query select v_id, v_at, false;
+end;
+$$;
+
+-- ---------- RPC ADMIN ----------
+-- Admin balas chat pembeli
+drop function if exists public.chat_send_admin(uuid, text);
+create or replace function public.chat_send_admin(
+  p_thread_id uuid, p_body text)
+returns table (id uuid, created_at timestamptz)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_body text := left(trim(coalesce(p_body,'')), 2000);
+  v_id uuid;
+  v_at timestamptz;
+begin
+  if not public.is_admin() then
+    raise exception 'Hanya admin toko yang bisa membalas chat.';
+  end if;
+  if v_body = '' then raise exception 'Pesannya kosong.'; end if;
+  if not exists (select 1 from public.chat_threads t where t.id = p_thread_id) then
+    raise exception 'Thread chat tidak ditemukan.';
+  end if;
+  insert into public.chat_messages (thread_id, sender, body, read_by_admin_at)
+  values (p_thread_id, 'admin', v_body, now())
+  returning chat_messages.id, chat_messages.created_at into v_id, v_at;
+  update public.chat_threads t
+     set unread_buyer = t.unread_buyer + 1,
+         last_message_at = v_at,
+         last_preview = left(v_body, 120),
+         updated_at = now()
+   where t.id = p_thread_id;
+  return query select v_id, v_at;
+end;
+$$;
+
+-- Admin membuka thread: tandai terbaca
+drop function if exists public.chat_mark_read_admin(uuid);
+create or replace function public.chat_mark_read_admin(p_thread_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.is_admin() then
+    raise exception 'Hanya admin toko.';
+  end if;
+  update public.chat_messages m
+     set read_by_admin_at = now()
+   where m.thread_id = p_thread_id and m.sender in ('buyer','order')
+     and m.read_by_admin_at is null;
+  update public.chat_threads t
+     set unread_admin = 0, updated_at = now()
+   where t.id = p_thread_id;
+end;
+$$;
+
+-- ---------- IZIN RPC ----------
+revoke execute on function public.chat_start(text, text, text) from public;
+revoke execute on function public.chat_send_buyer(text, text, text, text) from public;
+revoke execute on function public.chat_list_buyer(text, int) from public;
+revoke execute on function public.chat_unread_buyer(text) from public;
+revoke execute on function public.chat_send_order(text, text, text, text) from public;
+revoke execute on function public.chat_send_admin(uuid, text) from public, anon;
+revoke execute on function public.chat_mark_read_admin(uuid) from public, anon;
+
+grant execute on function public.chat_start(text, text, text)
+  to anon, authenticated;
+grant execute on function public.chat_send_buyer(text, text, text, text)
+  to anon, authenticated;
+grant execute on function public.chat_list_buyer(text, int)
+  to anon, authenticated;
+grant execute on function public.chat_unread_buyer(text)
+  to anon, authenticated;
+grant execute on function public.chat_send_order(text, text, text, text)
+  to anon, authenticated;
+grant execute on function public.chat_send_admin(uuid, text)
+  to authenticated;
+grant execute on function public.chat_mark_read_admin(uuid)
+  to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- ---------- KEAMANAN TOKEN PUSH: hanya admin toko ----------
+-- SQL v4 sempat mengizinkan akun login mana pun menyimpan token
+-- HP-nya sendiri. Itu ditutup di sini: notif order/chat berisi
+-- nama pembeli & isi chat, jadi token hanya boleh milik akun
+-- yang terdaftar di tabel admins. Pastikan akun admin sudah
+-- dimasukkan ke public.admins (langkah setup SQL v1).
+create table if not exists public.admin_push_tokens (
+  id uuid primary key default gen_random_uuid(),
+  token text not null unique,
+  owner_id uuid,
+  admin_email text,
+  user_agent text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.admin_push_tokens
+  add column if not exists owner_id uuid;
+alter table public.admin_push_tokens enable row level security;
+drop policy if exists "push_tokens_admin" on public.admin_push_tokens;
+drop policy if exists "push_tokens_select_own_or_admin" on public.admin_push_tokens;
+drop policy if exists "push_tokens_insert_own_or_admin" on public.admin_push_tokens;
+drop policy if exists "push_tokens_update_own_or_admin" on public.admin_push_tokens;
+drop policy if exists "push_tokens_delete_own_or_admin" on public.admin_push_tokens;
+drop policy if exists "push_tokens_admin_only" on public.admin_push_tokens;
+create policy "push_tokens_admin_only" on public.admin_push_tokens
+  for all to authenticated
+  using (public.is_admin()) with check (public.is_admin());
+revoke all on public.admin_push_tokens from anon;
+grant select, insert, update, delete
+  on public.admin_push_tokens to authenticated;
+
+drop function if exists public.save_my_push_token(text, text);
+create or replace function public.save_my_push_token(
+  p_token text, p_user_agent text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Login dulu ya, baru izinkan notif order.';
+  end if;
+  if not public.is_admin() then
+    raise exception 'Akun ini belum terdaftar sebagai admin toko. Masukkan dulu ke tabel admins lewat SQL setup, lalu login lagi.';
+  end if;
+  if length(coalesce(p_token,'')) < 20 then
+    raise exception 'Token notif tidak valid.';
+  end if;
+  insert into public.admin_push_tokens
+    (token, owner_id, admin_email, user_agent, updated_at)
+  values (p_token, auth.uid(),
+          (select email from auth.users where id = auth.uid()),
+          left(coalesce(p_user_agent,''), 300), now())
+  on conflict (token) do update
+    set owner_id = excluded.owner_id,
+        admin_email = excluded.admin_email,
+        user_agent = excluded.user_agent,
+        updated_at = now();
+end;
+$$;
+
+drop function if exists public.delete_my_push_token(text);
+create or replace function public.delete_my_push_token(p_token text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null then return; end if;
+  delete from public.admin_push_tokens t
+   where t.token = p_token
+     and (t.owner_id = auth.uid() or public.is_admin());
+end;
+$$;
+
+revoke execute on function public.save_my_push_token(text, text)
+  from public, anon;
+revoke execute on function public.delete_my_push_token(text)
+  from public, anon;
+grant execute on function public.save_my_push_token(text, text)
+  to authenticated;
+grant execute on function public.delete_my_push_token(text)
+  to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- ============================================================
+-- SELESAI SQL v5. Lanjut:
+-- 1. Deploy ulang Edge Function notify-order versi terbaru
+--    (panel admin -> Setup database -> Copy kode Edge Function,
+--    paste di Supabase Edge Functions, Verify JWT mati, Deploy).
+-- 2. Upload zip GitHub rata root (index.html +
+--    firebase-messaging-sw.js) ke repo haechistore/order.
+-- 3. HP admin: login -> Promo & notif -> Izinkan notif ->
+--    Tes push asli. Lalu tes chat + checkout Chat Web dari
+--    HP/browser lain.
+-- ============================================================
+</script>
+
 <script type="text/plain" id="fcmSwText">
 // Haechi Premium Store — Firebase Cloud Messaging service worker.
 // File ini WAJIB diupload sejajar index.html di root repo GitHub order,
@@ -4338,14 +5397,14 @@ messaging.onBackgroundMessage(function (payload) {
   if (self.navigator && self.navigator.setAppBadge && badge > 0) {
     self.navigator.setAppBadge(badge).catch(function () {});
   }
-  return self.registration.showNotification(d.title || "Order baru masuk", {
-    body: d.body || "Ada order baru di Haechi Premium Store.",
+  return self.registration.showNotification(d.title || "Haechi Admin", {
+    body: d.body || "Ada order / chat baru di Haechi Premium Store.",
     icon: ICON,
     badge: ICON,
-    tag: d.code || "haechi-order",
+    tag: (d.type || "order") + "-" + (d.code || d.thread || "haechi"),
     renotify: true,
     vibrate: [150, 70, 150],
-    data: { url: d.url || "./?admin=1", code: d.code || "" }
+    data: { url: d.url || "./?admin=1", code: d.code || "", type: d.type || "order", thread: d.thread || "" }
   });
 });
 
@@ -4369,8 +5428,9 @@ self.addEventListener("notificationclick", function (event) {
 
 <script type="text/plain" id="edgeFnText">
 // Haechi Premium Store — Supabase Edge Function: notify-order
-// Tugas: order checkout masuk -> kirim push Firebase (FCM) ke semua
-// HP admin yang tokennya ada di tabel admin_push_tokens.
+// Tugas: order checkout / chat web pembeli masuk -> kirim push
+// Firebase (FCM) ke semua HP admin yang tokennya ada di tabel
+// admin_push_tokens. Butuh SQL v5 (chat) sudah di-Run.
 //
 // Cara pasang (sekali saja):
 // 1. Supabase dashboard -> Edge Functions -> Deploy a new function
@@ -4487,6 +5547,8 @@ async function sendToAdmins(
   body: string,
   code: string,
   link: string,
+  type = "order",
+  thread = "",
 ): Promise<{ sent: number; failed: number; tokens: number }> {
   if (!FIREBASE_SA_RAW) {
     throw new Error(
@@ -4502,23 +5564,44 @@ async function sendToAdmins(
     );
   }
 
+  // Hanya token milik admin toko terverifikasi (tabel admins)
+  // yang menerima push: isi notif memuat nama pembeli & chat.
+  const aRes = await fetch(
+    SUPABASE_URL + "/rest/v1/admins?select=id,email",
+    { headers: sbHeaders() },
+  );
+  const adminRows = await aRes.json().catch(() => []);
+  const adminIds = new Set<string>();
+  const adminEmails = new Set<string>();
+  if (Array.isArray(adminRows)) {
+    for (const a of adminRows) {
+      if (a.id) adminIds.add(String(a.id));
+      if (a.email) adminEmails.add(String(a.email).trim().toLowerCase());
+    }
+  }
   const tRes = await fetch(
-    SUPABASE_URL + "/rest/v1/admin_push_tokens?select=token",
+    SUPABASE_URL +
+      "/rest/v1/admin_push_tokens?select=token,owner_id,admin_email",
     { headers: sbHeaders() },
   );
   const rows = await tRes.json().catch(() => []);
   if (!tRes.ok) {
     throw new Error(
-      "Gagal baca tabel admin_push_tokens (SQL v4 sudah di-Run?): " +
+      "Gagal baca tabel admin_push_tokens (SQL v5 sudah di-Run?): " +
         JSON.stringify(rows).slice(0, 200),
     );
   }
   const tokens: string[] = (Array.isArray(rows) ? rows : [])
+    .filter((r: { owner_id?: string; admin_email?: string }) =>
+      (r.owner_id && adminIds.has(String(r.owner_id))) ||
+      (r.admin_email &&
+        adminEmails.has(String(r.admin_email).trim().toLowerCase()))
+    )
     .map((r: { token: string }) => r.token)
     .filter(Boolean);
   if (!tokens.length) return { sent: 0, failed: 0, tokens: 0 };
 
-  // badge angka = jumlah order belum bayar
+  // badge angka = order belum bayar + chat pembeli belum dibaca admin
   let badge = 1;
   try {
     const cRes = await fetch(
@@ -4528,7 +5611,24 @@ async function sendToAdmins(
     );
     const range = cRes.headers.get("content-range") ?? "";
     const total = parseInt(range.split("/")[1] ?? "", 10);
-    if (!Number.isNaN(total) && total > 0) badge = total;
+    let unreadChat = 0;
+    try {
+      const uRes = await fetch(
+        SUPABASE_URL +
+          "/rest/v1/chat_threads?select=unread_admin&unread_admin=gt.0",
+        { headers: sbHeaders() },
+      );
+      const uRows = await uRes.json().catch(() => []);
+      if (uRes.ok && Array.isArray(uRows)) {
+        unreadChat = uRows.reduce(
+          (n: number, r: { unread_admin: number }) =>
+            n + (Number(r.unread_admin) || 0),
+          0,
+        );
+      }
+    } catch { /* SQL v5 belum jalan: badge dari order saja */ }
+    const sum = (Number.isNaN(total) ? 0 : total) + unreadChat;
+    if (sum > 0) badge = sum;
   } catch { /* badge tetap 1 */ }
 
   const accessToken = await googleAccessToken(sa);
@@ -4547,6 +5647,8 @@ async function sendToAdmins(
           title,
           body,
           code,
+          type,
+          thread,
           url: link,
           badge: String(badge),
         },
@@ -4593,7 +5695,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST saja" }, 405);
 
-  let payload: { code?: string; test?: boolean } = {};
+  let payload: { code?: string; test?: boolean; type?: string; message_id?: string } = {};
   try {
     payload = await req.json();
   } catch { /* body kosong */ }
@@ -4613,32 +5715,15 @@ Deno.serve(async (req: Request) => {
       if (!uRes.ok || !user?.id) {
         return json({ error: "Tes push wajib login admin." }, 401);
       }
-      // Tes push boleh buat: (a) admin toko di tabel admins, ATAU
-      // (b) user login yang HP-nya sudah terdaftar tokennya sendiri
-      // lewat SQL v4 (owner_id / admin_email = akun login ini).
-      // Akun login tanpa token tetap ditolak, data toko tidak dibuka.
       const aRes = await fetch(
         SUPABASE_URL + "/rest/v1/admins?select=id&id=eq." + user.id,
         { headers: sbHeaders() },
       );
       const admins = await aRes.json().catch(() => []);
-      let bolehTes = Array.isArray(admins) && admins.length > 0;
-      if (!bolehTes) {
-        const email = String(user.email ?? "").trim().toLowerCase();
-        const tRes = await fetch(
-          SUPABASE_URL +
-            "/rest/v1/admin_push_tokens?select=token&or=(owner_id.eq." +
-            user.id + ",admin_email.eq." + encodeURIComponent(email) +
-            ")&limit=1",
-          { headers: sbHeaders() },
-        );
-        const toks = await tRes.json().catch(() => []);
-        bolehTes = tRes.ok && Array.isArray(toks) && toks.length > 0;
-      }
-      if (!bolehTes) {
+      if (!Array.isArray(admins) || !admins.length) {
         return json({
           error:
-            "Akun ini belum terdaftar token notifnya (bukan admin toko di SQL lama). Jalankan SQL v4, tap Izinkan notif order di HP ini, lalu Tes push lagi.",
+            "Akun ini belum terdaftar sebagai admin toko di tabel admins. Jalankan SQL v5, pastikan akun admin masuk tabel admins, lalu Tes push lagi.",
         }, 403);
       }
       const out = await sendToAdmins(
@@ -4646,6 +5731,71 @@ Deno.serve(async (req: Request) => {
         "Push Firebase jalan. Order masuk nanti bunyi seperti ini + badge angka.",
         "TES",
         link,
+      );
+      return json({ ok: true, ...out });
+    }
+
+    // ----- chat web pembeli / kartu checkout Chat Web -----
+    if (payload.type === "chat" || payload.message_id) {
+      const mid = String(payload.message_id ?? "").trim();
+      if (!/^[0-9a-f-]{36}$/i.test(mid)) {
+        return json({ error: "ID pesan chat tidak valid" }, 400);
+      }
+      const mRes = await fetch(
+        SUPABASE_URL + "/rest/v1/chat_messages?select=*&id=eq." +
+          encodeURIComponent(mid),
+        { headers: sbHeaders() },
+      );
+      const msgs = await mRes.json().catch(() => []);
+      if (!mRes.ok || !Array.isArray(msgs) || !msgs.length) {
+        return json({
+          error: "Pesan chat tidak ditemukan (SQL v5 sudah di-Run?)",
+        }, 404);
+      }
+      const msg = msgs[0];
+      if (msg.sender !== "buyer" && msg.sender !== "order") {
+        return json({ ok: true, skipped: "bukan pesan pembeli" });
+      }
+      const ageMs = Date.now() - new Date(msg.created_at).getTime();
+      if (ageMs > 15 * 60 * 1000) {
+        return json({ ok: true, skipped: "pesan lama" });
+      }
+      // klaim sekali-notif per pesan, push tidak dobel
+      const claim = await fetch(
+        SUPABASE_URL + "/rest/v1/chat_messages?id=eq." +
+          encodeURIComponent(mid) + "&notified_at=is.null",
+        {
+          method: "PATCH",
+          headers: sbHeaders({ Prefer: "return=representation" }),
+          body: JSON.stringify({ notified_at: new Date().toISOString() }),
+        },
+      );
+      const claimed = await claim.json().catch(() => []);
+      if (!claim.ok || !Array.isArray(claimed) || !claimed.length) {
+        return json({ ok: true, skipped: "sudah dinotifkan" });
+      }
+      let buyerName = "Pembeli";
+      try {
+        const tRes = await fetch(
+          SUPABASE_URL + "/rest/v1/chat_threads?select=buyer_name&id=eq." +
+            encodeURIComponent(msg.thread_id),
+          { headers: sbHeaders() },
+        );
+        const threads = await tRes.json().catch(() => []);
+        if (Array.isArray(threads) && threads[0]?.buyer_name) {
+          buyerName = String(threads[0].buyer_name).slice(0, 60);
+        }
+      } catch { /* nama tetap Pembeli */ }
+      const isOrder = msg.sender === "order";
+      const preview = String(msg.body ?? "").replace(/\s+/g, " ").slice(0, 140);
+      const out = await sendToAdmins(
+        isOrder ? "Checkout Chat Web masuk" : "Chat baru dari pembeli",
+        buyerName + ": " + preview +
+          (isOrder ? " Tap buat buka chat admin." : " Tap buat balas."),
+        isOrder ? String(msg.order_code ?? "CHAT") : "CHAT",
+        link + "&chat=" + encodeURIComponent(msg.thread_id),
+        "chat",
+        String(msg.thread_id),
       );
       return json({ ok: true, ...out });
     }
